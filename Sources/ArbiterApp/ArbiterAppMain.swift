@@ -27,6 +27,18 @@ struct ArbiterApp: App {
                 .keyboardShortcut("o", modifiers: .command)
                 .disabled(model.selectedSession == nil)
 
+                Button("Attach Photos of Rules…") {
+                    let panel = NSOpenPanel()
+                    panel.allowedContentTypes = [UTType.image]
+                    panel.allowsMultipleSelection = true
+                    panel.message = "Pick photos of rulebook pages, in page order."
+                    if panel.runModal() == .OK {
+                        model.attachPhotos(at: panel.urls)
+                    }
+                }
+                .keyboardShortcut("i", modifiers: [.command, .shift])
+                .disabled(model.selectedSession == nil)
+
                 Button("Find Rulebook Online") {
                     model.fetchRulebookForSelectedSession()
                 }

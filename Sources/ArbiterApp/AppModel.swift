@@ -35,6 +35,16 @@ final class AppModel: ObservableObject {
 
     private let store = SessionStore()
     private let rulebooks = RulebookStore()
+    private var photoObserver: NSObjectProtocol?
+
+    init() {
+        photoObserver = NotificationCenter.default.addObserver(
+            forName: .arbiterDidReceivePhotos, object: nil, queue: .main
+        ) { [weak self] notification in
+            guard let urls = notification.userInfo?["urls"] as? [URL] else { return }
+            Task { @MainActor in self?.attachPhotos(at: urls) }
+        }
+    }
 
     var selectedSession: GameSession? {
         sessions.first { $0.id == selectedSessionID }
@@ -177,6 +187,41 @@ final class AppModel: ObservableObject {
         pdfTarget = PDFTarget(fileURL: discovered.localFile, page: 1, quote: nil)
     }
 
+    func attachPhotos(at urls: [URL]) {
+        guard let session = selectedSession else {
+            errorBanner = "Start or select a game session before adding photos."
+            return
+        }
+        let imageURLs = urls.filter { url in
+            ["jpg", "jpeg", "png", "heic", "heif", "tiff", "webp"].contains(url.pathExtension.lowercased())
+        }
+        guard !imageURLs.isEmpty else { return }
+        log("Reading \(imageURLs.count) photo(s) with Vision OCR…")
+
+        Task {
+            do {
+                let directory = rulebooks.cacheDirectory(forSession: session.id)
+                let result = try await Task.detached(priority: .userInitiated) {
+                    try await PhotoImporter().importPhotos(imageURLs, into: directory)
+                }.value
+
+                var updated = session
+                if !updated.pdfPaths.contains(result.pdfURL.path) {
+                    updated.pdfPaths.append(result.pdfURL.path)
+                    try store.update(updated)
+                }
+                reloadSessions()
+                log("Indexed \(result.pages.count) photo page(s).")
+                if !result.emptyPageNumbers.isEmpty {
+                    log("Little/no text on photo(s) \(result.emptyPageNumbers.map(String.init).joined(separator: ", ")) — consider re-shooting.")
+                }
+                pdfTarget = PDFTarget(fileURL: result.pdfURL, page: 1, quote: nil)
+            } catch {
+                errorBanner = error.localizedDescription
+            }
+        }
+    }
+
     func attachPDF(at url: URL) {
         guard let session = selectedSession else { return }
         Task {
@@ -226,7 +271,9 @@ final class AppModel: ObservableObject {
 
                 let provider = try ArbiterConfig.load().makeProvider()
                 let oracle = Oracle(provider: provider)
-                let ruling = try await oracle.ask(question: trimmed, game: session.game, pages: pages)
+                let startedAt = Date()
+                let outcome = try await oracle.ask(question: trimmed, game: session.game, pages: pages)
+                let ruling = outcome.ruling
                 update(itemID, in: session.id) { $0.ruling = ruling }
 
                 // Highlight the first citation immediately.
@@ -234,17 +281,30 @@ final class AppModel: ObservableObject {
                     show(source: first)
                 }
 
+                var forumLog: AskLogRecord.RulingLog?
                 if ruling.verdict == .notFound || ruling.verdict == .conflicting {
                     let threads = try await ForumSearch().findThreads(
                         question: trimmed, game: session.game,
                         onProgress: { message in Task { @MainActor in self.log(message) } }
                     )
                     if !threads.isEmpty {
-                        let forumRuling = try await oracle.askForums(question: trimmed, game: session.game, threads: threads)
-                        update(itemID, in: session.id) { $0.forumRuling = forumRuling }
+                        let forumOutcome = try await oracle.askForums(question: trimmed, game: session.game, threads: threads)
+                        forumLog = AskLogRecord.RulingLog(ruling: forumOutcome.ruling, rawModelOutput: forumOutcome.rawModelOutput)
+                        update(itemID, in: session.id) { $0.forumRuling = forumOutcome.ruling }
                     }
                 }
                 update(itemID, in: session.id) { $0.isRunning = false }
+
+                AskLogger.append(AskLogRecord(
+                    sessionID: session.id,
+                    game: session.game,
+                    question: trimmed,
+                    provider: provider.name,
+                    retrieved: outcome.retrieved,
+                    rulebook: AskLogRecord.RulingLog(ruling: ruling, rawModelOutput: outcome.rawModelOutput),
+                    forum: forumLog,
+                    durationSeconds: Date().timeIntervalSince(startedAt)
+                ))
             } catch {
                 update(itemID, in: session.id) {
                     $0.isRunning = false

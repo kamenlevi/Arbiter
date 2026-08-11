@@ -8,7 +8,7 @@ struct Arbiter: AsyncParsableCommand {
         commandName: "arbiter",
         abstract: "A board game rules judge. Ask a rules question, get a cited, verified answer.",
         version: "0.1.0",
-        subcommands: [New.self, Ask.self, Fetch.self, AddPDF.self, Sessions.self, Use.self, Config.self, IndexBuild.self],
+        subcommands: [New.self, Ask.self, Fetch.self, AddPDF.self, AddPhotos.self, Sessions.self, Use.self, Config.self, IndexBuild.self],
         defaultSubcommand: Ask.self
     )
 }
@@ -198,6 +198,42 @@ struct AddPDF: AsyncParsableCommand {
     }
 }
 
+// MARK: - arbiter add-photos
+
+struct AddPhotos: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(
+        commandName: "add-photos",
+        abstract: "OCR photos of rulebook pages (Apple Vision) and index them for the current session."
+    )
+
+    @Argument(help: "Image files (jpg/png/heic), in page order.")
+    var paths: [String]
+
+    func run() async throws {
+        let store = SessionStore()
+        guard var session = store.currentSession() else {
+            throw ValidationError("No active session. Start one with 'arbiter new <game>'.")
+        }
+        let urls = paths.map { URL(fileURLWithPath: ($0 as NSString).expandingTildeInPath) }
+        for url in urls where !FileManager.default.fileExists(atPath: url.path) {
+            throw ValidationError("File not found: \(url.path)")
+        }
+
+        Terminal.info("Reading \(urls.count) photo(s) with Vision OCR…")
+        let directory = RulebookStore().cacheDirectory(forSession: session.id)
+        let result = try await PhotoImporter().importPhotos(urls, into: directory)
+
+        if !session.pdfPaths.contains(result.pdfURL.path) {
+            session.pdfPaths.append(result.pdfURL.path)
+            try store.update(session)
+        }
+        Terminal.success("Indexed \(result.pages.count) photo page(s) into \(result.pdfURL.lastPathComponent).")
+        if !result.emptyPageNumbers.isEmpty {
+            Terminal.warn("Little or no text found on photo(s) \(result.emptyPageNumbers.map(String.init).joined(separator: ", ")) — consider re-shooting them.")
+        }
+    }
+}
+
 // MARK: - arbiter ask
 
 struct Ask: AsyncParsableCommand {
@@ -251,8 +287,24 @@ struct Ask: AsyncParsableCommand {
         Terminal.info("Consulting the rulebook (\(pages.count) pages, provider: \(provider.name))…")
 
         let oracle = Oracle(provider: provider)
-        let ruling = try await oracle.ask(question: text, game: gameSession.game, pages: pages)
+        let startedAt = Date()
+        let outcome = try await oracle.ask(question: text, game: gameSession.game, pages: pages)
+        let ruling = outcome.ruling
         Terminal.printRuling(ruling, showFullPosts: full)
+
+        var forumLog: AskLogRecord.RulingLog?
+        defer {
+            AskLogger.append(AskLogRecord(
+                sessionID: gameSession.id,
+                game: gameSession.game,
+                question: text,
+                provider: provider.name,
+                retrieved: outcome.retrieved,
+                rulebook: AskLogRecord.RulingLog(ruling: ruling, rawModelOutput: outcome.rawModelOutput),
+                forum: forumLog,
+                durationSeconds: Date().timeIntervalSince(startedAt)
+            ))
+        }
 
         // The rulebook didn't settle it — go ask the community.
         guard !noForums, ruling.verdict == .notFound || ruling.verdict == .conflicting else { return }
@@ -268,7 +320,9 @@ struct Ask: AsyncParsableCommand {
             return
         }
 
-        let forumRuling = try await oracle.askForums(question: text, game: gameSession.game, threads: threads)
+        let forumOutcome = try await oracle.askForums(question: text, game: gameSession.game, threads: threads)
+        let forumRuling = forumOutcome.ruling
+        forumLog = AskLogRecord.RulingLog(ruling: forumRuling, rawModelOutput: forumOutcome.rawModelOutput)
         if forumRuling.verdict == .notFound {
             Terminal.warn("Found \(threads.count) related discussion(s), but none verifiably answered this question:")
             for thread in threads {

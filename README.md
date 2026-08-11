@@ -61,9 +61,10 @@ Config lives at `~/.arbiter/config.json`; sessions and cached rulebooks at `~/.a
 3. ~~Forum fallback: when the rulebook doesn't settle it, BGG threads are read and community answers returned with verified quotes and links (`--no-forums` to skip, `--full` for complete posts)~~ — Reddit needs OAuth, maybe later
 4. ~~Curated rulebook index (`data/rulebook-index.json`): pre-verified URLs for top BGG games, consulted before live web search, refreshed from GitHub; built with `arbiter index-build`~~
 5. macOS app with highlighted-PDF-page previews
-6. Photo import of rulebook pages (Apple Vision OCR)
-7. Fine-tuned small local model distilled from logged Q&A (the app trains its own brain)
+6. ~~Photo import of rulebook pages (Apple Vision OCR): drag photos onto the app, File → Attach Photos, Continuity Camera, or `arbiter add-photos`; shots become a searchable, citable rulebook~~
+7. Fine-tuned small local model distilled from logged Q&A — ~~logging~~ (every ask now lands in `~/.arbiter/log/asks.jsonl` with retrieved context and raw model output); training phase comes once real usage accumulates
 8. Phone access (Mac serves the web UI on LAN, hosted later)
+9. Vision: a model that can see the rulebook's icons, cards, and maps (pairs with a VLM backend)
 
 ## License
 

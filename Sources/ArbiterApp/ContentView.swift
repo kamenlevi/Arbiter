@@ -24,6 +24,21 @@ struct ContentView: View {
         }
         .navigationTitle(model.selectedSession?.game.displayName ?? "Arbiter")
         .onAppear { model.reloadSessions() }
+        .onDrop(of: [.fileURL], isTargeted: nil) { providers in
+            for provider in providers {
+                _ = provider.loadObject(ofClass: URL.self) { url, _ in
+                    guard let url else { return }
+                    Task { @MainActor in
+                        if url.pathExtension.lowercased() == "pdf" {
+                            model.attachPDF(at: url)
+                        } else {
+                            model.attachPhotos(at: [url])
+                        }
+                    }
+                }
+            }
+            return true
+        }
     }
 
     var sidebar: some View {

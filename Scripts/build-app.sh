@@ -27,6 +27,7 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
     <key>LSMinimumSystemVersion</key>    <string>14.0</string>
     <key>LSApplicationCategoryType</key> <string>public.app-category.board-games</string>
     <key>NSHighResolutionCapable</key>   <true/>
+    <key>NSPrincipalClass</key>          <string>ArbiterApplication</string>
     <key>NSAppTransportSecurity</key>
     <dict>
         <key>NSAllowsLocalNetworking</key><true/>

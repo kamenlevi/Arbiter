@@ -25,23 +25,27 @@ public struct Oracle: Sendable {
     - "notes" is for brief caveats (edition differences, related rules worth checking). Otherwise null.
     """
 
-    public struct Retrieved: Sendable {
-        public var chunks: [TextChunk]
-        public var pages: [RulebookPage]
+    /// Everything a single rulebook ask produced — the ruling for display, plus
+    /// the retrieved excerpts and raw model output (fine-tune training data).
+    public struct AskOutcome: Sendable {
+        public var ruling: Ruling
+        public var retrieved: [TextChunk]
+        public var rawModelOutput: String?
     }
 
     /// Answers a question against the session's indexed rulebook pages.
-    public func ask(question: String, game: Game, pages: [RulebookPage]) async throws -> Ruling {
+    public func ask(question: String, game: Game, pages: [RulebookPage]) async throws -> AskOutcome {
         let index = TextIndex(pages: pages)
         let hits = index.search(question, topK: 8)
 
         guard !hits.isEmpty else {
-            return Ruling(
+            let ruling = Ruling(
                 verdict: .notFound,
                 answer: nil,
                 sources: [],
                 notes: "No relevant passages found in the indexed rulebook for this question."
             )
+            return AskOutcome(ruling: ruling, retrieved: [], rawModelOutput: nil)
         }
 
         var excerpts = ""
@@ -64,7 +68,8 @@ public struct Oracle: Sendable {
         )
 
         let parsed = try Self.parseModelRuling(raw)
-        return Self.verify(parsed, against: pages)
+        let ruling = Self.verify(parsed, against: pages)
+        return AskOutcome(ruling: ruling, retrieved: hits, rawModelOutput: raw)
     }
 
     // MARK: - Forum fallback
@@ -83,12 +88,18 @@ public struct Oracle: Sendable {
     - "notes" is for brief caveats (e.g. the answer comes from user consensus, not an official source). Otherwise null.
     """
 
+    public struct ForumAskOutcome: Sendable {
+        public var ruling: Ruling
+        public var rawModelOutput: String?
+    }
+
     /// Answers a question from BGG forum posts. Same mechanical honesty as the
     /// rulebook path: quotes are verified against the fetched post text.
-    public func askForums(question: String, game: Game, threads: [ForumThread]) async throws -> Ruling {
+    public func askForums(question: String, game: Game, threads: [ForumThread]) async throws -> ForumAskOutcome {
         let posts = threads.flatMap { thread in thread.posts.map { (thread: thread, post: $0) } }
         guard !posts.isEmpty else {
-            return Ruling(verdict: .notFound, answer: nil, sources: [], notes: "No forum posts found to consult.")
+            let ruling = Ruling(verdict: .notFound, answer: nil, sources: [], notes: "No forum posts found to consult.")
+            return ForumAskOutcome(ruling: ruling, rawModelOutput: nil)
         }
 
         var excerpts = ""
@@ -110,7 +121,8 @@ public struct Oracle: Sendable {
             messages: [ChatMessage(role: "user", content: userMessage)]
         )
         let parsed = try Self.parseForumRuling(raw)
-        return Self.verifyForums(parsed, posts: posts.map(\.post))
+        let ruling = Self.verifyForums(parsed, posts: posts.map(\.post))
+        return ForumAskOutcome(ruling: ruling, rawModelOutput: raw)
     }
 
     struct ForumModelSource: Codable {
