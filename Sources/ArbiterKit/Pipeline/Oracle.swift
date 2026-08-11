@@ -84,7 +84,8 @@ public struct Oracle: Sendable {
     - Each source must have exactly one of "quote" or "observation".
     - "quote" is text copied VERBATIM from an excerpt or read verbatim from a page image (10-60 words, no paraphrasing).
     - "observation" describes something visual on a page image (an icon, a diagram, a map region, card art) in 1-2 sentences. Only reference pages whose image you were actually given.
-    - "page" is the page number shown in the excerpt header or image label.
+    - "page" is the page number from the excerpt header or image label. Rulebook pages often have DIFFERENT page numbers printed on the artwork — ignore those, always use the header/label number.
+    - Quotes must be continuous text: no ellipses, no stitching separate sentences together.
     - If neither text nor images clearly answer the question, use "NOT_FOUND" with answer null. Never guess. Never answer from general board game knowledge.
     - "notes" is for brief caveats. Otherwise null.
     """
@@ -210,7 +211,9 @@ public struct Oracle: Sendable {
 
                 let candidatePages = [source.page, source.page - 1, source.page + 1]
                     .flatMap { pagesByNumber[$0] ?? [] }
-                if let match = candidatePages.first(where: { QuoteVerifier.verify(quote: quote, in: $0.text) }) {
+                let anywhere = candidatePages.first(where: { QuoteVerifier.verify(quote: quote, in: $0.text) })
+                    ?? pages.first(where: { QuoteVerifier.verify(quote: quote, in: $0.text) })
+                if let match = anywhere {
                     verifiedSources.append(RulingSource(
                         kind: .rulebook, reference: match.documentName, page: match.pageNumber,
                         quote: quote, verified: true))
@@ -434,11 +437,14 @@ public struct Oracle: Sendable {
             guard !seenQuotes.contains(quoteKey) else { continue }
             seenQuotes.insert(quoteKey)
 
-            // Check the claimed page first, then neighbors (PDF page labels are
-            // often off by one from printed page numbers).
+            // Check the claimed page first, then neighbors, then everywhere:
+            // models often cite the page number printed on the artwork, which
+            // can differ arbitrarily from the real page (2-up spreads). A
+            // verbatim quote is the trust anchor; the page just gets corrected.
             let candidatePages = [source.page, source.page - 1, source.page + 1]
                 .flatMap { pagesByNumber[$0] ?? [] }
             let match = candidatePages.first { QuoteVerifier.verify(quote: source.quote, in: $0.text) }
+                ?? pages.first { QuoteVerifier.verify(quote: source.quote, in: $0.text) }
 
             if let match {
                 verifiedSources.append(RulingSource(
