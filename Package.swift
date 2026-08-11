@@ -20,6 +20,10 @@ let package = Package(
                 .product(name: "ArgumentParser", package: "swift-argument-parser"),
             ]
         ),
+        .executableTarget(
+            name: "ArbiterApp",
+            dependencies: ["ArbiterKit"]
+        ),
         .testTarget(name: "ArbiterKitTests", dependencies: ["ArbiterKit"]),
     ]
 )

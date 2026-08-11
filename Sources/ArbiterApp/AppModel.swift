@@ -1,0 +1,235 @@
+import ArbiterKit
+import Foundation
+import SwiftUI
+
+/// One asked question and its (eventual) rulings.
+struct QAItem: Identifiable {
+    let id = UUID()
+    var question: String
+    var ruling: Ruling?
+    var forumRuling: Ruling?
+    var isRunning = true
+    var errorMessage: String?
+}
+
+/// What the PDF pane should show.
+struct PDFTarget: Equatable {
+    var fileURL: URL
+    var page: Int?
+    var quote: String?
+}
+
+@MainActor
+final class AppModel: ObservableObject {
+    @Published var sessions: [GameSession] = []
+    @Published var selectedSessionID: String?
+    /// Q&A history per session id, for this app run.
+    @Published var qaBySession: [String: [QAItem]] = [:]
+    @Published var progressLog: [String] = []
+    @Published var isCreatingSession = false
+    @Published var isFetchingRulebook = false
+    @Published var pdfTarget: PDFTarget?
+    @Published var errorBanner: String?
+
+    private let store = SessionStore()
+    private let rulebooks = RulebookStore()
+
+    var selectedSession: GameSession? {
+        sessions.first { $0.id == selectedSessionID }
+    }
+
+    var selectedQA: [QAItem] {
+        selectedSessionID.flatMap { qaBySession[$0] } ?? []
+    }
+
+    func reloadSessions() {
+        sessions = store.allSessions()
+        if selectedSessionID == nil {
+            selectedSessionID = store.currentSession()?.id ?? sessions.first?.id
+        }
+        showRulebookForSelection()
+    }
+
+    func select(_ sessionID: String?) {
+        selectedSessionID = sessionID
+        if let sessionID { try? store.setCurrent(sessionID) }
+        pdfTarget = nil
+        showRulebookForSelection()
+    }
+
+    /// Default PDF pane content: first rulebook, first page.
+    func showRulebookForSelection() {
+        guard pdfTarget == nil,
+              let path = selectedSession?.pdfPaths.first else { return }
+        pdfTarget = PDFTarget(fileURL: URL(fileURLWithPath: path), page: 1, quote: nil)
+    }
+
+    func show(source: RulingSource) {
+        guard source.kind == .rulebook, let session = selectedSession else { return }
+        guard let path = session.pdfPaths.first(where: { $0.hasSuffix(source.reference) }) ?? session.pdfPaths.first else { return }
+        pdfTarget = PDFTarget(fileURL: URL(fileURLWithPath: path), page: source.page, quote: source.quote)
+    }
+
+    private func log(_ message: String) {
+        progressLog.append(message)
+        if progressLog.count > 200 { progressLog.removeFirst(progressLog.count - 200) }
+    }
+
+    // MARK: - New game
+
+    func createSession(named name: String) {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, !isCreatingSession else { return }
+        isCreatingSession = true
+        progressLog = []
+        errorBanner = nil
+
+        Task {
+            defer { isCreatingSession = false }
+            do {
+                log("Looking up '\(trimmed)' on BoardGameGeek…")
+                var game = Game(bggID: nil, name: trimmed, yearPublished: nil)
+                if let matches = try? await BGGClient(token: ArbiterConfig.load().resolvedBGGToken).search(name: trimmed),
+                   let best = matches.first {
+                    game = best
+                    log("Identified: \(best.displayName)")
+                } else {
+                    log("BGG lookup unavailable — continuing with the typed name.")
+                }
+                let session = try store.createSession(game: game)
+                reloadSessions()
+                selectedSessionID = session.id
+                await fetchRulebook(for: session)
+            } catch {
+                errorBanner = error.localizedDescription
+            }
+        }
+    }
+
+    func fetchRulebookForSelectedSession() {
+        guard let session = selectedSession, !isFetchingRulebook else { return }
+        Task { await fetchRulebook(for: session) }
+    }
+
+    func fetchRulebook(for session: GameSession) async {
+        isFetchingRulebook = true
+        defer { isFetchingRulebook = false }
+
+        let directory = rulebooks.cacheDirectory(forSession: session.id)
+        let discovery = RulebookDiscovery()
+        var discovered: RulebookDiscovery.DiscoveredRulebook?
+
+        if let index = await RulebookIndex.loadOrFetch(), let entry = index.lookup(game: session.game) {
+            log("Found in the curated index — downloading…")
+            discovered = try? await discovery.downloadFromIndex(
+                entry: entry, game: session.game, into: directory,
+                onProgress: { message in Task { @MainActor in self.log(message) } }
+            )
+        }
+        if discovered == nil {
+            log("Searching the web for the rulebook…")
+            discovered = try? await discovery.findAndDownloadRulebook(
+                for: session.game, into: directory,
+                onProgress: { message in Task { @MainActor in self.log(message) } }
+            )
+        }
+
+        guard let discovered else {
+            log("No verifiable rulebook found online. Use File → Attach Rulebook PDF…")
+            return
+        }
+
+        var updated = session
+        if !updated.pdfPaths.contains(discovered.localFile.path) {
+            updated.pdfPaths.append(discovered.localFile.path)
+            try? store.update(updated)
+        }
+        log("Indexed \(discovered.localFile.lastPathComponent) (\(discovered.pageCount) pages).")
+        reloadSessions()
+        pdfTarget = PDFTarget(fileURL: discovered.localFile, page: 1, quote: nil)
+    }
+
+    func attachPDF(at url: URL) {
+        guard let session = selectedSession else { return }
+        Task {
+            do {
+                let cached = try rulebooks.importPDF(at: url, sessionID: session.id)
+                let pages = try rulebooks.extractPages(from: cached)
+                var updated = session
+                if !updated.pdfPaths.contains(cached.path) {
+                    updated.pdfPaths.append(cached.path)
+                    try store.update(updated)
+                }
+                log("Indexed \(cached.lastPathComponent) (\(pages.count) pages).")
+                reloadSessions()
+                pdfTarget = PDFTarget(fileURL: cached, page: 1, quote: nil)
+            } catch {
+                errorBanner = error.localizedDescription
+            }
+        }
+    }
+
+    // MARK: - Ask
+
+    func ask(_ question: String) {
+        let trimmed = question.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, let session = selectedSession else { return }
+        guard !session.pdfPaths.isEmpty else {
+            errorBanner = "No rulebook attached yet — fetch one first."
+            return
+        }
+        errorBanner = nil
+
+        let item = QAItem(question: trimmed)
+        let itemID = item.id
+        qaBySession[session.id, default: []].append(item)
+
+        Task {
+            do {
+                let pdfPaths = session.pdfPaths
+                let pages = try await Task.detached(priority: .userInitiated) {
+                    var all: [RulebookPage] = []
+                    let store = RulebookStore()
+                    for path in pdfPaths {
+                        all += try store.extractPages(from: URL(fileURLWithPath: path))
+                    }
+                    return all
+                }.value
+
+                let provider = try ArbiterConfig.load().makeProvider()
+                let oracle = Oracle(provider: provider)
+                let ruling = try await oracle.ask(question: trimmed, game: session.game, pages: pages)
+                update(itemID, in: session.id) { $0.ruling = ruling }
+
+                // Highlight the first citation immediately.
+                if let first = ruling.sources.first, first.kind == .rulebook {
+                    show(source: first)
+                }
+
+                if ruling.verdict == .notFound || ruling.verdict == .conflicting {
+                    let threads = try await ForumSearch().findThreads(
+                        question: trimmed, game: session.game,
+                        onProgress: { message in Task { @MainActor in self.log(message) } }
+                    )
+                    if !threads.isEmpty {
+                        let forumRuling = try await oracle.askForums(question: trimmed, game: session.game, threads: threads)
+                        update(itemID, in: session.id) { $0.forumRuling = forumRuling }
+                    }
+                }
+                update(itemID, in: session.id) { $0.isRunning = false }
+            } catch {
+                update(itemID, in: session.id) {
+                    $0.isRunning = false
+                    $0.errorMessage = error.localizedDescription
+                }
+            }
+        }
+    }
+
+    private func update(_ id: UUID, in sessionID: String, _ mutate: (inout QAItem) -> Void) {
+        guard var items = qaBySession[sessionID],
+              let index = items.firstIndex(where: { $0.id == id }) else { return }
+        mutate(&items[index])
+        qaBySession[sessionID] = items
+    }
+}
