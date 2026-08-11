@@ -8,7 +8,7 @@ struct Arbiter: AsyncParsableCommand {
         commandName: "arbiter",
         abstract: "A board game rules judge. Ask a rules question, get a cited, verified answer.",
         version: "0.1.0",
-        subcommands: [New.self, Ask.self, AddPDF.self, Sessions.self, Use.self, Config.self],
+        subcommands: [New.self, Ask.self, Fetch.self, AddPDF.self, Sessions.self, Use.self, Config.self],
         defaultSubcommand: Ask.self
     )
 }
@@ -26,6 +26,9 @@ struct New: AsyncParsableCommand {
     @Option(name: .long, help: "Pick the nth search result instead of the best match (1-based).")
     var pick: Int?
 
+    @Flag(name: .customLong("no-fetch"), help: "Skip the automatic online rulebook search.")
+    var noFetch = false
+
     func run() async throws {
         let query = gameName.joined(separator: " ")
         guard !query.isEmpty else {
@@ -40,7 +43,8 @@ struct New: AsyncParsableCommand {
             // BGG being unreachable (or unauthorized) shouldn't block a game night.
             let session = try SessionStore().createSession(game: Game(bggID: nil, name: query, yearPublished: nil))
             Terminal.warn("BGG lookup failed: \(error.localizedDescription)")
-            Terminal.warn("Created session '\(session.id)' without BGG metadata — attach a rulebook with 'arbiter add-pdf <file>'.")
+            Terminal.warn("Created session '\(session.id)' without BGG metadata.")
+            if !noFetch { await Fetcher.autoFetch(sessionID: session.id) }
             return
         }
         guard !matches.isEmpty else {
@@ -65,7 +69,83 @@ struct New: AsyncParsableCommand {
                 .joined(separator: "\n")
             print("Other matches (rerun with --pick N if I chose wrong):\n\(alternatives)")
         }
-        print("Next: attach the rulebook with 'arbiter add-pdf <file.pdf>', then 'arbiter ask <question>'.")
+
+        if noFetch {
+            print("Next: 'arbiter fetch' to find the rulebook online, or 'arbiter add-pdf <file.pdf>'.")
+        } else {
+            await Fetcher.autoFetch(sessionID: session.id)
+        }
+    }
+}
+
+/// Shared rulebook-discovery flow used by `new` and `fetch`.
+enum Fetcher {
+    static func autoFetch(sessionID: String) async {
+        do {
+            try await fetch(sessionID: sessionID)
+        } catch {
+            Terminal.warn("Rulebook search failed: \(error.localizedDescription)")
+            Terminal.warn("You can attach one manually: arbiter add-pdf <file.pdf>")
+        }
+    }
+
+    static func fetch(sessionID: String) async throws {
+        let store = SessionStore()
+        guard var session = store.findSession(sessionID) else {
+            throw ValidationError("No session matching '\(sessionID)'.")
+        }
+
+        Terminal.info("Searching the web for the \(session.game.name) rulebook…")
+        let rulebooks = RulebookStore()
+        let directory = rulebooks.cacheDirectory(forSession: session.id)
+
+        let discovered = try await RulebookDiscovery().findAndDownloadRulebook(
+            for: session.game,
+            into: directory,
+            onProgress: { message in Terminal.info("  \(message)") }
+        )
+
+        guard let discovered else {
+            Terminal.warn("Couldn't find a verifiable rulebook PDF online for '\(session.game.name)'.")
+            Terminal.warn("Attach one manually with 'arbiter add-pdf <file.pdf>'.")
+            return
+        }
+
+        let pages = try rulebooks.extractPages(from: discovered.localFile)
+        if !session.pdfPaths.contains(discovered.localFile.path) {
+            session.pdfPaths.append(discovered.localFile.path)
+            try store.update(session)
+        }
+        Terminal.success("Downloaded and indexed \(discovered.localFile.lastPathComponent) (\(pages.count) pages).")
+        print("Source: \(discovered.sourceURL.absoluteString)")
+        print("Ready: arbiter ask \"<your question>\"")
+    }
+}
+
+// MARK: - arbiter fetch
+
+struct Fetch: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(
+        abstract: "Search the web for the current session's rulebook PDF, download, verify, and index it."
+    )
+
+    @Option(name: .long, help: "Session id (defaults to the current session).")
+    var session: String?
+
+    func run() async throws {
+        let store = SessionStore()
+        let target: GameSession
+        if let sessionQuery = session {
+            guard let found = store.findSession(sessionQuery) else {
+                throw ValidationError("No session matching '\(sessionQuery)'. See 'arbiter sessions'.")
+            }
+            target = found
+        } else if let current = store.currentSession() {
+            target = current
+        } else {
+            throw ValidationError("No active session. Start one with 'arbiter new <game>'.")
+        }
+        try await Fetcher.fetch(sessionID: target.id)
     }
 }
 

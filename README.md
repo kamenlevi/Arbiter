@@ -8,13 +8,14 @@ Cloud rules assistants exist, but they're all someone else's model behind a subs
 
 ## Status
 
-Early. Phase 1 (engine + CLI) works today with manually attached rulebook PDFs:
+Early, but the core loop works end to end:
 
 ```sh
-arbiter new wingspan                 # identify the game via BoardGameGeek
-arbiter add-pdf ~/Downloads/wingspan-rules.pdf
+arbiter new wingspan                 # identify the game (BGG) + auto-find the rulebook online
 arbiter ask "can I play two birds in one turn?"
 ```
+
+`new` searches the web for the official rulebook PDF, downloads it, checks it really is that game's rulebook, and indexes it. Use `arbiter fetch` to retry discovery, or `arbiter add-pdf <file>` to attach one manually.
 
 Output is a verdict (`FOUND_IN_RULEBOOK` / `CONFLICTING` / `NOT_FOUND`), the answer, and page-cited quotes, each marked verified.
 
@@ -29,7 +30,7 @@ ArbiterKit (engine library)
 ├── Index/        Chunking + BM25 retrieval
 ├── Pipeline/     Oracle (retrieve → ask → parse) + QuoteVerifier (the trust core)
 ├── Sessions/     Per-game sessions with persistent state (~/.arbiter)
-├── Discovery/    [stub] automatic rulebook PDF discovery online
+├── Discovery/    Rulebook PDF discovery: DuckDuckGo search → scoring → download → verification
 └── Forums/       [stub] BGG/Reddit community-answer fallback
 
 ArbiterCLI → the `arbiter` command (thin client over ArbiterKit)
@@ -55,8 +56,8 @@ Config lives at `~/.arbiter/config.json`; sessions and cached rulebooks at `~/.a
 
 ## Roadmap
 
-1. ~~Engine + CLI with attached PDFs~~ (this release)
-2. Automatic rulebook discovery (curated index of top BGG games + verified publisher URLs, live web search fallback)
+1. ~~Engine + CLI with attached PDFs~~
+2. ~~Automatic rulebook discovery (web search + download + verify)~~ — curated verified-URL index for top BGG games still to come
 3. Forum fallback (BGG rules subforums, Reddit) with clearly-marked community answers
 4. macOS app with highlighted-PDF-page previews
 5. Photo import of rulebook pages (Apple Vision OCR)
