@@ -319,7 +319,13 @@ struct SourceRow: View {
                     Link((source.author.map { "\($0) — " } ?? "") + "open thread", destination: url)
                         .font(.callout)
                 }
-                if source.verified {
+                if source.isVisual == true {
+                    Text("visual — check the page")
+                        .font(.caption2.weight(.semibold))
+                        .padding(.horizontal, 5).padding(.vertical, 1)
+                        .background(.orange.opacity(0.18), in: Capsule())
+                        .foregroundStyle(.orange)
+                } else if source.verified {
                     Text("verified")
                         .font(.caption2.weight(.semibold))
                         .padding(.horizontal, 5).padding(.vertical, 1)

@@ -72,6 +72,193 @@ public struct Oracle: Sendable {
         return AskOutcome(ruling: ruling, retrieved: hits, rawModelOutput: raw)
     }
 
+    // MARK: - Vision pass
+
+    static let visionSystemPrompt = """
+    You are Arbiter, a board game rules judge. You are given rulebook excerpts (text) AND images of the relevant rulebook pages. Use the images to read icons, symbols, maps, cards, diagrams, and anything the text extraction missed. Answer ONLY from this material.
+
+    Respond with a single JSON object and nothing else (no markdown fences, no prose), with this exact shape:
+    {"verdict": "FOUND_IN_RULEBOOK" | "CONFLICTING" | "NOT_FOUND", "answer": string or null, "sources": [{"page": integer, "quote": string or null, "observation": string or null}], "notes": string or null}
+
+    Hard rules:
+    - Each source must have exactly one of "quote" or "observation".
+    - "quote" is text copied VERBATIM from an excerpt or read verbatim from a page image (10-60 words, no paraphrasing).
+    - "observation" describes something visual on a page image (an icon, a diagram, a map region, card art) in 1-2 sentences. Only reference pages whose image you were actually given.
+    - "page" is the page number shown in the excerpt header or image label.
+    - If neither text nor images clearly answer the question, use "NOT_FOUND" with answer null. Never guess. Never answer from general board game knowledge.
+    - "notes" is for brief caveats. Otherwise null.
+    """
+
+    /// Cheap check: does the question ask about something visual?
+    public static func looksVisualQuestion(_ question: String) -> Bool {
+        let keywords = ["icon", "symbol", "picture", "image", "illustration", "diagram",
+                        "depicted", "drawn", "looks like", "look like", "shown on", "art ",
+                        "artwork", "color of", "colour of", "what does the map", "on the map",
+                        "on the board", "on the card", "on the tile"]
+        let lowered = " " + question.lowercased() + " "
+        return keywords.contains { lowered.contains($0) }
+    }
+
+    /// The vision pass: same retrieval, but the top pages are also rendered to
+    /// images so the model can read icons, maps, and diagrams. Text quotes are
+    /// still mechanically verified; visual observations are accepted only for
+    /// pages whose image was actually sent, and are marked as visual (the page
+    /// itself, one click away, is the evidence).
+    public func askVision(question: String, game: Game, pages: [RulebookPage],
+                          documentURLs: [URL], maxImages: Int = 4) async throws -> AskOutcome {
+        let index = TextIndex(pages: pages)
+        let hits = index.search(question, topK: 8)
+
+        // Pages to show: top hits first; for photo/short documents fall back to
+        // the first pages of the last-attached document.
+        var pagePlan: [(document: String, page: Int)] = []
+        var seenPlanned = Set<String>()
+        for hit in hits {
+            let key = "\(hit.documentName)#\(hit.pageNumber)"
+            if seenPlanned.insert(key).inserted {
+                pagePlan.append((hit.documentName, hit.pageNumber))
+            }
+        }
+        if pagePlan.isEmpty {
+            for page in pages.prefix(maxImages) {
+                pagePlan.append((page.documentName, page.pageNumber))
+            }
+        }
+        pagePlan = Array(pagePlan.prefix(maxImages))
+
+        let urlsByName = Dictionary(uniqueKeysWithValues: documentURLs.map { ($0.lastPathComponent, $0) })
+        var images: [ImageAttachment] = []
+        var imageLabels: [String] = []
+        var sentPages = Set<Int>()
+        for plan in pagePlan {
+            guard let url = urlsByName[plan.document] else { continue }
+            for rendered in PageRenderer.render(pages: [plan.page], of: url) {
+                images.append(rendered.image)
+                imageLabels.append("Image \(images.count): \(plan.document), page \(plan.page)")
+                sentPages.insert(plan.page)
+            }
+        }
+
+        guard !images.isEmpty else {
+            // Nothing renderable; behave like the text pass.
+            return try await ask(question: question, game: game, pages: pages)
+        }
+
+        var excerpts = ""
+        for (offset, chunk) in hits.enumerated() {
+            excerpts += "--- Excerpt \(offset + 1) | \(chunk.documentName) | page \(chunk.pageNumber) ---\n"
+            excerpts += chunk.text + "\n\n"
+        }
+
+        let userMessage = """
+        Game: \(game.displayName)
+        Question: \(question)
+
+        Attached page images:
+        \(imageLabels.joined(separator: "\n"))
+
+        Rulebook excerpts (text extraction of relevant pages):
+        \(excerpts.isEmpty ? "(none)" : excerpts)
+        """
+
+        let raw = try await provider.complete(
+            system: Self.visionSystemPrompt,
+            messages: [ChatMessage(role: "user", content: userMessage)],
+            images: images
+        )
+        let parsed = try Self.parseVisionRuling(raw)
+        let ruling = Self.verifyVision(parsed, against: pages, sentPages: sentPages)
+        return AskOutcome(ruling: ruling, retrieved: hits, rawModelOutput: raw)
+    }
+
+    struct VisionModelSource: Codable {
+        var page: Int
+        var quote: String?
+        var observation: String?
+    }
+
+    struct VisionModelRuling: Codable {
+        var verdict: String
+        var answer: String?
+        var sources: [VisionModelSource]?
+        var notes: String?
+    }
+
+    static func parseVisionRuling(_ raw: String) throws -> VisionModelRuling {
+        guard let start = raw.firstIndex(of: "{"), let end = raw.lastIndex(of: "}"), start < end,
+              let data = String(raw[start...end]).data(using: .utf8) else {
+            throw ArbiterError.llmResponseUnparseable("Model did not return JSON: \(raw.prefix(200))")
+        }
+        do {
+            return try JSONDecoder().decode(VisionModelRuling.self, from: data)
+        } catch {
+            throw ArbiterError.llmResponseUnparseable("Model JSON did not match the vision ruling contract: \(error.localizedDescription)")
+        }
+    }
+
+    static func verifyVision(_ model: VisionModelRuling, against pages: [RulebookPage], sentPages: Set<Int>) -> Ruling {
+        let pagesByNumber = Dictionary(grouping: pages, by: { $0.pageNumber })
+        var verifiedSources: [RulingSource] = []
+        var droppedCount = 0
+        var seenQuotes = Set<String>()
+
+        for source in model.sources ?? [] {
+            if let quote = source.quote, !quote.isEmpty {
+                let quoteKey = QuoteVerifier.normalize(quote)
+                guard !seenQuotes.contains(quoteKey) else { continue }
+                seenQuotes.insert(quoteKey)
+
+                let candidatePages = [source.page, source.page - 1, source.page + 1]
+                    .flatMap { pagesByNumber[$0] ?? [] }
+                if let match = candidatePages.first(where: { QuoteVerifier.verify(quote: quote, in: $0.text) }) {
+                    verifiedSources.append(RulingSource(
+                        kind: .rulebook, reference: match.documentName, page: match.pageNumber,
+                        quote: quote, verified: true))
+                } else if sentPages.contains(source.page) {
+                    // The model read this off the page image (text extraction may
+                    // have missed it, e.g. photos or stylized text). Keep it as a
+                    // visual source — the page is the evidence.
+                    let documentName = pagesByNumber[source.page]?.first?.documentName ?? ""
+                    verifiedSources.append(RulingSource(
+                        kind: .rulebook, reference: documentName, page: source.page,
+                        quote: quote, verified: false, isVisual: true))
+                } else {
+                    droppedCount += 1
+                }
+            } else if let observation = source.observation, !observation.isEmpty {
+                // Observations are only trusted for pages the model actually saw.
+                guard sentPages.contains(source.page) else {
+                    droppedCount += 1
+                    continue
+                }
+                let documentName = pagesByNumber[source.page]?.first?.documentName ?? ""
+                verifiedSources.append(RulingSource(
+                    kind: .rulebook, reference: documentName, page: source.page,
+                    quote: observation, verified: false, isVisual: true))
+            } else {
+                droppedCount += 1
+            }
+        }
+
+        let verdict = Verdict(rawValue: model.verdict) ?? .notFound
+        var notes = model.notes
+
+        switch verdict {
+        case .foundInRulebook, .conflicting:
+            if verifiedSources.isEmpty {
+                return Ruling(verdict: .notFound, answer: nil, sources: [],
+                              notes: "The model's citations could not be verified, so the answer was withheld.")
+            }
+            if droppedCount > 0 {
+                let dropNote = "\(droppedCount) unverifiable citation(s) were dropped."
+                notes = [notes, dropNote].compactMap { $0 }.joined(separator: " ")
+            }
+            return Ruling(verdict: verdict, answer: model.answer, sources: verifiedSources, notes: notes)
+        case .notFound, .foundInForums:
+            return Ruling(verdict: .notFound, answer: nil, sources: [], notes: notes)
+        }
+    }
+
     // MARK: - Forum fallback
 
     static let forumSystemPrompt = """

@@ -28,9 +28,12 @@ public struct RulingSource: Codable, Sendable {
     public var author: String?
     /// Complete text of a forum post, for expanded display.
     public var fullText: String?
+    /// True when this source is a visual observation of a page image (cannot be
+    /// mechanically verified like a text quote; the page itself is the evidence).
+    public var isVisual: Bool?
 
     public init(kind: SourceKind, reference: String, page: Int?, quote: String, verified: Bool,
-                author: String? = nil, fullText: String? = nil) {
+                author: String? = nil, fullText: String? = nil, isVisual: Bool? = nil) {
         self.kind = kind
         self.reference = reference
         self.page = page
@@ -38,6 +41,7 @@ public struct RulingSource: Codable, Sendable {
         self.verified = verified
         self.author = author
         self.fullText = fullText
+        self.isVisual = isVisual
     }
 }
 

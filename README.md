@@ -64,7 +64,7 @@ Config lives at `~/.arbiter/config.json`; sessions and cached rulebooks at `~/.a
 6. ~~Photo import of rulebook pages (Apple Vision OCR): drag photos onto the app, File → Attach Photos, Continuity Camera, or `arbiter add-photos`; shots become a searchable, citable rulebook~~
 7. Fine-tuned small local model distilled from logged Q&A — ~~logging~~ (every ask now lands in `~/.arbiter/log/asks.jsonl` with retrieved context and raw model output); training phase comes once real usage accumulates
 8. Phone access (Mac serves the web UI on LAN, hosted later)
-9. Vision: a model that can see the rulebook's icons, cards, and maps (pairs with a VLM backend)
+9. ~~Vision: questions about icons, maps, cards, and diagrams get a vision pass — relevant pages are rendered to images and sent to a vision model (auto-detected VLM in LM Studio, or Claude). Text quotes stay mechanically verified; visual claims are page-anchored observations marked "visual — check the page". Runs automatically for visual-looking questions and as a retry when text comes up empty; `--vision` / `--no-vision` to override.~~
 
 ## License
 

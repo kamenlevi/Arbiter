@@ -11,10 +11,20 @@ public struct ArbiterConfig: Codable, Sendable {
         public var baseURL: String
         /// Empty string means "ask the server for its first loaded model".
         public var model: String
+        /// Vision model for image questions. Empty = auto-detect an installed VLM.
+        public var visionModel: String
 
-        public init(baseURL: String = "http://127.0.0.1:1234/v1", model: String = "") {
+        public init(baseURL: String = "http://127.0.0.1:1234/v1", model: String = "", visionModel: String = "") {
             self.baseURL = baseURL
             self.model = model
+            self.visionModel = visionModel
+        }
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            baseURL = try container.decodeIfPresent(String.self, forKey: .baseURL) ?? "http://127.0.0.1:1234/v1"
+            model = try container.decodeIfPresent(String.self, forKey: .model) ?? ""
+            visionModel = try container.decodeIfPresent(String.self, forKey: .visionModel) ?? ""
         }
     }
 
@@ -88,7 +98,7 @@ public struct ArbiterConfig: Codable, Sendable {
             guard let url = URL(string: lmstudio.baseURL) else {
                 throw ArbiterError.invalidConfiguration("Invalid LM Studio base URL: \(lmstudio.baseURL)")
             }
-            return OpenAICompatProvider(baseURL: url, model: lmstudio.model)
+            return OpenAICompatProvider(baseURL: url, model: lmstudio.model, visionModel: lmstudio.visionModel)
         case .anthropic:
             guard let key = ProcessInfo.processInfo.environment["ANTHROPIC_API_KEY"], !key.isEmpty else {
                 throw ArbiterError.invalidConfiguration("Provider is 'anthropic' but ANTHROPIC_API_KEY is not set.")

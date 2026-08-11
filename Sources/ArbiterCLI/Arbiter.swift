@@ -253,6 +253,12 @@ struct Ask: AsyncParsableCommand {
     @Flag(name: .long, help: "Print the complete text of cited forum posts, not just the key quotes.")
     var full = false
 
+    @Flag(name: .long, help: "Force the vision pass (send page images to the vision model).")
+    var vision = false
+
+    @Flag(name: .customLong("no-vision"), help: "Never send page images, even for visual questions.")
+    var noVision = false
+
     func run() async throws {
         let text = question.joined(separator: " ")
         guard !text.isEmpty else {
@@ -288,7 +294,25 @@ struct Ask: AsyncParsableCommand {
 
         let oracle = Oracle(provider: provider)
         let startedAt = Date()
-        let outcome = try await oracle.ask(question: text, game: gameSession.game, pages: pages)
+        let documentURLs = gameSession.pdfPaths.map { URL(fileURLWithPath: $0) }
+        let visionAvailable = provider.supportsVision && !noVision
+
+        var outcome: Oracle.AskOutcome
+        if visionAvailable && (vision || Oracle.looksVisualQuestion(text)) {
+            Terminal.info("Visual question — sending page images to the vision model…")
+            outcome = try await oracle.askVision(question: text, game: gameSession.game,
+                                                 pages: pages, documentURLs: documentURLs)
+        } else {
+            outcome = try await oracle.ask(question: text, game: gameSession.game, pages: pages)
+            if outcome.ruling.verdict == .notFound && visionAvailable {
+                Terminal.info("Not found in the extracted text — looking at the pages with the vision model…")
+                if let visionOutcome = try? await oracle.askVision(question: text, game: gameSession.game,
+                                                                   pages: pages, documentURLs: documentURLs),
+                   visionOutcome.ruling.verdict != .notFound {
+                    outcome = visionOutcome
+                }
+            }
+        }
         let ruling = outcome.ruling
         Terminal.printRuling(ruling, showFullPosts: full)
 

@@ -4,6 +4,7 @@ import Foundation
 /// high-quality brain during Phase 1; requires ANTHROPIC_API_KEY.
 public struct AnthropicProvider: LLMProvider {
     public let name = "anthropic"
+    public let supportsVision = true
     let apiKey: String
     let model: String
 
@@ -13,11 +14,30 @@ public struct AnthropicProvider: LLMProvider {
     }
 
     public func complete(system: String, messages: [ChatMessage]) async throws -> String {
+        try await complete(system: system, messages: messages, images: [])
+    }
+
+    public func complete(system: String, messages: [ChatMessage], images: [ImageAttachment]) async throws -> String {
+        var payloadMessages: [[String: Any]] = []
+        for (offset, message) in messages.enumerated() {
+            if offset == messages.count - 1 && message.role == "user" && !images.isEmpty {
+                var blocks: [[String: Any]] = images.map { image in
+                    ["type": "image",
+                     "source": ["type": "base64", "media_type": image.mimeType,
+                                "data": image.data.base64EncodedString()]]
+                }
+                blocks.append(["type": "text", "text": message.content])
+                payloadMessages.append(["role": message.role, "content": blocks])
+            } else {
+                payloadMessages.append(["role": message.role, "content": message.content])
+            }
+        }
+
         let payload: [String: Any] = [
             "model": model,
             "max_tokens": 8192,
             "system": system,
-            "messages": messages.map { ["role": $0.role, "content": $0.content] },
+            "messages": payloadMessages,
         ]
 
         var request = URLRequest(url: URL(string: "https://api.anthropic.com/v1/messages")!)

@@ -38,7 +38,12 @@ enum Terminal {
             for source in ruling.sources {
                 var location = source.page.map { "\(source.reference), page \($0)" } ?? source.reference
                 if let author = source.author { location = "\(author) — \(location)" }
-                let badge = source.verified ? paint("[verified]", "32") : paint("[unverified]", "33")
+                let badge: String
+                if source.isVisual == true {
+                    badge = paint("[visual — check the page yourself]", "33")
+                } else {
+                    badge = source.verified ? paint("[verified]", "32") : paint("[unverified]", "33")
+                }
                 print("  • \(location) \(badge)")
                 print("    \(paint("“\(source.quote)”", "36"))")
                 if showFullPosts, let fullText = source.fullText {

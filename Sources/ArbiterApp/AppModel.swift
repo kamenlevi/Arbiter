@@ -272,7 +272,24 @@ final class AppModel: ObservableObject {
                 let provider = try ArbiterConfig.load().makeProvider()
                 let oracle = Oracle(provider: provider)
                 let startedAt = Date()
-                let outcome = try await oracle.ask(question: trimmed, game: session.game, pages: pages)
+                let documentURLs = session.pdfPaths.map { URL(fileURLWithPath: $0) }
+
+                var outcome: Oracle.AskOutcome
+                if provider.supportsVision && Oracle.looksVisualQuestion(trimmed) {
+                    log("Visual question — sending page images to the vision model…")
+                    outcome = try await oracle.askVision(question: trimmed, game: session.game,
+                                                         pages: pages, documentURLs: documentURLs)
+                } else {
+                    outcome = try await oracle.ask(question: trimmed, game: session.game, pages: pages)
+                    if outcome.ruling.verdict == .notFound && provider.supportsVision {
+                        log("Not found in the extracted text — looking at the pages with the vision model…")
+                        if let visionOutcome = try? await oracle.askVision(question: trimmed, game: session.game,
+                                                                           pages: pages, documentURLs: documentURLs),
+                           visionOutcome.ruling.verdict != .notFound {
+                            outcome = visionOutcome
+                        }
+                    }
+                }
                 let ruling = outcome.ruling
                 update(itemID, in: session.id) { $0.ruling = ruling }
 
