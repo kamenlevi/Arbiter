@@ -13,7 +13,7 @@ enum Terminal {
     static func warn(_ message: String) { print(paint(message, "33")) }
     static func success(_ message: String) { print(paint(message, "32")) }
 
-    static func printRuling(_ ruling: Ruling) {
+    static func printRuling(_ ruling: Ruling, showFullPosts: Bool = false) {
         print("")
         switch ruling.verdict {
         case .foundInRulebook:
@@ -36,10 +36,18 @@ enum Terminal {
             print("")
             print(paint("Sources:", "1"))
             for source in ruling.sources {
-                let location = source.page.map { "\(source.reference), page \($0)" } ?? source.reference
+                var location = source.page.map { "\(source.reference), page \($0)" } ?? source.reference
+                if let author = source.author { location = "\(author) — \(location)" }
                 let badge = source.verified ? paint("[verified]", "32") : paint("[unverified]", "33")
                 print("  • \(location) \(badge)")
                 print("    \(paint("“\(source.quote)”", "36"))")
+                if showFullPosts, let fullText = source.fullText {
+                    print(paint("    ┌ full post ────", "2"))
+                    for line in fullText.split(separator: "\n", omittingEmptySubsequences: false) {
+                        print(paint("    │ ", "2") + String(line))
+                    }
+                    print(paint("    └───────────────", "2"))
+                }
             }
         }
 

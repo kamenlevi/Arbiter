@@ -197,6 +197,12 @@ struct Ask: AsyncParsableCommand {
     @Option(name: .long, help: "Session id to ask in (defaults to the current session).")
     var session: String?
 
+    @Flag(name: .customLong("no-forums"), help: "Don't fall back to community forums when the rulebook doesn't settle it.")
+    var noForums = false
+
+    @Flag(name: .long, help: "Print the complete text of cited forum posts, not just the key quotes.")
+    var full = false
+
     func run() async throws {
         let text = question.joined(separator: " ")
         guard !text.isEmpty else {
@@ -230,8 +236,34 @@ struct Ask: AsyncParsableCommand {
         let provider = try config.makeProvider()
         Terminal.info("Consulting the rulebook (\(pages.count) pages, provider: \(provider.name))…")
 
-        let ruling = try await Oracle(provider: provider).ask(question: text, game: gameSession.game, pages: pages)
-        Terminal.printRuling(ruling)
+        let oracle = Oracle(provider: provider)
+        let ruling = try await oracle.ask(question: text, game: gameSession.game, pages: pages)
+        Terminal.printRuling(ruling, showFullPosts: full)
+
+        // The rulebook didn't settle it — go ask the community.
+        guard !noForums, ruling.verdict == .notFound || ruling.verdict == .conflicting else { return }
+
+        Terminal.info("Checking BGG community forums…")
+        let threads = try await ForumSearch().findThreads(
+            question: text,
+            game: gameSession.game,
+            onProgress: { message in Terminal.info("  \(message)") }
+        )
+        guard !threads.isEmpty else {
+            Terminal.warn("No relevant forum discussions found either. This one's genuinely unresolved — house-rule it.")
+            return
+        }
+
+        let forumRuling = try await oracle.askForums(question: text, game: gameSession.game, threads: threads)
+        if forumRuling.verdict == .notFound {
+            Terminal.warn("Found \(threads.count) related discussion(s), but none verifiably answered this question:")
+            for thread in threads {
+                print("  • \(thread.title)\n    \(thread.url)")
+            }
+            Terminal.warn("Genuinely unresolved as far as I can tell — house-rule it.")
+        } else {
+            Terminal.printRuling(forumRuling, showFullPosts: full)
+        }
     }
 }
 

@@ -20,6 +20,7 @@ public struct Oracle: Sendable {
     - Every claim in "answer" must be supported by at least one source whose "quote" is copied VERBATIM from an excerpt: exact wording, no paraphrasing, no ellipses. Keep quotes between 10 and 60 words.
     - Each source's "page" must be the page number shown in the excerpt's header.
     - If the excerpts do not clearly answer the question, use verdict "NOT_FOUND" with answer null. Never guess. Never answer from general board game knowledge.
+    - If the question is about a specific card, bird, tile, or component that the excerpts never mention by name, do NOT generalize from broader rules: use "NOT_FOUND". A community-answer fallback will handle it.
     - If excerpts genuinely contradict each other, use "CONFLICTING" and quote both passages.
     - "notes" is for brief caveats (edition differences, related rules worth checking). Otherwise null.
     """
@@ -66,6 +67,127 @@ public struct Oracle: Sendable {
         return Self.verify(parsed, against: pages)
     }
 
+    // MARK: - Forum fallback
+
+    static let forumSystemPrompt = """
+    You are Arbiter, a board game rules judge. The official rulebook did not settle this question, so you are now reading community forum posts. Answer using ONLY the forum posts provided in the user message.
+
+    Respond with a single JSON object and nothing else (no markdown fences, no prose), with this exact shape:
+    {"verdict": "FOUND_IN_FORUMS" | "CONFLICTING" | "NOT_FOUND", "answer": string or null, "sources": [{"post": integer, "quote": string}], "notes": string or null}
+
+    Hard rules:
+    - Every claim in "answer" must be supported by at least one source whose "quote" is copied VERBATIM from a post: exact wording, no paraphrasing, no ellipses. Keep quotes between 10 and 60 words.
+    - Each source's "post" is the post number shown in that post's header.
+    - Community posts are opinions. Prefer posts that cite the rulebook, a designer, or a publisher. If posts genuinely disagree, use "CONFLICTING" and quote both sides.
+    - If the posts don't answer the question, use "NOT_FOUND" with answer null. Never guess, never answer from general knowledge.
+    - "notes" is for brief caveats (e.g. the answer comes from user consensus, not an official source). Otherwise null.
+    """
+
+    /// Answers a question from BGG forum posts. Same mechanical honesty as the
+    /// rulebook path: quotes are verified against the fetched post text.
+    public func askForums(question: String, game: Game, threads: [ForumThread]) async throws -> Ruling {
+        let posts = threads.flatMap { thread in thread.posts.map { (thread: thread, post: $0) } }
+        guard !posts.isEmpty else {
+            return Ruling(verdict: .notFound, answer: nil, sources: [], notes: "No forum posts found to consult.")
+        }
+
+        var excerpts = ""
+        for (offset, entry) in posts.enumerated() {
+            excerpts += "--- Post \(offset + 1) | thread: \(entry.thread.title) | by \(entry.post.author) ---\n"
+            excerpts += entry.post.text + "\n\n"
+        }
+
+        let userMessage = """
+        Game: \(game.displayName)
+        Question: \(question)
+
+        Forum posts:
+        \(excerpts)
+        """
+
+        let raw = try await provider.complete(
+            system: Self.forumSystemPrompt,
+            messages: [ChatMessage(role: "user", content: userMessage)]
+        )
+        let parsed = try Self.parseForumRuling(raw)
+        return Self.verifyForums(parsed, posts: posts.map(\.post))
+    }
+
+    struct ForumModelSource: Codable {
+        var post: Int
+        var quote: String
+    }
+
+    struct ForumModelRuling: Codable {
+        var verdict: String
+        var answer: String?
+        var sources: [ForumModelSource]?
+        var notes: String?
+    }
+
+    static func parseForumRuling(_ raw: String) throws -> ForumModelRuling {
+        guard let start = raw.firstIndex(of: "{"), let end = raw.lastIndex(of: "}"), start < end,
+              let data = String(raw[start...end]).data(using: .utf8) else {
+            throw ArbiterError.llmResponseUnparseable("Model did not return JSON: \(raw.prefix(200))")
+        }
+        do {
+            return try JSONDecoder().decode(ForumModelRuling.self, from: data)
+        } catch {
+            throw ArbiterError.llmResponseUnparseable("Model JSON did not match the forum ruling contract: \(error.localizedDescription)")
+        }
+    }
+
+    /// Quote verification for forum posts: check the claimed post first, then
+    /// fall back to scanning all posts (the model sometimes mixes up numbers).
+    static func verifyForums(_ model: ForumModelRuling, posts: [ForumPost]) -> Ruling {
+        var verifiedSources: [RulingSource] = []
+        var droppedCount = 0
+
+        for source in model.sources ?? [] {
+            var matched: ForumPost?
+            let claimedIndex = source.post - 1
+            if posts.indices.contains(claimedIndex),
+               QuoteVerifier.verify(quote: source.quote, in: posts[claimedIndex].text) {
+                matched = posts[claimedIndex]
+            } else {
+                matched = posts.first { QuoteVerifier.verify(quote: source.quote, in: $0.text) }
+            }
+
+            if let matched {
+                verifiedSources.append(RulingSource(
+                    kind: .forum,
+                    reference: matched.url,
+                    page: nil,
+                    quote: source.quote,
+                    verified: true,
+                    author: matched.author,
+                    fullText: matched.text
+                ))
+            } else {
+                droppedCount += 1
+            }
+        }
+
+        let verdict = Verdict(rawValue: model.verdict) ?? .notFound
+        var notes = model.notes
+
+        switch verdict {
+        case .foundInForums, .conflicting:
+            if verifiedSources.isEmpty {
+                return Ruling(verdict: .notFound, answer: nil, sources: [],
+                              notes: "The model's forum citations could not be verified against the fetched posts, so the answer was withheld.")
+            }
+            if droppedCount > 0 {
+                let dropNote = "\(droppedCount) unverifiable citation(s) were dropped."
+                notes = [notes, dropNote].compactMap { $0 }.joined(separator: " ")
+            }
+            return Ruling(verdict: verdict == .conflicting ? .conflicting : .foundInForums,
+                          answer: model.answer, sources: verifiedSources, notes: notes)
+        case .notFound, .foundInRulebook:
+            return Ruling(verdict: .notFound, answer: nil, sources: [], notes: notes)
+        }
+    }
+
     // MARK: - Model output parsing
 
     struct ModelSource: Codable {
@@ -105,8 +227,14 @@ public struct Oracle: Sendable {
 
         var verifiedSources: [RulingSource] = []
         var droppedCount = 0
+        var seenQuotes = Set<String>()
 
         for source in model.sources ?? [] {
+            // Models sometimes cite the same passage twice; keep one.
+            let quoteKey = QuoteVerifier.normalize(source.quote)
+            guard !seenQuotes.contains(quoteKey) else { continue }
+            seenQuotes.insert(quoteKey)
+
             // Check the claimed page first, then neighbors (PDF page labels are
             // often off by one from printed page numbers).
             let candidatePages = [source.page, source.page - 1, source.page + 1]

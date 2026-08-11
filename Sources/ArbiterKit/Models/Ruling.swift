@@ -24,13 +24,20 @@ public struct RulingSource: Codable, Sendable {
     public var quote: String
     /// True once the quote has been string-matched against the source document.
     public var verified: Bool
+    /// Author of a forum post, when the source is a forum answer.
+    public var author: String?
+    /// Complete text of a forum post, for expanded display.
+    public var fullText: String?
 
-    public init(kind: SourceKind, reference: String, page: Int?, quote: String, verified: Bool) {
+    public init(kind: SourceKind, reference: String, page: Int?, quote: String, verified: Bool,
+                author: String? = nil, fullText: String? = nil) {
         self.kind = kind
         self.reference = reference
         self.page = page
         self.quote = quote
         self.verified = verified
+        self.author = author
+        self.fullText = fullText
     }
 }
 

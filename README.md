@@ -31,7 +31,7 @@ ArbiterKit (engine library)
 ├── Pipeline/     Oracle (retrieve → ask → parse) + QuoteVerifier (the trust core)
 ├── Sessions/     Per-game sessions with persistent state (~/.arbiter)
 ├── Discovery/    Rulebook PDF discovery: DuckDuckGo search → scoring → download → verification
-└── Forums/       [stub] BGG/Reddit community-answer fallback
+└── Forums/       BGG community-answer fallback (thread discovery + geekdo JSON API)
 
 ArbiterCLI → the `arbiter` command (thin client over ArbiterKit)
 ```
@@ -58,7 +58,7 @@ Config lives at `~/.arbiter/config.json`; sessions and cached rulebooks at `~/.a
 
 1. ~~Engine + CLI with attached PDFs~~
 2. ~~Automatic rulebook discovery (web search + download + verify)~~ — curated verified-URL index for top BGG games still to come
-3. Forum fallback (BGG rules subforums, Reddit) with clearly-marked community answers
+3. ~~Forum fallback: when the rulebook doesn't settle it, BGG threads are read and community answers returned with verified quotes and links (`--no-forums` to skip, `--full` for complete posts)~~ — Reddit needs OAuth, maybe later
 4. macOS app with highlighted-PDF-page previews
 5. Photo import of rulebook pages (Apple Vision OCR)
 6. Fine-tuned small local model distilled from logged Q&A (the app trains its own brain)
