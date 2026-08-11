@@ -113,7 +113,7 @@ extension Oracle {
     }
 
     /// Finds [p. 4], [p 4], [page 4], [pp. 4-5] style citations.
-    static func extractCitedPages(from text: String) -> [Int] {
+    public static func extractCitedPages(from text: String) -> [Int] {
         let pattern = #"\[p(?:p|age|g)?\.?\s*(\d{1,3})(?:\s*[-–,]\s*(\d{1,3}))?\]"#
         guard let regex = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]) else { return [] }
         var pages = Set<Int>()
