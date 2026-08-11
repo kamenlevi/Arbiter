@@ -82,6 +82,10 @@ public struct RulebookDiscovery: Sendable {
                 onProgress("Rejected \(url.lastPathComponent): doesn't look like the \(game.name) rulebook.")
                 continue
             }
+            guard Self.looksEnglish(sampleText) else {
+                onProgress("Rejected \(url.lastPathComponent): not in English.")
+                continue
+            }
 
             let fileName = Self.sanitizedFileName(for: game, from: url)
             let destination = directory.appendingPathComponent(fileName)
@@ -91,6 +95,36 @@ public struct RulebookDiscovery: Sendable {
 
         onProgress("No candidate survived verification.")
         return nil
+    }
+
+    /// Downloads a rulebook already resolved by the curated index. Integrity is
+    /// still checked: PDF magic bytes, the game-name gate, and the recorded
+    /// checksum (a mismatch is reported but tolerated if the content gates pass,
+    /// since publishers do re-upload revised rulebooks).
+    public func downloadFromIndex(
+        entry: RulebookIndexEntry,
+        game: Game,
+        into directory: URL,
+        onProgress: @Sendable (String) -> Void = { _ in }
+    ) async throws -> DiscoveredRulebook? {
+        guard let url = URL(string: entry.url) else { return nil }
+        onProgress("Curated index has this rulebook: \(url.host ?? entry.url)")
+        guard let data = try? await download(url), Self.looksLikePDF(data) else {
+            onProgress("Index URL no longer serves a PDF; falling back to web search.")
+            return nil
+        }
+        if RulebookIndex.sha256Hex(of: data) != entry.sha256 {
+            onProgress("Note: the file changed since it was indexed (publisher update?). Re-verifying…")
+        }
+        guard let document = PDFDocument(data: data), document.pageCount > 0,
+              Self.textMentionsGame(Self.extractSample(from: document, maxPages: 6), game: game) else {
+            onProgress("Index URL failed verification; falling back to web search.")
+            return nil
+        }
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let destination = directory.appendingPathComponent(Self.sanitizedFileName(for: game, from: url))
+        try data.write(to: destination)
+        return DiscoveredRulebook(sourceURL: url, localFile: destination, pageCount: document.pageCount)
     }
 
     // MARK: - Candidate scoring
@@ -133,6 +167,15 @@ public struct RulebookDiscovery: Sendable {
             text += "\n"
         }
         return text
+    }
+
+    /// Cheap language gate: reject rulebooks that are mostly non-Latin script
+    /// (translations hosted by regional shops pass the name check otherwise).
+    static func looksEnglish(_ text: String) -> Bool {
+        let letters = text.unicodeScalars.filter { CharacterSet.letters.contains($0) }
+        guard letters.count > 200 else { return true } // too little text to judge
+        let nonLatin = letters.filter { $0.value > 0x24F }.count
+        return Double(nonLatin) / Double(letters.count) < 0.2
     }
 
     /// The downloaded PDF must mention the game by name in its opening pages.

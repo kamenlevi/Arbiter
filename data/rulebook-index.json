@@ -1,0 +1,249 @@
+{
+  "entries" : [
+    {
+      "bggID" : 224517,
+      "fetchedAt" : "2026-08-11T11:44:18Z",
+      "name" : "Brass: Birmingham",
+      "pageCount" : 7,
+      "rank" : 1,
+      "sha256" : "71916357bca0b51d26e646348f21f98715390b0a8d5772fe0b3f5fdfd63aeffc",
+      "url" : "https:\/\/cdn.1j1ju.com\/medias\/60\/39\/64-brass-birmingham-rulebook.pdf",
+      "yearPublished" : 2018
+    },
+    {
+      "bggID" : 342942,
+      "fetchedAt" : "2026-08-11T11:44:28Z",
+      "name" : "Ark Nova",
+      "pageCount" : 20,
+      "rank" : 2,
+      "sha256" : "f6b4eedc68e993f61b4c5cb5d99bb4af399da0be3de4781321bcba1ba44516f6",
+      "url" : "https:\/\/officialgamerules.org\/wp-content\/uploads\/2025\/02\/Ark-Nova-Rulebook.pdf",
+      "yearPublished" : 2021
+    },
+    {
+      "bggID" : 174430,
+      "fetchedAt" : "2026-08-11T11:44:50Z",
+      "name" : "Gloomhaven",
+      "pageCount" : 52,
+      "rank" : 4,
+      "sha256" : "9965c76dfc747c82a4013d645e95f5ffc64692865617527734199b064a2117fe",
+      "url" : "https:\/\/cdn.1j1ju.com\/medias\/8d\/c5\/21-gloomhaven-rulebook.pdf",
+      "yearPublished" : 2017
+    },
+    {
+      "bggID" : 397598,
+      "fetchedAt" : "2026-08-11T11:45:10Z",
+      "name" : "Dune: Imperium – Uprising",
+      "pageCount" : 20,
+      "rank" : 5,
+      "sha256" : "0a8daa36f73c09316143d05bbd5d845183d1ae6f56ce211d93c59b360074f7db",
+      "url" : "https:\/\/board-game-rules.com\/wp-content\/uploads\/2025\/01\/dune-imperium-uprising_Official-Rules.pdf",
+      "yearPublished" : 2023
+    },
+    {
+      "bggID" : 316554,
+      "fetchedAt" : "2026-08-11T11:45:21Z",
+      "name" : "Dune: Imperium",
+      "pageCount" : 20,
+      "rank" : 6,
+      "sha256" : "0472bf7bfc04b7f3a07fd1454b8a472b65b3d5bfea8bad881b3c7b725a04f862",
+      "url" : "https:\/\/cdn.1j1ju.com\/medias\/17\/a9\/6d-dune-imperium-rulebook.pdf",
+      "yearPublished" : 2020
+    },
+    {
+      "bggID" : 233078,
+      "fetchedAt" : "2026-08-11T11:45:39Z",
+      "name" : "Twilight Imperium: Fourth Edition",
+      "pageCount" : 25,
+      "rank" : 7,
+      "sha256" : "68a7f69154d7d8e5583d618c2d29afefb2ce73ee3de5c24bdc77586c7108176c",
+      "url" : "https:\/\/cdn.1j1ju.com\/medias\/ad\/a7\/0b-twilight-imperium-quatrieme-edition-rulebook.pdf",
+      "yearPublished" : 2017
+    },
+    {
+      "bggID" : 115746,
+      "fetchedAt" : "2026-08-11T11:45:55Z",
+      "name" : "War of the Ring: Second Edition",
+      "pageCount" : 48,
+      "rank" : 8,
+      "sha256" : "78dc1aea9f6fc64fa88f5f13f90e8b093f4a4f96f962987f49d4d3172b4b7353",
+      "url" : "https:\/\/meepletron-storage.s3.us-east-2.amazonaws.com\/resources\/war-of-the-ring-second-edition-rulebook.pdf",
+      "yearPublished" : 2011
+    },
+    {
+      "bggID" : 167791,
+      "fetchedAt" : "2026-08-11T11:46:03Z",
+      "name" : "Terraforming Mars",
+      "pageCount" : 16,
+      "rank" : 9,
+      "sha256" : "800e1f4b857c951e31613ee00b4d6937d3040ffa6145f7eacdd983f10097c2d1",
+      "url" : "https:\/\/cdn.1j1ju.com\/medias\/13\/3f\/fb-terraforming-mars-rule.pdf",
+      "yearPublished" : 2016
+    },
+    {
+      "bggID" : 187645,
+      "fetchedAt" : "2026-08-11T11:46:23Z",
+      "name" : "Star Wars: Rebellion",
+      "pageCount" : 20,
+      "rank" : 10,
+      "sha256" : "b26b98139d694e9f42cb36060ec82fdc3000ab753d29809be03b7bc44d8598fc",
+      "url" : "https:\/\/board-game-rules.com\/wp-content\/uploads\/2025\/01\/star-wars-rebellion_Official-Rules.pdf",
+      "yearPublished" : 2016
+    },
+    {
+      "bggID" : 162886,
+      "fetchedAt" : "2026-08-11T11:46:58Z",
+      "name" : "Spirit Island",
+      "pageCount" : 32,
+      "rank" : 11,
+      "sha256" : "9e0cc1383716cbcec53ebe0d437501f0fc14308dcc5f074edaeea647e1d9d599",
+      "url" : "https:\/\/gamers-hq.de\/media\/pdf\/de\/e2\/8e\/Spirit_island_Rulebook.pdf",
+      "yearPublished" : 2017
+    },
+    {
+      "bggID" : 291457,
+      "fetchedAt" : "2026-08-11T11:47:12Z",
+      "name" : "Gloomhaven: Jaws of the Lion",
+      "pageCount" : 32,
+      "rank" : 12,
+      "sha256" : "5ece90b8054527a29ba56600d99a9b88c02fb567ee8334aac9bf9f70978f8fcb",
+      "url" : "https:\/\/cdn.1j1ju.com\/medias\/c1\/6f\/d7-gloomhaven-jaws-of-the-lion-rulebook.pdf",
+      "yearPublished" : 2020
+    },
+    {
+      "bggID" : 220308,
+      "fetchedAt" : "2026-08-11T11:47:22Z",
+      "name" : "Gaia Project",
+      "pageCount" : 24,
+      "rank" : 13,
+      "sha256" : "23331c7527cf3364de847ef5ca7de563f0fbbd906d0cd1932e54783cb6c24043",
+      "url" : "https:\/\/cdn.1j1ju.com\/medias\/98\/91\/61-gaia-project-rulebook.pdf",
+      "yearPublished" : 2017
+    },
+    {
+      "bggID" : 418059,
+      "fetchedAt" : "2026-08-11T11:47:47Z",
+      "name" : "SETI: Search for Extraterrestrial Intelligence",
+      "pageCount" : 4,
+      "rank" : 14,
+      "sha256" : "c6e38986399164d229f55e7db7bfaae08348a16d6b981ab2bf2435a5897494dc",
+      "url" : "https:\/\/iaaspace.org\/wp-content\/uploads\/iaa\/Scientific%20Activity\/iaasetideclaration.pdf",
+      "yearPublished" : 2024
+    },
+    {
+      "bggID" : 338960,
+      "fetchedAt" : "2026-08-11T11:48:12Z",
+      "name" : "Slay the Spire: The Board Game",
+      "pageCount" : 24,
+      "rank" : 15,
+      "sha256" : "4507546fcb8e72eb7228cf9aabaff443f696b76df1b5f04c0c01ee1a8228ce50",
+      "url" : "https:\/\/contentiongames.com\/_images\/STS_KS_Rulebook.pdf",
+      "yearPublished" : 2024
+    },
+    {
+      "bggID" : 12333,
+      "fetchedAt" : "2026-08-11T11:48:22Z",
+      "name" : "Twilight Struggle",
+      "pageCount" : 24,
+      "rank" : 16,
+      "sha256" : "37578f71b587222c79e98ccbb3ad183d7c8303915562cedc03de030b1e642cd9",
+      "url" : "https:\/\/cdn.1j1ju.com\/medias\/96\/ab\/a4-twilight-struggle-rulebook.pdf",
+      "yearPublished" : 2005
+    },
+    {
+      "bggID" : 84876,
+      "fetchedAt" : "2026-08-11T11:48:33Z",
+      "name" : "The Castles of Burgundy",
+      "pageCount" : 12,
+      "rank" : 17,
+      "sha256" : "6fb4eb68f7fc788d9c68f325e310648def996faf16016aa81140c6f3dc798b1c",
+      "url" : "https:\/\/cdn.1j1ju.com\/medias\/04\/f5\/f9-the-castles-of-burgundy-rulebook.pdf",
+      "yearPublished" : 2011
+    },
+    {
+      "bggID" : 182028,
+      "fetchedAt" : "2026-08-11T11:49:03Z",
+      "name" : "Through the Ages: A New Story of Civilization",
+      "pageCount" : 12,
+      "rank" : 18,
+      "sha256" : "8159de133667a4ea467629787a18b7c5d73c5f313aaf3f668f1ceb27d03c193e",
+      "url" : "https:\/\/board-game-rules.com\/wp-content\/uploads\/2025\/01\/through-the-ages-a-new-story-of-civilization_Official-Rules.pdf",
+      "yearPublished" : 2015
+    },
+    {
+      "bggID" : 421006,
+      "fetchedAt" : "2026-08-11T11:49:17Z",
+      "name" : "The Lord of the Rings: Duel for Middle-earth",
+      "pageCount" : 8,
+      "rank" : 19,
+      "sha256" : "4c0e32ba164b92754db2c62e91ac300d995fe2ccb878ad97e13959eae90c39c3",
+      "url" : "https:\/\/board-game-rules.com\/wp-content\/uploads\/2025\/01\/the-lord-of-the-rings-duel-for-middle-earth_Official-Rules.pdf",
+      "yearPublished" : 2024
+    },
+    {
+      "bggID" : 295770,
+      "fetchedAt" : "2026-08-11T11:49:46Z",
+      "name" : "Frosthaven",
+      "pageCount" : 84,
+      "rank" : 20,
+      "sha256" : "bf53b8260cd1a567d6d9f9db37b9237179e236c8b59d31f6149787292bbc7008",
+      "url" : "https:\/\/board-game-rules.com\/wp-content\/uploads\/2025\/01\/frosthaven_Official-Rules.pdf",
+      "yearPublished" : 2022
+    },
+    {
+      "bggID" : 193738,
+      "fetchedAt" : "2026-08-11T11:49:59Z",
+      "name" : "Great Western Trail",
+      "pageCount" : 16,
+      "rank" : 21,
+      "sha256" : "cac8a877656f5d8fe56016ab13c4ab71a74baf0b4b19644502d00d8dd8a1d512",
+      "url" : "https:\/\/cdn.1j1ju.com\/medias\/10\/1c\/e0-great-western-trail-rulebook.pdf",
+      "yearPublished" : 2016
+    },
+    {
+      "bggID" : 28720,
+      "fetchedAt" : "2026-08-11T11:50:11Z",
+      "name" : "Brass: Lancashire",
+      "pageCount" : 7,
+      "rank" : 22,
+      "sha256" : "9b9c27c6d8b660f2cbc8bfd9a9f032580589bad3ae6ee25f2ea770a11653d574",
+      "url" : "https:\/\/cdn.1j1ju.com\/medias\/0d\/25\/6d-brass-lancashire-rulebook.pdf",
+      "yearPublished" : 2007
+    },
+    {
+      "bggID" : 246900,
+      "fetchedAt" : "2026-08-11T11:50:28Z",
+      "name" : "Eclipse: Second Dawn for the Galaxy",
+      "pageCount" : 32,
+      "rank" : 23,
+      "sha256" : "bd13229470079df4df34fb2c6b1126172985b89b856984f5fb9f46a160370b79",
+      "url" : "https:\/\/cdn.1j1ju.com\/medias\/48\/0e\/83-eclipse-rulebook.pdf",
+      "yearPublished" : 2020
+    },
+    {
+      "bggID" : 173346,
+      "fetchedAt" : "2026-08-11T11:50:39Z",
+      "name" : "7 Wonders Duel",
+      "pageCount" : 20,
+      "rank" : 24,
+      "sha256" : "8b05c4ce1c4f211fd04d39627dd26593085faa16b6eb85aaac8f6cf89e6958f2",
+      "url" : "https:\/\/cdn.1j1ju.com\/medias\/1a\/ba\/6b-7-wonders-duel-rules.pdf",
+      "yearPublished" : 2015
+    },
+    {
+      "bggID" : 167355,
+      "fetchedAt" : "2026-08-11T11:50:50Z",
+      "name" : "Nemesis",
+      "pageCount" : 28,
+      "rank" : 25,
+      "sha256" : "6e41504238eed48791517413dab5424342934c8449a503dc46d6e7a3eb19e7a7",
+      "url" : "https:\/\/boardgame.bg\/nemesis-rules.pdf",
+      "yearPublished" : 2018
+    }
+  ],
+  "unresolved" : [
+    161936
+  ],
+  "updatedAt" : "2026-08-11T11:50:50Z",
+  "version" : 1
+}

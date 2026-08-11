@@ -71,6 +71,14 @@ final class DiscoveryTests: XCTestCase {
         XCTAssertFalse(RulebookDiscovery.textMentionsGame("Burgundy wine appreciation guide", game: game))
     }
 
+    func testLanguageGate() {
+        let english = String(repeating: "On your turn you take one action and resolve bird powers. ", count: 10)
+        XCTAssertTrue(RulebookDiscovery.looksEnglish(english))
+        let bulgarian = String(repeating: "На своя ход играчът избира едно от четирите действия в играта. ", count: 10)
+        XCTAssertFalse(RulebookDiscovery.looksEnglish(bulgarian))
+        XCTAssertTrue(RulebookDiscovery.looksEnglish("short")) // too little to judge
+    }
+
     func testPDFMagicBytes() {
         XCTAssertTrue(RulebookDiscovery.looksLikePDF(Data("%PDF-1.7 rest".utf8)))
         XCTAssertFalse(RulebookDiscovery.looksLikePDF(Data("<html>".utf8)))

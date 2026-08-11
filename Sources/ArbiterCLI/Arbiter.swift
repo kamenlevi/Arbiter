@@ -8,7 +8,7 @@ struct Arbiter: AsyncParsableCommand {
         commandName: "arbiter",
         abstract: "A board game rules judge. Ask a rules question, get a cited, verified answer.",
         version: "0.1.0",
-        subcommands: [New.self, Ask.self, Fetch.self, AddPDF.self, Sessions.self, Use.self, Config.self],
+        subcommands: [New.self, Ask.self, Fetch.self, AddPDF.self, Sessions.self, Use.self, Config.self, IndexBuild.self],
         defaultSubcommand: Ask.self
     )
 }
@@ -95,15 +95,29 @@ enum Fetcher {
             throw ValidationError("No session matching '\(sessionID)'.")
         }
 
-        Terminal.info("Searching the web for the \(session.game.name) rulebook…")
         let rulebooks = RulebookStore()
         let directory = rulebooks.cacheDirectory(forSession: session.id)
+        let discovery = RulebookDiscovery()
+        var discovered: RulebookDiscovery.DiscoveredRulebook?
 
-        let discovered = try await RulebookDiscovery().findAndDownloadRulebook(
-            for: session.game,
-            into: directory,
-            onProgress: { message in Terminal.info("  \(message)") }
-        )
+        // Curated index first: pre-verified URL, no search roulette.
+        if let index = await RulebookIndex.loadOrFetch(), let entry = index.lookup(game: session.game) {
+            discovered = try await discovery.downloadFromIndex(
+                entry: entry,
+                game: session.game,
+                into: directory,
+                onProgress: { message in Terminal.info("  \(message)") }
+            )
+        }
+
+        if discovered == nil {
+            Terminal.info("Searching the web for the \(session.game.name) rulebook…")
+            discovered = try await discovery.findAndDownloadRulebook(
+                for: session.game,
+                into: directory,
+                onProgress: { message in Terminal.info("  \(message)") }
+            )
+        }
 
         guard let discovered else {
             Terminal.warn("Couldn't find a verifiable rulebook PDF online for '\(session.game.name)'.")
