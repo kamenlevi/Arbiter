@@ -1,0 +1,221 @@
+import ArgumentParser
+import ArbiterKit
+import Foundation
+
+@main
+struct Arbiter: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(
+        commandName: "arbiter",
+        abstract: "A board game rules judge. Ask a rules question, get a cited, verified answer.",
+        version: "0.1.0",
+        subcommands: [New.self, Ask.self, AddPDF.self, Sessions.self, Use.self, Config.self],
+        defaultSubcommand: Ask.self
+    )
+}
+
+// MARK: - arbiter new
+
+struct New: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(
+        abstract: "Start a session for the game you're playing (looks it up on BoardGameGeek)."
+    )
+
+    @Argument(parsing: .remaining, help: "Name of the game, e.g. 'wingspan'.")
+    var gameName: [String]
+
+    @Option(name: .long, help: "Pick the nth search result instead of the best match (1-based).")
+    var pick: Int?
+
+    func run() async throws {
+        let query = gameName.joined(separator: " ")
+        guard !query.isEmpty else {
+            throw ValidationError("Give me a game name: arbiter new wingspan")
+        }
+
+        Terminal.info("Searching BoardGameGeek for '\(query)'…")
+        let matches: [Game]
+        do {
+            matches = try await BGGClient(token: ArbiterConfig.load().resolvedBGGToken).search(name: query)
+        } catch {
+            // BGG being unreachable (or unauthorized) shouldn't block a game night.
+            let session = try SessionStore().createSession(game: Game(bggID: nil, name: query, yearPublished: nil))
+            Terminal.warn("BGG lookup failed: \(error.localizedDescription)")
+            Terminal.warn("Created session '\(session.id)' without BGG metadata — attach a rulebook with 'arbiter add-pdf <file>'.")
+            return
+        }
+        guard !matches.isEmpty else {
+            // Still allow an offline/unknown game: create the session anyway.
+            let session = try SessionStore().createSession(game: Game(bggID: nil, name: query, yearPublished: nil))
+            Terminal.warn("No BGG match found. Created session '\(session.id)' anyway — attach a rulebook with 'arbiter add-pdf <file>'.")
+            return
+        }
+
+        let choiceIndex = (pick.map { $0 - 1 }) ?? 0
+        guard matches.indices.contains(choiceIndex) else {
+            throw ValidationError("--pick \(pick ?? 0) is out of range; only \(matches.count) results.")
+        }
+        let game = matches[choiceIndex]
+        let session = try SessionStore().createSession(game: game)
+
+        Terminal.success("Session '\(session.id)' started for \(game.displayName).")
+        if matches.count > 1, pick == nil {
+            let alternatives = matches.dropFirst().prefix(4)
+                .enumerated()
+                .map { "  \($0.offset + 2). \($0.element.displayName)" }
+                .joined(separator: "\n")
+            print("Other matches (rerun with --pick N if I chose wrong):\n\(alternatives)")
+        }
+        print("Next: attach the rulebook with 'arbiter add-pdf <file.pdf>', then 'arbiter ask <question>'.")
+    }
+}
+
+// MARK: - arbiter add-pdf
+
+struct AddPDF: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(
+        commandName: "add-pdf",
+        abstract: "Attach and index a rulebook PDF for the current session."
+    )
+
+    @Argument(help: "Path to the rulebook PDF.")
+    var path: String
+
+    func run() async throws {
+        let store = SessionStore()
+        guard var session = store.currentSession() else {
+            throw ValidationError("No active session. Start one with 'arbiter new <game>'.")
+        }
+
+        let sourceURL = URL(fileURLWithPath: (path as NSString).expandingTildeInPath)
+        guard FileManager.default.fileExists(atPath: sourceURL.path) else {
+            throw ValidationError("File not found: \(sourceURL.path)")
+        }
+
+        let rulebooks = RulebookStore()
+        let cached = try rulebooks.importPDF(at: sourceURL, sessionID: session.id)
+        Terminal.info("Indexing \(cached.lastPathComponent)…")
+        let pages = try rulebooks.extractPages(from: cached)
+
+        if !session.pdfPaths.contains(cached.path) {
+            session.pdfPaths.append(cached.path)
+            try store.update(session)
+        }
+        Terminal.success("Indexed \(pages.count) pages for session '\(session.id)' (\(session.game.displayName)).")
+    }
+}
+
+// MARK: - arbiter ask
+
+struct Ask: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(
+        abstract: "Ask a rules question against the current session's rulebook."
+    )
+
+    @Argument(parsing: .remaining, help: "The rules question.")
+    var question: [String]
+
+    @Option(name: .long, help: "Session id to ask in (defaults to the current session).")
+    var session: String?
+
+    func run() async throws {
+        let text = question.joined(separator: " ")
+        guard !text.isEmpty else {
+            throw ValidationError("Ask me something: arbiter ask \"can I play two action cards in one turn?\"")
+        }
+
+        let store = SessionStore()
+        let gameSession: GameSession
+        if let sessionQuery = session {
+            guard let found = store.findSession(sessionQuery) else {
+                throw ValidationError("No session matching '\(sessionQuery)'. See 'arbiter sessions'.")
+            }
+            gameSession = found
+        } else if let current = store.currentSession() {
+            gameSession = current
+        } else {
+            throw ValidationError("No active session. Start one with 'arbiter new <game>'.")
+        }
+
+        guard !gameSession.pdfPaths.isEmpty else {
+            throw ValidationError("Session '\(gameSession.id)' has no rulebook yet. Attach one with 'arbiter add-pdf <file.pdf>'. (Automatic rulebook discovery is coming.)")
+        }
+
+        let rulebooks = RulebookStore()
+        var pages: [RulebookPage] = []
+        for pdfPath in gameSession.pdfPaths {
+            pages += try rulebooks.extractPages(from: URL(fileURLWithPath: pdfPath))
+        }
+
+        let config = ArbiterConfig.load()
+        let provider = try config.makeProvider()
+        Terminal.info("Consulting the rulebook (\(pages.count) pages, provider: \(provider.name))…")
+
+        let ruling = try await Oracle(provider: provider).ask(question: text, game: gameSession.game, pages: pages)
+        Terminal.printRuling(ruling)
+    }
+}
+
+// MARK: - arbiter sessions / use
+
+struct Sessions: ParsableCommand {
+    static let configuration = CommandConfiguration(abstract: "List game sessions.")
+
+    func run() throws {
+        let store = SessionStore()
+        let sessions = store.allSessions()
+        guard !sessions.isEmpty else {
+            print("No sessions yet. Start one with 'arbiter new <game>'.")
+            return
+        }
+        let currentID = store.currentSession()?.id
+        for session in sessions {
+            let marker = session.id == currentID ? "*" : " "
+            let books = session.pdfPaths.isEmpty ? "no rulebook" : "\(session.pdfPaths.count) rulebook(s)"
+            print("\(marker) \(session.id)  —  \(session.game.displayName)  [\(books)]")
+        }
+    }
+}
+
+struct Use: ParsableCommand {
+    static let configuration = CommandConfiguration(abstract: "Switch the current session.")
+
+    @Argument(help: "Session id or game name prefix.")
+    var session: String
+
+    func run() throws {
+        let store = SessionStore()
+        guard let found = store.findSession(session) else {
+            throw ValidationError("No session matching '\(session)'. See 'arbiter sessions'.")
+        }
+        try store.setCurrent(found.id)
+        Terminal.success("Current session: '\(found.id)' (\(found.game.displayName)).")
+    }
+}
+
+// MARK: - arbiter config
+
+struct Config: ParsableCommand {
+    static let configuration = CommandConfiguration(
+        abstract: "Show configuration, or switch providers.",
+        discussion: "Config lives at ~/.arbiter/config.json. Providers: lmstudio (default, local), anthropic (needs ANTHROPIC_API_KEY)."
+    )
+
+    @Option(name: .long, help: "Set the provider: lmstudio | anthropic.")
+    var provider: String?
+
+    func run() throws {
+        var config = ArbiterConfig.load()
+        if let providerName = provider {
+            guard let choice = ArbiterConfig.ProviderChoice(rawValue: providerName) else {
+                throw ValidationError("Unknown provider '\(providerName)'. Use 'lmstudio' or 'anthropic'.")
+            }
+            config.provider = choice
+            try config.save()
+            Terminal.success("Provider set to \(choice.rawValue).")
+        }
+        print("Config file: \(ArbiterConfig.configPath.path)")
+        print("Provider:    \(config.provider.rawValue)")
+        print("LM Studio:   \(config.lmstudio.baseURL) (model: \(config.lmstudio.model.isEmpty ? "auto" : config.lmstudio.model))")
+        print("Anthropic:   \(config.anthropic.model) (key from ANTHROPIC_API_KEY)")
+    }
+}

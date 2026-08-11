@@ -1,0 +1,52 @@
+import ArbiterKit
+import Foundation
+
+/// Minimal ANSI output helpers.
+enum Terminal {
+    static var useColor: Bool { isatty(fileno(stdout)) != 0 }
+
+    static func paint(_ text: String, _ code: String) -> String {
+        useColor ? "\u{1B}[\(code)m\(text)\u{1B}[0m" : text
+    }
+
+    static func info(_ message: String) { print(paint(message, "2")) }
+    static func warn(_ message: String) { print(paint(message, "33")) }
+    static func success(_ message: String) { print(paint(message, "32")) }
+
+    static func printRuling(_ ruling: Ruling) {
+        print("")
+        switch ruling.verdict {
+        case .foundInRulebook:
+            print(paint("✔ ANSWER (from the rulebook)", "1;32"))
+        case .foundInForums:
+            print(paint("~ COMMUNITY ANSWER (not official)", "1;33"))
+        case .conflicting:
+            print(paint("⚠ CONFLICTING RULES FOUND", "1;33"))
+        case .notFound:
+            print(paint("✘ NOT FOUND", "1;31"))
+            print("I couldn't find a verified answer to this in the rulebook. I'm not sure — don't take my word for it.")
+        }
+
+        if let answer = ruling.answer, !answer.isEmpty {
+            print("")
+            print(answer)
+        }
+
+        if !ruling.sources.isEmpty {
+            print("")
+            print(paint("Sources:", "1"))
+            for source in ruling.sources {
+                let location = source.page.map { "\(source.reference), page \($0)" } ?? source.reference
+                let badge = source.verified ? paint("[verified]", "32") : paint("[unverified]", "33")
+                print("  • \(location) \(badge)")
+                print("    \(paint("“\(source.quote)”", "36"))")
+            }
+        }
+
+        if let notes = ruling.notes, !notes.isEmpty {
+            print("")
+            print(paint("Note: \(notes)", "2"))
+        }
+        print("")
+    }
+}
