@@ -13,6 +13,21 @@ enum Terminal {
     static func warn(_ message: String) { print(paint(message, "33")) }
     static func success(_ message: String) { print(paint(message, "32")) }
 
+    static func printTeaching(_ outcome: Oracle.TeachOutcome) {
+        print("")
+        print(paint("📖 EXPLANATION (from the \(outcome.usedFullRulebook ? "full rulebook" : "most relevant sections"))", "1;34"))
+        print("")
+        print(outcome.text)
+        print("")
+        if !outcome.citedPages.isEmpty {
+            print(paint("Cited pages: \(outcome.citedPages.map(String.init).joined(separator: ", "))", "2"))
+        }
+        if !outcome.invalidCitations.isEmpty {
+            print(paint("Warning: cited non-existent page(s) \(outcome.invalidCitations.map(String.init).joined(separator: ", ")) — treat those claims with care.", "33"))
+        }
+        print("")
+    }
+
     static func printRuling(_ ruling: Ruling, showFullPosts: Bool = false) {
         print("")
         switch ruling.verdict {

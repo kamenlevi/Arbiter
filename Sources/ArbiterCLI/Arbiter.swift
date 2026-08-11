@@ -259,6 +259,12 @@ struct Ask: AsyncParsableCommand {
     @Flag(name: .customLong("no-vision"), help: "Never send page images, even for visual questions.")
     var noVision = false
 
+    @Flag(name: .long, help: "Force teaching mode: the whole rulebook, a full structured explanation.")
+    var teach = false
+
+    @Flag(name: .long, help: "Force ruling mode (strict quote-verified answer) even for broad questions.")
+    var ruling = false
+
     func run() async throws {
         let text = question.joined(separator: " ")
         guard !text.isEmpty else {
@@ -296,6 +302,29 @@ struct Ask: AsyncParsableCommand {
         let startedAt = Date()
         let documentURLs = gameSession.pdfPaths.map { URL(fileURLWithPath: $0) }
         let visionAvailable = provider.supportsVision && !noVision
+
+        // Broad asks ("teach me the game") get the whole rulebook and a prose
+        // explanation instead of the strict retrieval + quote contract.
+        let kind: Oracle.AskKind = teach ? .teaching : (ruling ? .ruling : Oracle.classify(text))
+        if kind == .teaching {
+            Terminal.info("Broad question — reading the whole rulebook (\(pages.count) pages)…")
+            let outcome = try await oracle.teach(question: text, game: gameSession.game, pages: pages)
+            Terminal.printTeaching(outcome)
+            AskLogger.append(AskLogRecord(
+                sessionID: gameSession.id,
+                game: gameSession.game,
+                question: text,
+                provider: provider.name,
+                retrieved: [],
+                rulebook: AskLogRecord.RulingLog(
+                    ruling: Ruling(verdict: .foundInRulebook, answer: outcome.text, sources: [],
+                                   notes: "teaching mode; cited pages: \(outcome.citedPages.map(String.init).joined(separator: ", "))"),
+                    rawModelOutput: outcome.rawModelOutput),
+                forum: nil,
+                durationSeconds: Date().timeIntervalSince(startedAt)
+            ))
+            return
+        }
 
         var outcome: Oracle.AskOutcome
         if visionAvailable && (vision || Oracle.looksVisualQuestion(text)) {

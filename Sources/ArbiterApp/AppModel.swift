@@ -8,6 +8,7 @@ struct QAItem: Identifiable {
     var question: String
     var ruling: Ruling?
     var forumRuling: Ruling?
+    var teaching: Oracle.TeachOutcome?
     var isRunning = true
     var errorMessage: String?
 }
@@ -273,6 +274,29 @@ final class AppModel: ObservableObject {
                 let oracle = Oracle(provider: provider)
                 let startedAt = Date()
                 let documentURLs = session.pdfPaths.map { URL(fileURLWithPath: $0) }
+
+                if Oracle.classify(trimmed) == .teaching {
+                    log("Broad question — reading the whole rulebook…")
+                    let teachOutcome = try await oracle.teach(question: trimmed, game: session.game, pages: pages)
+                    update(itemID, in: session.id) {
+                        $0.teaching = teachOutcome
+                        $0.isRunning = false
+                    }
+                    AskLogger.append(AskLogRecord(
+                        sessionID: session.id,
+                        game: session.game,
+                        question: trimmed,
+                        provider: provider.name,
+                        retrieved: [],
+                        rulebook: AskLogRecord.RulingLog(
+                            ruling: Ruling(verdict: .foundInRulebook, answer: teachOutcome.text, sources: [],
+                                           notes: "teaching mode; cited pages: \(teachOutcome.citedPages.map(String.init).joined(separator: ", "))"),
+                            rawModelOutput: teachOutcome.rawModelOutput),
+                        forum: nil,
+                        durationSeconds: Date().timeIntervalSince(startedAt)
+                    ))
+                    return
+                }
 
                 var outcome: Oracle.AskOutcome
                 if provider.supportsVision && Oracle.looksVisualQuestion(trimmed) {

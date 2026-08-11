@@ -227,11 +227,14 @@ struct QACard: View {
             Text(item.question)
                 .font(.headline)
 
-            if item.isRunning && item.ruling == nil {
+            if item.isRunning && item.ruling == nil && item.teaching == nil {
                 HStack(spacing: 6) {
                     ProgressView().controlSize(.small)
                     Text("Consulting the rulebook…").foregroundStyle(.secondary)
                 }
+            }
+            if let teaching = item.teaching {
+                TeachingView(outcome: teaching)
             }
             if let ruling = item.ruling {
                 RulingView(ruling: ruling, communityFallbackRunning: item.isRunning && item.forumRuling == nil)
@@ -248,6 +251,50 @@ struct QACard: View {
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.quaternary.opacity(0.4), in: RoundedRectangle(cornerRadius: 10))
+    }
+}
+
+struct TeachingView: View {
+    @EnvironmentObject var model: AppModel
+    let outcome: Oracle.TeachOutcome
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label(outcome.usedFullRulebook ? "Explained from the full rulebook" : "Explained from the most relevant sections",
+                  systemImage: "book.fill")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.blue)
+
+            // Render per-line so markdown headings/lists read decently.
+            VStack(alignment: .leading, spacing: 4) {
+                ForEach(Array(outcome.text.split(separator: "\n", omittingEmptySubsequences: false).enumerated()), id: \.offset) { _, line in
+                    let string = String(line)
+                    if string.hasPrefix("#") {
+                        Text(string.drop(while: { $0 == "#" || $0 == " " }))
+                            .font(string.hasPrefix("##") ? .headline : .title3.weight(.semibold))
+                            .padding(.top, 6)
+                    } else if let attributed = try? AttributedString(markdown: string) {
+                        Text(attributed)
+                    } else {
+                        Text(string)
+                    }
+                }
+            }
+            .textSelection(.enabled)
+
+            if !outcome.citedPages.isEmpty {
+                HStack(spacing: 6) {
+                    Text("Pages:").font(.caption).foregroundStyle(.secondary)
+                    ForEach(outcome.citedPages, id: \.self) { page in
+                        Button("p. \(page)") {
+                            model.show(source: RulingSource(kind: .rulebook, reference: "", page: page, quote: "", verified: false))
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.mini)
+                    }
+                }
+            }
+        }
     }
 }
 
