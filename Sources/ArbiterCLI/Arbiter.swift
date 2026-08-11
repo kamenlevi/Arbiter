@@ -8,7 +8,7 @@ struct Arbiter: AsyncParsableCommand {
         commandName: "arbiter",
         abstract: "A board game rules judge. Ask a rules question, get a cited, verified answer.",
         version: "0.1.0",
-        subcommands: [New.self, Ask.self, Fetch.self, AddPDF.self, AddPhotos.self, Sessions.self, Use.self, Config.self, IndexBuild.self],
+        subcommands: [New.self, Ask.self, Fetch.self, AddPDF.self, AddPhotos.self, Sessions.self, Use.self, Config.self, IndexBuild.self, DatasetBuild.self],
         defaultSubcommand: Ask.self
     )
 }

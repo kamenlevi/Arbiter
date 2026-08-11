@@ -10,6 +10,8 @@ public struct Oracle: Sendable {
         self.provider = provider
     }
 
+    public static let rulingSystemPrompt = systemPrompt
+
     static let systemPrompt = """
     You are Arbiter, a board game rules judge. You answer rules questions using ONLY the rulebook excerpts provided in the user message. You have no other knowledge of the game.
 
@@ -48,19 +50,7 @@ public struct Oracle: Sendable {
             return AskOutcome(ruling: ruling, retrieved: [], rawModelOutput: nil)
         }
 
-        var excerpts = ""
-        for (offset, chunk) in hits.enumerated() {
-            excerpts += "--- Excerpt \(offset + 1) | \(chunk.documentName) | page \(chunk.pageNumber) ---\n"
-            excerpts += chunk.text + "\n\n"
-        }
-
-        let userMessage = """
-        Game: \(game.displayName)
-        Question: \(question)
-
-        Rulebook excerpts:
-        \(excerpts)
-        """
+        let userMessage = Self.rulingUserMessage(question: question, game: game, hits: hits)
 
         let raw = try await provider.complete(
             system: Self.systemPrompt,
@@ -70,6 +60,46 @@ public struct Oracle: Sendable {
         let parsed = try Self.parseModelRuling(raw)
         let ruling = Self.verify(parsed, against: pages)
         return AskOutcome(ruling: ruling, retrieved: hits, rawModelOutput: raw)
+    }
+
+    /// The exact production user message for a ruling ask — public so the
+    /// dataset builder trains the student on identical inputs.
+    public static func rulingUserMessage(question: String, game: Game, hits: [TextChunk]) -> String {
+        var excerpts = ""
+        for (offset, chunk) in hits.enumerated() {
+            excerpts += "--- Excerpt \(offset + 1) | \(chunk.documentName) | page \(chunk.pageNumber) ---\n"
+            excerpts += chunk.text + "\n\n"
+        }
+        return """
+        Game: \(game.displayName)
+        Question: \(question)
+
+        Rulebook excerpts:
+        \(excerpts)
+        """
+    }
+
+    /// Retrieval exactly as ask() performs it.
+    public static func retrieve(question: String, pages: [RulebookPage], topK: Int = 8) -> [TextChunk] {
+        TextIndex(pages: pages).search(question, topK: topK)
+    }
+
+    /// Canonical assistant target for training: the verified ruling re-serialized
+    /// in the model-output contract shape (fabrications already dropped, page
+    /// numbers already corrected).
+    public static func canonicalModelJSON(for ruling: Ruling) throws -> String {
+        let model = ModelRuling(
+            verdict: ruling.verdict == .foundInForums ? Verdict.notFound.rawValue : ruling.verdict.rawValue,
+            answer: ruling.answer,
+            sources: ruling.sources.compactMap { source in
+                guard let page = source.page else { return nil }
+                return ModelSource(page: page, quote: source.quote)
+            },
+            notes: ruling.notes
+        )
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        return String(data: try encoder.encode(model), encoding: .utf8) ?? "{}"
     }
 
     // MARK: - Vision pass

@@ -4,3 +4,5 @@
 DerivedData/
 .DS_Store
 dist/
+Scripts/finetune/.venv/
+Scripts/finetune/adapters/

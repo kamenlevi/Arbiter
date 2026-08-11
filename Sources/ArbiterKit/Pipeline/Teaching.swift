@@ -33,6 +33,8 @@ extension Oracle {
     /// models' context windows; above it we fall back to a very wide retrieval.
     static let fullContextCharacterBudget = 180_000
 
+    public static var teachingSystemPromptPublic: String { teachingSystemPrompt }
+
     static let teachingSystemPrompt = """
     You are Arbiter, a board game rules teacher. You are given the COMPLETE text of the game's rulebook. Answer the user's request directly, concretely, and at exactly the depth they asked for.
 
@@ -55,10 +57,12 @@ extension Oracle {
         public var rawModelOutput: String?
     }
 
-    /// Broad questions get the whole rulebook and a prose contract.
-    public func teach(question: String, game: Game, pages: [RulebookPage]) async throws -> TeachOutcome {
+    /// The exact production user message for a teaching ask. The rulebook comes
+    /// first and the request last: identical prefixes across questions about the
+    /// same game make API prompt caching effective during dataset generation.
+    public static func teachingUserMessage(question: String, game: Game, pages: [RulebookPage]) -> (message: String, usedFullRulebook: Bool) {
         let totalCharacters = pages.reduce(0) { $0 + $1.text.count }
-        let usedFullRulebook = totalCharacters <= Self.fullContextCharacterBudget
+        let usedFullRulebook = totalCharacters <= fullContextCharacterBudget
 
         var material = ""
         if usedFullRulebook {
@@ -75,15 +79,22 @@ extension Oracle {
             }
         }
 
-        let userMessage = """
+        let message = """
         Game: \(game.displayName)
-        Request: \(question)
 
         Complete rulebook text\(usedFullRulebook ? "" : " (most relevant sections)"):
         \(material)
 
+        Request: \(question)
+
         Reminder: answer the request directly at the depth asked, use this game's actual terms and numbers, and cite pages inline as [p. N] (the page numbers from the === headers above) after the claims they support.
         """
+        return (message, usedFullRulebook)
+    }
+
+    /// Broad questions get the whole rulebook and a prose contract.
+    public func teach(question: String, game: Game, pages: [RulebookPage]) async throws -> TeachOutcome {
+        let (userMessage, usedFullRulebook) = Self.teachingUserMessage(question: question, game: game, pages: pages)
 
         let raw = try await provider.complete(
             system: Self.teachingSystemPrompt,
