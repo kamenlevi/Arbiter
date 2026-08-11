@@ -36,8 +36,19 @@ public struct RulebookDiscovery: Sendable {
         self.search = search
     }
 
+    /// Multi-page-per-sheet "compressed" rulebooks pack this many extracted
+    /// characters per page and are miserable to read; only accept one when no
+    /// normal-layout candidate verifies. Threshold is deliberately high: some
+    /// official rulebooks (e.g. Brass) legitimately run ~6-7k chars/page as
+    /// designed spreads.
+    static let compressedDensityThreshold = 8000
+
     /// Searches for the game's rulebook, downloads the best verified candidate
     /// into `directory`, and returns it. Returns nil when nothing verifiable is found.
+    ///
+    /// Search engines rarely rank the raw CDN links publishers actually use, so
+    /// besides direct .pdf results, the top publisher-looking HTML results are
+    /// fetched and scanned for .pdf links ("harvesting").
     public func findAndDownloadRulebook(
         for game: Game,
         into directory: URL,
@@ -49,7 +60,8 @@ public struct RulebookDiscovery: Sendable {
         ]
 
         var seen = Set<String>()
-        var candidates: [Candidate] = []
+        var pdfCandidates: [Candidate] = []
+        var htmlCandidates: [Candidate] = []
         for query in queries {
             let results = (try? await search.search(query, count: 12)) ?? []
             for result in results {
@@ -57,26 +69,48 @@ public struct RulebookDiscovery: Sendable {
                 guard !seen.contains(key) else { continue }
                 seen.insert(key)
                 if let candidate = Self.score(result, game: game) {
-                    candidates.append(candidate)
+                    pdfCandidates.append(candidate)
+                } else if let candidate = Self.scoreHTMLPage(result, game: game) {
+                    htmlCandidates.append(candidate)
                 }
             }
         }
-        candidates.sort { $0.score > $1.score }
 
-        guard !candidates.isEmpty else {
+        // Harvest direct PDF links from the most promising HTML pages
+        // (publisher product pages, rules-resource pages).
+        htmlCandidates.sort { $0.score > $1.score }
+        for htmlCandidate in htmlCandidates.prefix(3) {
+            let pageURL = htmlCandidate.result.url
+            onProgress("Checking \(pageURL.host ?? "page") for rulebook links…")
+            let links = (try? await harvestPDFLinks(from: pageURL)) ?? []
+            for link in links {
+                guard !seen.contains(link.absoluteString) else { continue }
+                seen.insert(link.absoluteString)
+                let harvested = SearchResult(title: htmlCandidate.result.title, url: link)
+                if var candidate = Self.score(harvested, game: game) {
+                    candidate.score += 2 // came from a page about this game
+                    pdfCandidates.append(candidate)
+                }
+            }
+        }
+
+        pdfCandidates.sort { $0.score > $1.score }
+        guard !pdfCandidates.isEmpty else {
             onProgress("No promising rulebook links found.")
             return nil
         }
 
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        var compressedFallback: (data: Data, url: URL, pageCount: Int)?
 
-        for candidate in candidates.prefix(6) {
+        for candidate in pdfCandidates.prefix(8) {
             let url = candidate.result.url
             onProgress("Trying \(url.host ?? url.absoluteString)…")
             guard let data = try? await download(url) else { continue }
             guard Self.looksLikePDF(data) else { continue }
 
             guard let document = PDFDocument(data: data), document.pageCount > 0 else { continue }
+            let sampledPages = min(document.pageCount, 6)
             let sampleText = Self.extractSample(from: document, maxPages: 6)
             guard Self.textMentionsGame(sampleText, game: game) else {
                 onProgress("Rejected \(url.lastPathComponent): doesn't look like the \(game.name) rulebook.")
@@ -87,14 +121,88 @@ public struct RulebookDiscovery: Sendable {
                 continue
             }
 
-            let fileName = Self.sanitizedFileName(for: game, from: url)
-            let destination = directory.appendingPathComponent(fileName)
+            let density = sampleText.count / max(sampledPages, 1)
+            if density > Self.compressedDensityThreshold {
+                onProgress("\(url.lastPathComponent) is a compressed multi-page layout — keeping as fallback.")
+                if compressedFallback == nil {
+                    compressedFallback = (data, url, document.pageCount)
+                }
+                continue
+            }
+
+            let destination = directory.appendingPathComponent(Self.sanitizedFileName(for: game, from: url))
             try data.write(to: destination)
             return DiscoveredRulebook(sourceURL: url, localFile: destination, pageCount: document.pageCount)
         }
 
+        if let fallback = compressedFallback {
+            onProgress("Only a compressed-layout rulebook was found; using it.")
+            let destination = directory.appendingPathComponent(Self.sanitizedFileName(for: game, from: fallback.url))
+            try fallback.data.write(to: destination)
+            return DiscoveredRulebook(sourceURL: fallback.url, localFile: destination, pageCount: fallback.pageCount)
+        }
+
         onProgress("No candidate survived verification.")
         return nil
+    }
+
+    // MARK: - HTML page harvesting
+
+    /// Worth fetching to look for PDF links? (Publisher/product/rules pages.)
+    static func scoreHTMLPage(_ result: SearchResult, game: Game) -> Candidate? {
+        guard let host = result.url.host?.lowercased(),
+              result.url.scheme?.hasPrefix("http") == true,
+              !result.url.path.lowercased().hasSuffix(".pdf"),
+              !blockedDomains.contains(where: { host.contains($0) }) else { return nil }
+
+        var score = 0
+        let urlString = result.url.absoluteString.lowercased()
+        let titleLowered = result.title.lowercased()
+        if urlString.contains("rule") { score += 2 }
+        if titleLowered.contains("rulebook") || titleLowered.contains("rules") { score += 1 }
+        let nameTokens = significantTokens(of: game.name)
+        score += min(nameTokens.filter { urlString.contains($0) || titleLowered.contains($0) }.count, 3)
+        return score >= 2 ? Candidate(result: result, score: score) : nil
+    }
+
+    /// Fetches an HTML page and returns the English-looking .pdf links on it.
+    func harvestPDFLinks(from pageURL: URL) async throws -> [URL] {
+        var request = URLRequest(url: pageURL)
+        request.setValue(DDGSearchClient.userAgent, forHTTPHeaderField: "User-Agent")
+        request.timeoutInterval = 20
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard (response as? HTTPURLResponse)?.statusCode == 200,
+              data.count < 3 * 1024 * 1024,
+              let html = String(data: data, encoding: .utf8) else { return [] }
+
+        let pattern = #"href="([^"]+\.pdf[^"]*)""#
+        guard let regex = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]) else { return [] }
+        var links: [URL] = []
+        regex.enumerateMatches(in: html, range: NSRange(html.startIndex..., in: html)) { match, _, _ in
+            guard let match, let range = Range(match.range(at: 1), in: html) else { return }
+            let href = DDGSearchClient.decodeEntities(String(html[range]))
+            guard let url = URL(string: href, relativeTo: pageURL)?.absoluteURL,
+                  let host = url.host?.lowercased(),
+                  !Self.blockedDomains.contains(where: { host.contains($0) }),
+                  !Self.hasNonEnglishSuffix(url.lastPathComponent) else { return }
+            links.append(url)
+        }
+        var unique: [URL] = []
+        var seenLinks = Set<String>()
+        for link in links where seenLinks.insert(link.absoluteString).inserted {
+            unique.append(link)
+        }
+        return Array(unique.prefix(6))
+    }
+
+    /// "Brass-Birmingham-Rulebook-DE-….pdf" → true. Saves downloading obvious translations.
+    static func hasNonEnglishSuffix(_ filename: String) -> Bool {
+        // Note: no "sp" — publishers use it for "single pages", not Spanish ("es").
+        let languageCodes: Set<String> = ["de", "fr", "it", "es", "pl", "nl", "pt", "cz", "cs",
+                                          "cn", "zh", "jp", "ja", "kr", "ko", "ru", "hu", "tr", "gr", "bg", "ua"]
+        let base = filename.lowercased().replacingOccurrences(of: ".pdf", with: "")
+        let segments = base.split(whereSeparator: { "-_. ()".contains($0) })
+        return segments.contains { languageCodes.contains(String($0)) }
     }
 
     /// Downloads a rulebook already resolved by the curated index. Integrity is
@@ -141,6 +249,12 @@ public struct RulebookDiscovery: Sendable {
         // PDF are a later improvement.
         guard isDirectPDF else { return nil }
         score += 3
+
+        // "4c-foo.pdf" style names are multi-page-per-sheet compressed variants
+        // (common on rulebook mirrors) — readable by the index, miserable for
+        // humans. Prefer the plain version when both exist.
+        let filename = result.url.lastPathComponent.lowercased()
+        if filename.range(of: #"^\d+c-"#, options: .regularExpression) != nil { score -= 2 }
 
         if urlString.contains("rule") || urlString.contains("rulebook") { score += 2 }
         let titleLowered = result.title.lowercased()

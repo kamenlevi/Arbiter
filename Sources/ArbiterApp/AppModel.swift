@@ -30,6 +30,8 @@ final class AppModel: ObservableObject {
     @Published var isFetchingRulebook = false
     @Published var pdfTarget: PDFTarget?
     @Published var errorBanner: String?
+    /// Full ranked BGG catalog for search suggestions.
+    @Published var catalog: [CatalogGame] = []
 
     private let store = SessionStore()
     private let rulebooks = RulebookStore()
@@ -48,6 +50,32 @@ final class AppModel: ObservableObject {
             selectedSessionID = store.currentSession()?.id ?? sessions.first?.id
         }
         showRulebookForSelection()
+        if catalog.isEmpty {
+            Task { catalog = await GameCatalog.loadOrFetch() }
+        }
+    }
+
+    func suggestions(for query: String) -> [CatalogGame] {
+        GameCatalog.suggest(query, in: catalog)
+    }
+
+    /// Create a session from an autocomplete pick — BGG id and year already known.
+    func createSession(from catalogGame: CatalogGame) {
+        guard !isCreatingSession else { return }
+        isCreatingSession = true
+        progressLog = []
+        errorBanner = nil
+        Task {
+            defer { isCreatingSession = false }
+            do {
+                let session = try store.createSession(game: catalogGame.asGame)
+                reloadSessions()
+                selectedSessionID = session.id
+                await fetchRulebook(for: session)
+            } catch {
+                errorBanner = error.localizedDescription
+            }
+        }
     }
 
     func select(_ sessionID: String?) {

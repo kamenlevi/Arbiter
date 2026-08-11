@@ -79,6 +79,25 @@ final class DiscoveryTests: XCTestCase {
         XCTAssertTrue(RulebookDiscovery.looksEnglish("short")) // too little to judge
     }
 
+    func testNonEnglishSuffixDetection() {
+        XCTAssertTrue(RulebookDiscovery.hasNonEnglishSuffix("Brass-Birmingham-Rulebook-DE-2018.07.11.pdf"))
+        XCTAssertTrue(RulebookDiscovery.hasNonEnglishSuffix("rules_fr.pdf"))
+        XCTAssertFalse(RulebookDiscovery.hasNonEnglishSuffix("Brass-Birmingham-Rulebook.pdf"))
+        XCTAssertFalse(RulebookDiscovery.hasNonEnglishSuffix("spirit-island-rules.pdf"))
+    }
+
+    func testHTMLPageScoring() {
+        let game = Game(bggID: 1, name: "Brass: Birmingham", yearPublished: 2018)
+        XCTAssertNotNil(RulebookDiscovery.scoreHTMLPage(
+            makeResult("https://roxley.com/products/brass-birmingham", title: "Brass: Birmingham — Roxley Games"),
+            game: game
+        ))
+        XCTAssertNil(RulebookDiscovery.scoreHTMLPage(
+            makeResult("https://example.com/blog/top-10-games", title: "Top 10 games"),
+            game: game
+        ))
+    }
+
     func testPDFMagicBytes() {
         XCTAssertTrue(RulebookDiscovery.looksLikePDF(Data("%PDF-1.7 rest".utf8)))
         XCTAssertFalse(RulebookDiscovery.looksLikePDF(Data("<html>".utf8)))

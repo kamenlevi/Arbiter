@@ -50,6 +50,34 @@ struct ContentView: View {
             }
 
             Divider()
+
+            let suggestions = model.suggestions(for: newGameName)
+            if !suggestions.isEmpty {
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(suggestions) { game in
+                        Button {
+                            model.createSession(from: game)
+                            newGameName = ""
+                        } label: {
+                            HStack {
+                                Text(game.displayName)
+                                    .lineLimit(1)
+                                Spacer()
+                                Text("#\(game.rank)")
+                                    .font(.caption2)
+                                    .foregroundStyle(.tertiary)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 4)
+                    }
+                }
+                .padding(.vertical, 4)
+                .background(.quaternary.opacity(0.35))
+            }
+
             HStack(spacing: 6) {
                 TextField("New game…", text: $newGameName)
                     .textFieldStyle(.roundedBorder)
@@ -69,7 +97,13 @@ struct ContentView: View {
     }
 
     func startNewGame() {
-        model.createSession(named: newGameName)
+        // Enter picks the top suggestion (it carries the right BGG id + year);
+        // free-typed names still work for games not in the catalog.
+        if let top = model.suggestions(for: newGameName).first {
+            model.createSession(from: top)
+        } else {
+            model.createSession(named: newGameName)
+        }
         newGameName = ""
     }
 
