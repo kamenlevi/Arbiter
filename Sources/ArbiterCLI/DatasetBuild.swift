@@ -27,6 +27,12 @@ struct DatasetBuild: AsyncParsableCommand {
     @Option(name: .long, help: "Teacher provider override: anthropic | lmstudio (default: the configured provider).")
     var teacher: String?
 
+    @Flag(name: .customLong("rulings-only"), help: "Skip teaching entirely.")
+    var rulingsOnly = false
+
+    @Flag(name: .customLong("draft-teaching"), help: "Teaching answers become DRAFTS in dataset/drafts/ (plus a per-game mechanics brief) for later curation, instead of dataset rows.")
+    var draftTeaching = false
+
     // Per-game question counts (full run).
     var lookupCount: Int { pilot ? 3 : 12 }
     var edgeCaseCount: Int { pilot ? 2 : 10 }
@@ -89,6 +95,13 @@ struct DatasetBuild: AsyncParsableCommand {
             entries = entries.filter { $0.name.lowercased().contains(filter) }
         }
         entries = entries.filter { !progress.doneBggIDs.contains($0.bggID) }
+        // Never clobber curated work: skip games that already have assembled
+        // rows or hand-authored files.
+        let authoredDirectory = outDirectory.appendingPathComponent("authored", isDirectory: true)
+        entries = entries.filter { entry in
+            !FileManager.default.fileExists(atPath: rowsDirectory.appendingPathComponent("\(entry.bggID).jsonl").path)
+                && !FileManager.default.fileExists(atPath: authoredDirectory.appendingPathComponent("\(entry.bggID).json").path)
+        }
         if maxGames > 0 { entries = Array(entries.prefix(maxGames)) }
         guard !entries.isEmpty else {
             Terminal.success("Nothing to do — all matching games already processed.")
@@ -164,21 +177,45 @@ struct DatasetBuild: AsyncParsableCommand {
                 }
             }
 
-            // 4. Teaching rows — gated on citation discipline and substance.
-            for question in questions.teaching {
-                let (userMessage, _) = Oracle.teachingUserMessage(question: question, game: gameModel, pages: pages)
-                do {
-                    let outcome = try await oracle.teach(question: question, game: gameModel, pages: pages)
-                    guard outcome.text.count >= 600,
-                          !outcome.citedPages.isEmpty,
-                          outcome.invalidCitations.isEmpty else { rejected += 1; continue }
-                    rows.append(Row(messages: [
-                        .init(role: "system", content: Oracle.teachingSystemPromptPublic),
-                        .init(role: "user", content: userMessage),
-                        .init(role: "assistant", content: outcome.text),
-                    ]))
-                } catch {
-                    rejected += 1
+            // 4. Teaching — either full gated rows, drafts for curation, or skipped.
+            if draftTeaching && !rulingsOnly {
+                var drafts: [TeachingDraft] = []
+                for question in questions.teaching {
+                    guard let outcome = try? await oracle.teach(question: question, game: gameModel, pages: pages) else { continue }
+                    drafts.append(TeachingDraft(
+                        question: question,
+                        draft: outcome.text,
+                        citedPages: outcome.citedPages,
+                        invalidCitations: outcome.invalidCitations,
+                        characterCount: outcome.text.count
+                    ))
+                }
+                // A mechanics brief to orient the curator without re-reading the book.
+                let brief = (try? await generateBrief(for: gameModel, pages: pages, provider: provider)) ?? ""
+                let draftsDirectory = outDirectory.appendingPathComponent("drafts", isDirectory: true)
+                try FileManager.default.createDirectory(at: draftsDirectory, withIntermediateDirectories: true)
+                let draftFile = GameDrafts(bggID: entry.bggID, name: entry.name, yearPublished: entry.yearPublished,
+                                           brief: brief, teaching: drafts)
+                let encoder = JSONEncoder()
+                encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+                try encoder.encode(draftFile).write(to: draftsDirectory.appendingPathComponent("\(entry.bggID).json"))
+                Terminal.info("  \(drafts.count) teaching draft(s) + brief → drafts/\(entry.bggID).json")
+            } else if !rulingsOnly {
+                for question in questions.teaching {
+                    let (userMessage, _) = Oracle.teachingUserMessage(question: question, game: gameModel, pages: pages)
+                    do {
+                        let outcome = try await oracle.teach(question: question, game: gameModel, pages: pages)
+                        guard outcome.text.count >= 600,
+                              !outcome.citedPages.isEmpty,
+                              outcome.invalidCitations.isEmpty else { rejected += 1; continue }
+                        rows.append(Row(messages: [
+                            .init(role: "system", content: Oracle.teachingSystemPromptPublic),
+                            .init(role: "user", content: userMessage),
+                            .init(role: "assistant", content: outcome.text),
+                        ]))
+                    } catch {
+                        rejected += 1
+                    }
                 }
             }
 
@@ -201,6 +238,44 @@ struct DatasetBuild: AsyncParsableCommand {
         }
 
         try mergeAndSplit(outDirectory: outDirectory, rowsDirectory: rowsDirectory, progress: progress)
+    }
+
+    struct TeachingDraft: Codable {
+        var question: String
+        var draft: String
+        var citedPages: [Int]
+        var invalidCitations: [Int]
+        var characterCount: Int
+    }
+
+    struct GameDrafts: Codable {
+        var bggID: Int
+        var name: String
+        var yearPublished: Int?
+        var brief: String
+        var teaching: [TeachingDraft]
+    }
+
+    static let briefSystemPrompt = """
+    You write orientation briefs about board game rulebooks for an editor who will polish rules explanations without re-reading the whole book. Be dense and factual.
+    """
+
+    func generateBrief(for game: Game, pages: [RulebookPage], provider: LLMProvider) async throws -> String {
+        var material = ""
+        for page in pages {
+            material += "=== page \(page.pageNumber) ===\n\(page.text)\n\n"
+            if material.count > 150_000 { break }
+        }
+        let userMessage = """
+        Game: \(game.displayName)
+
+        Rulebook:
+        \(material)
+
+        Write a 250-400 word brief: core loop in 2-3 sentences, the key mechanics with their exact game terms and important numbers, the most rules-dense/confusing areas, and a topic → page map (e.g. "setup: p. 2-3, combat: p. 7"). Plain text.
+        """
+        return try await provider.complete(system: Self.briefSystemPrompt,
+                                           messages: [ChatMessage(role: "user", content: userMessage)])
     }
 
     // MARK: - Question generation
