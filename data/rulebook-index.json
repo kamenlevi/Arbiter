@@ -249,9 +249,4607 @@
       "sha256": "6e41504238eed48791517413dab5424342934c8449a503dc46d6e7a3eb19e7a7",
       "url": "https://boardgame.bg/nemesis-rules.pdf",
       "yearPublished": 2018
+    },
+    {
+      "bggID": 169786,
+      "fetchedAt": "2026-08-11T18:42:37Z",
+      "name": "Scythe",
+      "pageCount": 136,
+      "rank": 26,
+      "sha256": "8d5b16edde107fb66282a91299076812a2da64ed60796fd0e3b35b28925a0a0d",
+      "url": "https://www.boardgamecapital.com/game_rules/scythe.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 177736,
+      "fetchedAt": "2026-08-11T18:43:04Z",
+      "name": "A Feast for Odin",
+      "pageCount": 24,
+      "rank": 27,
+      "sha256": "e1280d095d2df7da6cb1cfd9cd7c0b7befcce2d8c495e3a541bc9ef64c2d9e36",
+      "url": "https://media-api.bandofcapes.com/file_upload/ODIN_EN_rules_2nd_Web_188b851f.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 266507,
+      "fetchedAt": "2026-08-11T18:43:18Z",
+      "name": "Clank! Legacy: Acquisitions Incorporated",
+      "pageCount": 16,
+      "rank": 28,
+      "sha256": "56885abb8944aef298c305f26a145882c0318acc56a78ffd0876fedb3be6a2bd",
+      "url": "https://cdn.1j1ju.com/medias/a0/f1/40-clank-legacy-acquisitions-incorporated-rulebook.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 124361,
+      "fetchedAt": "2026-08-11T18:43:32Z",
+      "name": "Concordia",
+      "pageCount": 4,
+      "rank": 29,
+      "sha256": "0a0c875e81c00f09f82930a8fdf271ec41f852c110c5512db0d26a63f6c21f50",
+      "url": "https://www.riograndegames.com/wp-content/uploads/2013/10/Concordia_rules_eng_1_1.pdf",
+      "yearPublished": 2013
+    },
+    {
+      "bggID": 312484,
+      "fetchedAt": "2026-08-11T18:43:44Z",
+      "name": "Lost Ruins of Arnak",
+      "pageCount": 24,
+      "rank": 30,
+      "sha256": "3aeb3f7c127971d78fdcf9d68aad18a2067d41e35a57ecad6652296d1261adc2",
+      "url": "https://thetablepriest.com/wp-content/uploads/2023/02/lost-ruins-of-arnak-rules-en-smaller.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 341169,
+      "fetchedAt": "2026-08-11T18:44:11Z",
+      "name": "Great Western Trail: Second Edition",
+      "pageCount": 20,
+      "rank": 31,
+      "sha256": "794f9d9e573d3a8f34444d6c88a8a1fbe7f76019ec0722212cffcea3d13c737e",
+      "url": "https://cdn.1j1ju.com/medias/de/cb/bb-great-western-trail-second-edition-rulebook.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 373106,
+      "fetchedAt": "2026-08-11T18:44:51Z",
+      "name": "Sky Team",
+      "pageCount": 7,
+      "rank": 32,
+      "sha256": "acd114c128cf0313fa0faede302abf0b9c530aa5126fff720cf47b4d47fc35da",
+      "url": "https://www.scorpionmasque.com/sites/scorpionmasque.com/files/st-ex_rules_en_21aug2024.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 205637,
+      "fetchedAt": "2026-08-11T18:45:11Z",
+      "name": "Arkham Horror: The Card Game",
+      "pageCount": 16,
+      "rank": 33,
+      "sha256": "cc3b3f15ee7e34793e9e03c70089444120f982624a44970661f1a85babd7f936",
+      "url": "https://cdn.1j1ju.com/medias/69/07/f6-arkham-horror-the-card-game-rulebook.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 237182,
+      "fetchedAt": "2026-08-11T18:45:24Z",
+      "name": "Root",
+      "pageCount": 24,
+      "rank": 34,
+      "sha256": "93eab468f27b7de58e19e54fe499adff927d9330154a0e1e40cf07a0f81d19d2",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/02/Root-Instructions.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 164928,
+      "fetchedAt": "2026-08-11T18:45:42Z",
+      "name": "Orl\u00e9ans",
+      "pageCount": 14,
+      "rank": 35,
+      "sha256": "af93a6aeba201ddf3cc1a7077420c0c4f2ea2963e33d5d6b02006e188efe08ce",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/orleans_Official-Rules.pdf",
+      "yearPublished": 2014
+    },
+    {
+      "bggID": 120677,
+      "fetchedAt": "2026-08-11T18:45:55Z",
+      "name": "Terra Mystica",
+      "pageCount": 20,
+      "rank": 36,
+      "sha256": "950416d4550e3924c9efd5727d04ea11cc14213e907dcc136b74d4d07bb42390",
+      "url": "http://boardgame.bg/terra%20mystica%20rules.pdf",
+      "yearPublished": 2012
+    },
+    {
+      "bggID": 192135,
+      "fetchedAt": "2026-08-11T18:46:21Z",
+      "name": "Too Many Bones",
+      "pageCount": 32,
+      "rank": 37,
+      "sha256": "d1ffb9613ac5c460a37d91a69a7b19f6368bca8038f015e2c2ba5f26fb87620c",
+      "url": "https://cdn.1j1ju.com/medias/aa/d9/a3-too-many-bones-rulebook.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 266192,
+      "fetchedAt": "2026-08-11T18:46:33Z",
+      "name": "Wingspan",
+      "pageCount": 12,
+      "rank": 38,
+      "sha256": "eb6b55b5224dcc6619d1145f4055cd3ed1be7f5bc301ff3953b94277ebd93e51",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/02/Wingspan-Instructions.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 251247,
+      "fetchedAt": "2026-08-11T18:47:13Z",
+      "name": "Barrage",
+      "pageCount": 28,
+      "rank": 40,
+      "sha256": "f65afa57e6385ac29b908f771c0ec9d06f2e3f1618bcbb70824fa5fa6242faee",
+      "url": "http://boardgame.bg/barrage%20rules.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 321608,
+      "fetchedAt": "2026-08-11T18:47:28Z",
+      "name": "Hegemony: Lead Your Class to Victory",
+      "pageCount": 36,
+      "rank": 41,
+      "sha256": "227fe18c77a06c0f2d7bea39d2908eab794098b15e79f7401f076e353a8c0065",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/hegemony-lead-your-class-to-victory_Official-Rules.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 284378,
+      "fetchedAt": "2026-08-11T18:47:41Z",
+      "name": "Kanban EV",
+      "pageCount": 24,
+      "rank": 42,
+      "sha256": "d09cdca785107379277fd8a8bd8da5daa6b7cdc2247dc6f0b650a28320cc584c",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/kanban-ev_Official-Rules.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 183394,
+      "fetchedAt": "2026-08-11T18:48:01Z",
+      "name": "Viticulture Essential Edition",
+      "pageCount": 20,
+      "rank": 43,
+      "sha256": "bca0937ac513b49bceef44c4fe65acc0aacc8a444774894fe62bde10836f613a",
+      "url": "https://cdn.1j1ju.com/medias/9f/c0/a5-viticulture-essential-edition-rulebook.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 324856,
+      "fetchedAt": "2026-08-11T18:48:16Z",
+      "name": "The Crew: Mission Deep Sea",
+      "pageCount": 24,
+      "rank": 44,
+      "sha256": "12320f33130cd0327f533ebb580b1de1018dcc15b6ee477ee42beb6d0055c05c",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/the-crew-mission-deep-sea_Official-Rules.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 521,
+      "fetchedAt": "2026-08-11T18:48:28Z",
+      "name": "Crokinole",
+      "pageCount": 3,
+      "rank": 45,
+      "sha256": "b6b0741f6eed2eef6c510737cb6e4ed768038f174da653b230a7ba8bf7e3815e",
+      "url": "https://theoriginalworkshop.com/wp-content/uploads/2025/09/Crokinole-Rules-and-Instructions.pdf",
+      "yearPublished": 1876
+    },
+    {
+      "bggID": 199792,
+      "fetchedAt": "2026-08-11T18:48:43Z",
+      "name": "Everdell",
+      "pageCount": 24,
+      "rank": 46,
+      "sha256": "c524fb3bb4bdef35272b2e6b4d85a76559b49ab3ab933b7e5b7fd5b2caf86212",
+      "url": "https://www.boardgamecapital.com/game_rules/everdell.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 366013,
+      "fetchedAt": "2026-08-11T18:48:55Z",
+      "name": "Heat: Pedal to the Metal",
+      "pageCount": 8,
+      "rank": 47,
+      "sha256": "1b9495fa05d710c3070106ef22ecd73f642f4f56d25954ca7be6a42f4c35def8",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/02/heat-pedal-to-the-metal-rulebook.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 285774,
+      "fetchedAt": "2026-08-11T18:49:09Z",
+      "name": "Marvel Champions: The Card Game",
+      "pageCount": 26,
+      "rank": 48,
+      "sha256": "5b07c627c03c15f53fb17dbf9d3c564bd168462a9de3644d7f36bff6d9a34fd3",
+      "url": "https://cdn.1j1ju.com/medias/f3/dd/c2-marvel-champions-the-card-game-rules-reference.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 365717,
+      "fetchedAt": "2026-08-11T18:49:25Z",
+      "name": "Clank!: Catacombs",
+      "pageCount": 12,
+      "rank": 49,
+      "sha256": "a31d57a02d449d8afb2fddf6f281f0081d52f748c1a301f3e9ec6c0fe0f263f5",
+      "url": "https://dwd-web.direwolfdigital.com/pdfs/CLANK_CATACOMBS_UNDERWORLD_Rulebook_25-7-14.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 390092,
+      "fetchedAt": "2026-08-11T18:49:40Z",
+      "name": "Ticket to Ride Legacy: Legends of the West",
+      "pageCount": 16,
+      "rank": 50,
+      "sha256": "d438bdbbcd7a9607e6c324e3e6345b48042af640a70549f1232f699ddc4a4249",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/ticket-to-ride-legacy-legends-of-the-west_Official-Rules.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 175914,
+      "fetchedAt": "2026-08-11T18:49:53Z",
+      "name": "Food Chain Magnate",
+      "pageCount": 15,
+      "rank": 51,
+      "sha256": "95831b0165f4d0c6b9bd4187280dbeeded4df0d40973fd886b9c947aef4a2ddd",
+      "url": "https://splottercon.com/wp-content/uploads/2023/07/FCM_Rules_EN_v3.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 247763,
+      "fetchedAt": "2026-08-11T18:50:06Z",
+      "name": "Underwater Cities",
+      "pageCount": 11,
+      "rank": 52,
+      "sha256": "b97baa81cd198634382d6b8b55ecfdf447a7e9112ff55558b9db5d61e732902a",
+      "url": "https://cdn.1j1ju.com/medias/50/4e/b7-underwater-cities-rulebook.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 414317,
+      "fetchedAt": "2026-08-11T18:50:17Z",
+      "name": "Harmonies",
+      "pageCount": 7,
+      "rank": 53,
+      "sha256": "8f709cdd6290e2226fa807d7f448e18bbba793e0790fefa5a2525a2ddf3fc5b8",
+      "url": "https://thetablepriest.com/wp-content/uploads/2025/01/HARMONIES-Rules-PDF-EN.pdf",
+      "yearPublished": 2024
+    },
+    {
+      "bggID": 256960,
+      "fetchedAt": "2026-08-11T18:50:44Z",
+      "name": "Pax Pamir: Second Edition",
+      "pageCount": 20,
+      "rank": 54,
+      "sha256": "455ee7921b909b9867964a0201f044b9af4d000a970b7c4170647d2d7ec38a1c",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/pax-pamir-second-edition_Official-Rules.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 253344,
+      "fetchedAt": "2026-08-11T18:51:07Z",
+      "name": "Cthulhu: Death May Die",
+      "pageCount": 28,
+      "rank": 55,
+      "sha256": "512f7fd262b909fc9006204543e18ac389ca3ecc8bb8b104d23efcfe78217e88",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/cthulhu-death-may-die-fear-of-the-unknown_Official-Rules.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 383179,
+      "fetchedAt": "2026-08-11T18:51:20Z",
+      "name": "Age of Innovation",
+      "pageCount": 115,
+      "rank": 56,
+      "sha256": "1ad218cd3619b671183bec44fd679bbd5734da890e5e197b18f98789787b2deb",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/age-of-innovation_Official-Rules.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 3076,
+      "fetchedAt": "2026-08-11T18:51:55Z",
+      "name": "Puerto Rico",
+      "pageCount": 122,
+      "rank": 57,
+      "sha256": "3f80de579124028436254710a0a76553e2ab581f3c27b2975191016eaf4f15ab",
+      "url": "https://poderjudicial.pr/Documentos/Leyes-Reglamentos/English/Rules-of-Civil-Procedure-as-amended.pdf",
+      "yearPublished": 2002
+    },
+    {
+      "bggID": 184267,
+      "fetchedAt": "2026-08-11T18:52:16Z",
+      "name": "On Mars",
+      "pageCount": 24,
+      "rank": 58,
+      "sha256": "71b5ed4b0ea07ac40949dadb69fd24378a3588741a310ebb59b4a07ebb163f78",
+      "url": "https://cdn.1j1ju.com/medias/7c/17/e8-on-mars-rulebook.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 314040,
+      "fetchedAt": "2026-08-11T18:52:49Z",
+      "name": "Pandemic Legacy: Season 0",
+      "pageCount": 9,
+      "rank": 59,
+      "sha256": "cfb9ad77e29652e1327867cad353ab3ab783363f5893ab1a571432d601c2cb08",
+      "url": "https://cdn.1j1ju.com/medias/e6/fc/aa-pandemic-legacy-season-1-rulebook.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 295947,
+      "fetchedAt": "2026-08-11T18:53:10Z",
+      "name": "Cascadia",
+      "pageCount": 16,
+      "rank": 60,
+      "sha256": "37f24f60b258f39f42f52002de449e564689161fde2fd415b31e89b8a8263a8b",
+      "url": "https://www.boardgamecapital.com/game_rules/cascadia.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 185343,
+      "fetchedAt": "2026-08-11T18:53:30Z",
+      "name": "Anachrony",
+      "pageCount": 19,
+      "rank": 61,
+      "sha256": "747d67fd9658288089b4da5e21820e3d4c372044016fb56f03d62ef23d1c1b8c",
+      "url": "https://cdn.1j1ju.com/medias/24/b0/bb-anachrony-rulebook.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 102794,
+      "fetchedAt": "2026-08-11T18:53:46Z",
+      "name": "Caverna: The Cave Farmers",
+      "pageCount": 24,
+      "rank": 62,
+      "sha256": "ea0bf6450e9cbae857be753680143dae0ac882c2c7364772dcad491377068484",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/caverna-the-cave-farmers_Official-Rules.pdf",
+      "yearPublished": 2013
+    },
+    {
+      "bggID": 251661,
+      "fetchedAt": "2026-08-11T18:54:12Z",
+      "name": "Oathsworn: Into the Deepwood",
+      "pageCount": 20,
+      "rank": 63,
+      "sha256": "586aedd3e273ea6bbdf0fdad66f03d0795ab458e07353e3dbb09c1c58a593bdb",
+      "url": "https://meepletron-storage.s3.us-east-2.amazonaws.com/resources/oathsworn-into-the-deep-story-rulebook.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 31260,
+      "fetchedAt": "2026-08-11T18:54:21Z",
+      "name": "Agricola",
+      "pageCount": 12,
+      "rank": 64,
+      "sha256": "b8435238836f32d7f77250329851b617c6dd7c33e95520c1ac2ed726585c0253",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/02/f5-agricola-rulebook.pdf",
+      "yearPublished": 2007
+    },
+    {
+      "bggID": 240980,
+      "fetchedAt": "2026-08-11T18:54:45Z",
+      "name": "Blood on the Clocktower",
+      "pageCount": 32,
+      "rank": 65,
+      "sha256": "f8732fb06027fdc1d23199d327ae850ade450f70f57b13f0bc25f76aa6a8d7da",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/blood-on-the-clocktower_Official-Rules.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 436217,
+      "fetchedAt": "2026-08-11T18:55:34Z",
+      "name": "The Lord of the Rings: Fate of the Fellowship",
+      "pageCount": 4,
+      "rank": 66,
+      "sha256": "a208f29e905038eae5cb4df72f52f6539b0382fb6b84761a3ce7fb37ac85f1d1",
+      "url": "https://www.reich-der-spiele.de/wp-content/uploads/leacock-fate-of-fellowship.pdf",
+      "yearPublished": 2025
+    },
+    {
+      "bggID": 170216,
+      "fetchedAt": "2026-08-11T18:55:47Z",
+      "name": "Blood Rage",
+      "pageCount": 24,
+      "rank": 67,
+      "sha256": "6b333f3855956775bf7b81c147a0ecebed66bfaca943e1bdd7cacbd6c3134e4c",
+      "url": "https://cdn.1j1ju.com/medias/88/21/c2-blood-rage-rulebook.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 231733,
+      "fetchedAt": "2026-08-11T18:56:00Z",
+      "name": "Obsession",
+      "pageCount": 4,
+      "rank": 68,
+      "sha256": "3d86ee8f373161db8838bacc741cfef6f89c0c71d1e11f01acfbb15cdfafd11f",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/obsession_Official-Rules.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 182874,
+      "fetchedAt": "2026-08-11T18:56:16Z",
+      "name": "Grand Austria Hotel",
+      "pageCount": 16,
+      "rank": 69,
+      "sha256": "91689bbf0f5a82719019bab793b87ee684d5bb94df1ebcd5264d4668eb51b93d",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/grand-austria-hotel_Official-Rules.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 161533,
+      "fetchedAt": "2026-08-11T18:56:35Z",
+      "name": "Lisboa",
+      "pageCount": 24,
+      "rank": 70,
+      "sha256": "922fd98bcb77b0dfd91eff6df88d5227dfc25abedfd2e58b8fb9817a2383b94e",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/lisboa_Official-Rules.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 367966,
+      "fetchedAt": "2026-08-11T18:57:06Z",
+      "name": "Endeavor: Deep Sea",
+      "pageCount": 16,
+      "rank": 71,
+      "sha256": "5ece28db9e3d0f7cf0fbaf5844a34e9cbb3cf2b3a2f4ade39e2f13ab874f0d28",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/endeavor-deep-sea_Official-Rules.pdf",
+      "yearPublished": 2024
+    },
+    {
+      "bggID": 371942,
+      "fetchedAt": "2026-08-11T18:57:41Z",
+      "name": "The White Castle",
+      "pageCount": 3,
+      "rank": 72,
+      "sha256": "9708fcfb2e54c71c55d518e5e3610254ee7de62d398d484308a4d8c0a1100793",
+      "url": "https://wsbgvegas.com/wp-content/uploads/2025/04/THE-WHITE-CASTLE-Procedures.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 380607,
+      "fetchedAt": "2026-08-11T18:58:08Z",
+      "name": "Great Western Trail: New Zealand",
+      "pageCount": 20,
+      "rank": 73,
+      "sha256": "2815aaf3c73515dae58efac31adbbe79b61da5170d669922432d15c27d19ce3a",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/great-western-trail-new-zealand_Official-Rules.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 221107,
+      "fetchedAt": "2026-08-11T18:58:23Z",
+      "name": "Pandemic Legacy: Season 2",
+      "pageCount": 20,
+      "rank": 74,
+      "sha256": "ce184557300baf30763ea0f88769ae3d379e6ba05181306fee7379ac3598a743",
+      "url": "https://cdn.1j1ju.com/medias/4e/fc/70-pandemic-legacy-season-2-rulebook.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 255984,
+      "fetchedAt": "2026-08-11T18:58:37Z",
+      "name": "Sleeping Gods",
+      "pageCount": 40,
+      "rank": 75,
+      "sha256": "07fe81f40884134f92b5b50720fa2348501b9b33c3f5dff774fda5ad12e2807c",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/02/Sleeping-gods-rulebook.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 126163,
+      "fetchedAt": "2026-08-11T18:58:51Z",
+      "name": "Tzolk'in: The Mayan Calendar",
+      "pageCount": 16,
+      "rank": 76,
+      "sha256": "3f20c645db3a7b4e7d2cd215566d58a1c80951fe4914715ea60124b19c77b2dc",
+      "url": "https://media-api.bandofcapes.com/file_upload/tzolkin-rules-en_1a42d716.pdf",
+      "yearPublished": 2012
+    },
+    {
+      "bggID": 2651,
+      "fetchedAt": "2026-08-11T18:59:05Z",
+      "name": "Power Grid",
+      "pageCount": 12,
+      "rank": 77,
+      "sha256": "e90d321d233b3fbffac8a1900d6a5cb96ffccd29b1a215e2889c5eacb995e73f",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/04/8f5e6a_c17edd74e4dd4d5ca5891e4ede418ac4-1.pdf",
+      "yearPublished": 2004
+    },
+    {
+      "bggID": 216132,
+      "fetchedAt": "2026-08-11T18:59:28Z",
+      "name": "Clans of Caledonia",
+      "pageCount": 12,
+      "rank": 78,
+      "sha256": "c88d34522c86b9e2413d8ba9ce20d5fd01b794599bf518b994b52d89c30ce819",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/clans-of-caledonia_Official-Rules.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 205059,
+      "fetchedAt": "2026-08-11T18:59:40Z",
+      "name": "Mansions of Madness: Second Edition",
+      "pageCount": 20,
+      "rank": 79,
+      "sha256": "4f6a05838cba40f889c0582053fedbfecd42c79115189b4112ba480a394a3762",
+      "url": "https://cdn.1j1ju.com/medias/4d/75/62-mansions-of-madness-second-edition-rulebook.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 244521,
+      "fetchedAt": "2026-08-11T18:59:51Z",
+      "name": "Quacks",
+      "pageCount": 8,
+      "rank": 80,
+      "sha256": "f8fe7eb1cc25a229db9be200201941d2de28a23b3b810417a2b9ac792e3e4d16",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/02/The-quacks-of-quedlinburg-rulebook.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 337627,
+      "fetchedAt": "2026-08-11T19:00:22Z",
+      "name": "Voidfall",
+      "pageCount": 44,
+      "rank": 81,
+      "sha256": "c06681875b166f17d278555067eb23c1e0d217b8bbd1701604c921784d7f7bbe",
+      "url": "http://www.skellig-rules.de/rules/0048-0025/VOIDFALL-Kompendium-DE.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 266810,
+      "fetchedAt": "2026-08-11T19:00:37Z",
+      "name": "Paladins of the West Kingdom",
+      "pageCount": 36,
+      "rank": 82,
+      "sha256": "97df1e8977704b8ab3618199ab3951affce87740aa1da04a03c2692c42e7b81e",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/paladins-of-the-west-kingdom_Official-Rules.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 35677,
+      "fetchedAt": "2026-08-11T19:00:49Z",
+      "name": "Le Havre",
+      "pageCount": 16,
+      "rank": 83,
+      "sha256": "a3498d20cd8c9b073bb7b5c8ac34194f22d61a57b583c0ac5aa97974ef1bc59a",
+      "url": "https://cdn.1j1ju.com/medias/98/d1/2f-le-havre-rulebook.pdf",
+      "yearPublished": 2008
+    },
+    {
+      "bggID": 124742,
+      "fetchedAt": "2026-08-11T19:01:00Z",
+      "name": "Android: Netrunner",
+      "pageCount": 94,
+      "rank": 84,
+      "sha256": "194608924f3039cc7b94eb0f64830727f361d4835c6b142105ace7024a1b9007",
+      "url": "https://access.nullsignal.games/CompRules/Null_Signal_Games_Netrunner_Comprehensive_Rules_v24.03.pdf",
+      "yearPublished": 2012
+    },
+    {
+      "bggID": 125153,
+      "fetchedAt": "2026-08-11T19:01:12Z",
+      "name": "The Gallerist",
+      "pageCount": 20,
+      "rank": 85,
+      "sha256": "42b9ba4778fd7b46cc2f857112ff1fd5b6eb9dac783f1b6e739002f1289046ab",
+      "url": "https://cdn.1j1ju.com/medias/be/d5/e8-the-gallerist-rulebook.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 200680,
+      "fetchedAt": "2026-08-11T19:01:23Z",
+      "name": "Agricola (Revised Edition)",
+      "pageCount": 3,
+      "rank": 86,
+      "sha256": "0b495633724059cfaf4e3e367bb310aac82d655d2eb7f684b167889cfb503224",
+      "url": "https://uploads.strikinglycdn.com/files/36a40524-8cc5-4bce-95fb-32bda96fed3f/agricola_revised_edition_rules.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 164153,
+      "fetchedAt": "2026-08-11T19:01:34Z",
+      "name": "Star Wars: Imperial Assault",
+      "pageCount": 28,
+      "rank": 87,
+      "sha256": "578450fc1652381f46bc89161dbf049680f64b21a54689ebe1f1c3b72a54fe4f",
+      "url": "https://imperial-assault.com/pdfs/Imperial%20Assault%20Rules%20Reference%20Guide.pdf",
+      "yearPublished": 2014
+    },
+    {
+      "bggID": 413246,
+      "fetchedAt": "2026-08-11T19:01:47Z",
+      "name": "Bomb Busters",
+      "pageCount": 8,
+      "rank": 88,
+      "sha256": "b683f991b63a722a974bdc3f12636da2fa3dd5b0b7a338e5e7299dd99cf36295",
+      "url": "https://www.cocktailgames.com/wp-content/uploads/2023/10/BombBusters_rules_EN.pdf",
+      "yearPublished": 2024
+    },
+    {
+      "bggID": 366161,
+      "fetchedAt": "2026-08-11T19:02:12Z",
+      "name": "Wingspan Asia",
+      "pageCount": 16,
+      "rank": 89,
+      "sha256": "a3bef7f481236d2a6bd57a184b07b3001c6fa171602935c42885a1c0f2cf8f26",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/wingspan-asia_Official-Rules.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 322289,
+      "fetchedAt": "2026-08-11T19:02:30Z",
+      "name": "Darwin's Journey",
+      "pageCount": 36,
+      "rank": 90,
+      "sha256": "c37ef3550858530943766ef49878ec91fe105a4f0f9171ef4c804e942be49bf8",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/darwins-journey_Official-Rules.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 276025,
+      "fetchedAt": "2026-08-11T19:02:47Z",
+      "name": "Maracaibo",
+      "pageCount": 24,
+      "rank": 91,
+      "sha256": "a2b92b6924b916c0a5119427350ce62aca25121253784b1089137073feac4306",
+      "url": "https://cdn.1j1ju.com/medias/d7/d7/d9-maracaibo-rulebook.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 332772,
+      "fetchedAt": "2026-08-11T19:03:09Z",
+      "name": "Revive",
+      "pageCount": 24,
+      "rank": 92,
+      "sha256": "ab5631c96bc4cf81e79358d77060cbdc85a8ff4c657caf13f4b05e8cbcf72e80",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/revive_Official-Rules.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 209010,
+      "fetchedAt": "2026-08-11T19:03:28Z",
+      "name": "Mechs vs. Minions",
+      "pageCount": 16,
+      "rank": 93,
+      "sha256": "8b9cb320f4cad11e782b6d9a37d06fd80f613ea3685b2abb7318fdbfcac49dde",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/mechs-vs-minions_Official-Rules.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 28143,
+      "fetchedAt": "2026-08-11T19:03:38Z",
+      "name": "Race for the Galaxy",
+      "pageCount": 12,
+      "rank": 94,
+      "sha256": "e163b488f37df424e2222fdf7f3c49898ae0821a885aa284d775c9bb5f5b7b99",
+      "url": "https://cdn.1j1ju.com/medias/6a/44/a4-race-for-the-galaxy-rulebook.pdf",
+      "yearPublished": 2007
+    },
+    {
+      "bggID": 55690,
+      "fetchedAt": "2026-08-11T19:03:57Z",
+      "name": "Kingdom Death: Monster",
+      "pageCount": 4,
+      "rank": 95,
+      "sha256": "e75d7f7c13e1a24f78758eaef5e51a2b41a6adb8b0b05b635ae8bde414323c3e",
+      "url": "https://www.datocms-assets.com/28070/1732052142-blank-arc-settlement-record-sheet-save-and-print.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 284083,
+      "fetchedAt": "2026-08-11T19:04:09Z",
+      "name": "The Crew: The Quest for Planet Nine",
+      "pageCount": 22,
+      "rank": 96,
+      "sha256": "ec27b35eb8788b5474840261edae854f7b1efdbd5c460182f8fe9d4a68144245",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/03/09-the-crew-the-quest-for-planet-nine-rulebook-1.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 277659,
+      "fetchedAt": "2026-08-11T19:04:21Z",
+      "name": "Final Girl",
+      "pageCount": 19,
+      "rank": 97,
+      "sha256": "df546c716dbdb555ed98d12ca896e57ffb82213cbb0e8f5ecc2603a8b076d15d",
+      "url": "https://cdn.shopify.com/s/files/1/0593/6984/8897/files/FinalGirl_Rules_ff324b01-6f74-43e0-90e2-1685594703d5.pdf?v=1717621644",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 157354,
+      "fetchedAt": "2026-08-11T19:04:37Z",
+      "name": "Five Tribes: The Djinns of Naqala",
+      "pageCount": 8,
+      "rank": 98,
+      "sha256": "c6d86a56a280de2494adb1a3ff49caf222fe22dd12722ae9517bd78b5f27feeb",
+      "url": "https://cdn.1j1ju.com/medias/f7/f4/86-five-tribes-rulebook.pdf",
+      "yearPublished": 2014
+    },
+    {
+      "bggID": 230802,
+      "fetchedAt": "2026-08-11T19:04:49Z",
+      "name": "Azul",
+      "pageCount": 6,
+      "rank": 99,
+      "sha256": "31ba3d087e8d9ff26dfe3c0fd36813b5f8832f7c8ebe7f56d145b4b4f2103e33",
+      "url": "https://www.boardgamecapital.com/game_rules/azul.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 359871,
+      "fetchedAt": "2026-08-11T19:05:00Z",
+      "name": "Arcs",
+      "pageCount": 24,
+      "rank": 100,
+      "sha256": "9d92423ea55b2d9768e08985da33f6fc52626cca413622b94dcf7967137900e3",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/02/Arcs_Base_Rulebook-1.pdf",
+      "yearPublished": 2024
+    },
+    {
+      "bggID": 93,
+      "fetchedAt": "2026-08-11T19:05:16Z",
+      "name": "El Grande",
+      "pageCount": 12,
+      "rank": 101,
+      "sha256": "ffd61eee50171dbb7317bfb9a23424a432596c53690df506a32b4bfbd1b4b06b",
+      "url": "https://cdn.1j1ju.com/medias/15/63/b8-el-grande-big-box-rulebook.pdf",
+      "yearPublished": 1995
+    },
+    {
+      "bggID": 201808,
+      "fetchedAt": "2026-08-11T19:05:30Z",
+      "name": "Clank!: A Deck-Building Adventure",
+      "pageCount": 12,
+      "rank": 102,
+      "sha256": "3bac57806508832c3ecbff7ba1095fc8570f5a9229d00073aa78683acadcca1d",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/clank-a-deck-building-adventure_Official-Rules.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 159675,
+      "fetchedAt": "2026-08-11T19:05:41Z",
+      "name": "Fields of Arle",
+      "pageCount": 20,
+      "rank": 103,
+      "sha256": "a7d44d5d0f033a0a32b55da417a1031fcda41a45cfdc834ffca174056b0753ca",
+      "url": "https://www.yucata.de/Games/FieldsOfArle/rule-en.pdf",
+      "yearPublished": 2014
+    },
+    {
+      "bggID": 256916,
+      "fetchedAt": "2026-08-11T19:06:02Z",
+      "name": "Concordia Venus",
+      "pageCount": 6,
+      "rank": 104,
+      "sha256": "b1ad39da12f4838d8f585086d3ca6d6921ae33f9af80cead7ad7424e3447a047",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/concordia-venus_Official-Rules.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 72125,
+      "fetchedAt": "2026-08-11T19:06:18Z",
+      "name": "Eclipse: New Dawn for the Galaxy",
+      "pageCount": 32,
+      "rank": 105,
+      "sha256": "bd13229470079df4df34fb2c6b1126172985b89b856984f5fb9f46a160370b79",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/eclipse-new-dawn-for-the-galaxy_Official-Rules.pdf",
+      "yearPublished": 2011
+    },
+    {
+      "bggID": 359609,
+      "fetchedAt": "2026-08-11T19:06:42Z",
+      "name": "Arkham Horror: The Card Game (Revised Core Set)",
+      "pageCount": 24,
+      "rank": 106,
+      "sha256": "5e6721dc87b4868c504706d7597196c8c58a67aba3cf074ec6421e925be56ab0",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/arkham-horror-the-card-game-revised-edition_Official-Rules.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 110327,
+      "fetchedAt": "2026-08-11T19:07:07Z",
+      "name": "Lords of Waterdeep",
+      "pageCount": 13,
+      "rank": 107,
+      "sha256": "6c366a04c287e8f9b4cac2f42231892f81d5a1b6c545eb22332a6e204ce4de2f",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/lords-of-waterdeep_Official-Rules.pdf",
+      "yearPublished": 2012
+    },
+    {
+      "bggID": 191189,
+      "fetchedAt": "2026-08-11T19:07:20Z",
+      "name": "Aeon's End",
+      "pageCount": 20,
+      "rank": 108,
+      "sha256": "d4496bf1b1a69d52d59a1bfb544f1b220465ffbfcc453d1fb2834706d7cf423b",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/10/9e-aeons-end-rulebook.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 291453,
+      "fetchedAt": "2026-08-11T19:07:29Z",
+      "name": "SCOUT",
+      "pageCount": 24,
+      "rank": 109,
+      "sha256": "14be8524017aee91b6780edcc00e6b451fed22b99c4e13257b710276e7891fb6",
+      "url": "https://www.scouting.org/wp-content/uploads/2025/11/2025-Rules_Regulations_NEB-Approved-10.28.2025.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 391137,
+      "fetchedAt": "2026-08-11T19:07:40Z",
+      "name": "Galactic Cruise",
+      "pageCount": 20,
+      "rank": 110,
+      "sha256": "03067013f7af5cd1bf7b52ba0c05d982de353a6c2ba1bc39ec2908ff50d37fe3",
+      "url": "https://bghub.org/r/galacticcruise.pdf",
+      "yearPublished": 2025
+    },
+    {
+      "bggID": 364073,
+      "fetchedAt": "2026-08-11T19:08:06Z",
+      "name": "Splendor Duel",
+      "pageCount": 7,
+      "rank": 111,
+      "sha256": "2a380aa744414adf8445d3497f5186f9f1940d4305ac968c2b7fb53c5e7eac9f",
+      "url": "https://gamers-hq.de/media/pdf/c4/b4/bf/splendor-duel-3558380100270-regel.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 229853,
+      "fetchedAt": "2026-08-11T19:08:20Z",
+      "name": "Teotihuacan: City of Gods",
+      "pageCount": 13,
+      "rank": 112,
+      "sha256": "ee2128aa0a11f9c7764891ce65256b61e9618040732ae312d92813816676796d",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/teotihuacan-city-of-gods_Official-Rules.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 12,
+      "fetchedAt": "2026-08-11T19:08:32Z",
+      "name": "Ra",
+      "pageCount": 1,
+      "rank": 113,
+      "sha256": "433e752d9d55ff8d9b74bc71e45df8f0eef709a3cdf6777218c9aa4eb7630726",
+      "url": "https://assets-us-01.kc-usercontent.com/c42c7bf4-dca7-00ea-4f2e-373223f80f76/8d06e9e7-16c1-4e8d-ba5b-db4f0bedfe90/Key%202023%20Rules%20Changes%20Infographic.pdf",
+      "yearPublished": 1999
+    },
+    {
+      "bggID": 317985,
+      "fetchedAt": "2026-08-11T19:08:47Z",
+      "name": "Beyond the Sun",
+      "pageCount": 26,
+      "rank": 114,
+      "sha256": "3495b2c7ec9e2ea50de64d4a37c14a1b89d286dc581fcb620391af27309963b9",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/beyond-the-sun_Official-Rules.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 62219,
+      "fetchedAt": "2026-08-11T19:09:04Z",
+      "name": "Dominant Species",
+      "pageCount": 20,
+      "rank": 115,
+      "sha256": "d193547eba50b32aa5a2c1b5aa63e015fffe4e9e478b069f201e29c04627e839",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/dominant-species_Official-Rules.pdf",
+      "yearPublished": 2010
+    },
+    {
+      "bggID": 279537,
+      "fetchedAt": "2026-08-11T19:09:19Z",
+      "name": "The Search for Planet X",
+      "pageCount": 20,
+      "rank": 116,
+      "sha256": "939f9fba29d3fbc70cc0dc9b516fae70d48fc5e246d171cd34cb94f2d8262ab7",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/the-search-for-planet-x_Official-Rules.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 225694,
+      "fetchedAt": "2026-08-11T19:09:36Z",
+      "name": "Decrypto",
+      "pageCount": 12,
+      "rank": 117,
+      "sha256": "5468ca018858dcaab678a67db7e7598880c710377903876748ce3b5ed8326c87",
+      "url": "https://cdn.1j1ju.com/medias/fb/0d/f3-decrypto-rulebook.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 68448,
+      "fetchedAt": "2026-08-11T19:09:53Z",
+      "name": "7 Wonders",
+      "pageCount": 12,
+      "rank": 118,
+      "sha256": "7a7701be4992b6b93773f3d69d1c2ab00a8ae22afc2b8be240490341263abaa8",
+      "url": "https://www.boardgamecapital.com/game_rules/7-wonders.pdf",
+      "yearPublished": 2010
+    },
+    {
+      "bggID": 25613,
+      "fetchedAt": "2026-08-11T19:10:36Z",
+      "name": "Through the Ages: A Story of Civilization",
+      "pageCount": 12,
+      "rank": 119,
+      "sha256": "8159de133667a4ea467629787a18b7c5d73c5f313aaf3f668f1ceb27d03c193e",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/through-the-ages-a-new-story-of-civilization_Official-Rules.pdf",
+      "yearPublished": 2006
+    },
+    {
+      "bggID": 121921,
+      "fetchedAt": "2026-08-11T19:11:32Z",
+      "name": "Robinson Crusoe: Adventures on the Cursed Island",
+      "pageCount": 20,
+      "rank": 120,
+      "sha256": "8d988a7889db29705335dcce4932edddcfd07098b9ff454d50738e3cfe8d6291",
+      "url": "https://cdn.1j1ju.com/medias/83/5f/a2-robinson-crusoe-adventures-on-the-cursed-island-rulebook.pdf",
+      "yearPublished": 2012
+    },
+    {
+      "bggID": 217372,
+      "fetchedAt": "2026-08-11T19:11:43Z",
+      "name": "The Quest for El Dorado",
+      "pageCount": 8,
+      "rank": 121,
+      "sha256": "0f6f1dc314a18eb14b4ac781089b86f61f1e9df208d14927fa909f8df59d0909",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/02/The-quest-for-el-dorado-rulebook.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 171623,
+      "fetchedAt": "2026-08-11T19:12:01Z",
+      "name": "The Voyages of Marco Polo",
+      "pageCount": 16,
+      "rank": 122,
+      "sha256": "b63f59f99da34c6f81a831c5701199bb347e1eaf7da293574e1af6046480d7cb",
+      "url": "https://cdn.1j1ju.com/medias/d5/6b/3b-the-voyages-of-marco-polo-rulebook.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 163068,
+      "fetchedAt": "2026-08-11T19:12:17Z",
+      "name": "Trickerion: Legends of Illusion",
+      "pageCount": 25,
+      "rank": 123,
+      "sha256": "7dbae742db92cc722df0dd93937ed1ddb13aa29fc80fa793522e66c10f2a9099",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/trickerion-legends-of-illusion_Official-Rules.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 410201,
+      "fetchedAt": "2026-08-11T19:12:29Z",
+      "name": "Wyrmspan",
+      "pageCount": 16,
+      "rank": 124,
+      "sha256": "f1404875224415f5ec98db09fb68b127daa0dde65d86b02c27d7a8e464142e94",
+      "url": "https://thetablepriest.com/wp-content/uploads/2024/02/Wyrmspan-rulebook-TheTablePriest.pdf",
+      "yearPublished": 2024
+    },
+    {
+      "bggID": 155821,
+      "fetchedAt": "2026-08-11T19:12:45Z",
+      "name": "Inis",
+      "pageCount": 12,
+      "rank": 125,
+      "sha256": "d9d61fbd41af15b4bf907c3fc3a78bbbae878168b62e85e892ee6058e9b8ff46",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/inis_Official-Rules.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 37111,
+      "fetchedAt": "2026-08-11T19:13:00Z",
+      "name": "Battlestar Galactica: The Board Game",
+      "pageCount": 20,
+      "rank": 126,
+      "sha256": "5be4a9246aaef6f49a9ee6c16fa19e53e45b47e0942063e3f9b28c5453e22369",
+      "url": "https://cdn.1j1ju.com/medias/dd/c9/45-battlestar-galactica-the-board-game-daybreak-expansion-rulebook.pdf",
+      "yearPublished": 2008
+    },
+    {
+      "bggID": 310873,
+      "fetchedAt": "2026-08-11T19:13:20Z",
+      "name": "Carnegie",
+      "pageCount": 20,
+      "rank": 127,
+      "sha256": "317ca429c8f4e0672ac76173c17843627ff40a33a444eea00d37618279dbf8b2",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/carnegie_Official-Rules.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 271055,
+      "fetchedAt": "2026-08-11T19:15:58Z",
+      "name": "Dwellings of Eldervale",
+      "pageCount": 13,
+      "rank": 128,
+      "sha256": "c103b993fc4a2c95d6fb1d881f1782eeaec1f66c2993d41391ac2e7d9f769dc8",
+      "url": "https://nastol.io/storage/games/files/dwellings_of_eldervale/720272/DoE_rulebook_v1_DRAFT.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 310100,
+      "fetchedAt": "2026-08-11T19:16:16Z",
+      "name": "Nemesis: Lockdown",
+      "pageCount": 32,
+      "rank": 129,
+      "sha256": "d8a939c54552e640b1d0efa1b7552a81e8b4205f04029634eb7f58d10ff2ef43",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/nemesis-lockdown_Official-Rules.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 236457,
+      "fetchedAt": "2026-08-11T19:16:29Z",
+      "name": "Architects of the West Kingdom",
+      "pageCount": 28,
+      "rank": 130,
+      "sha256": "b9aa697f5f960f64a96dcc4eff10c827c3b17dcb57814306870f2c50e7c513ed",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/architects-of-the-west-kingdom_Official-Rules.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 396790,
+      "fetchedAt": "2026-08-11T19:16:44Z",
+      "name": "Nucleum",
+      "pageCount": 28,
+      "rank": 131,
+      "sha256": "e00a8362d1c86a695de7ba18cb51b809f6e63387bc30ddfc4cf84853ae4e2315",
+      "url": "https://www.yucata.de/Games/Nucleum/images/rules/nucleum_rulebook_ENG.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 42,
+      "fetchedAt": "2026-08-11T19:16:57Z",
+      "name": "Tigris & Euphrates",
+      "pageCount": 16,
+      "rank": 132,
+      "sha256": "4a82938bbef7b262f7631a5d72e858b7e846a976097ad5242bc977fdc4dc9e17",
+      "url": "https://cdn.1j1ju.com/medias/04/4a/fe-tigris-euphrates-rulebook.pdf",
+      "yearPublished": 1997
+    },
+    {
+      "bggID": 227935,
+      "fetchedAt": "2026-08-11T19:17:17Z",
+      "name": "Wonderland's War",
+      "pageCount": 24,
+      "rank": 133,
+      "sha256": "05a545568227efb5f3f8b201bdecee3d405ac0edb0e0a1a66da882f7f7b66a22",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/wonderlands-war_Official-Rules.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 429293,
+      "fetchedAt": "2026-08-11T19:17:31Z",
+      "name": "The Lord of the Rings: The Fellowship of the Ring \u2013 Trick-Taking Game",
+      "pageCount": 24,
+      "rank": 134,
+      "sha256": "f758f54d815fc5670f1bed2f5ada8a2db132f576e52f16807baa2082a4b3a29a",
+      "url": "https://manuals.plus/m/f758f54d815fc5670f1bed2f5ada8a2db132f576e52f16807baa2082a4b3a29a.pdf",
+      "yearPublished": 2025
+    },
+    {
+      "bggID": 40834,
+      "fetchedAt": "2026-08-11T19:17:40Z",
+      "name": "Dominion: Intrigue",
+      "pageCount": 10,
+      "rank": 135,
+      "sha256": "da2602b076caad71a42f3d9f862f9ecd34a538ffd99e76ba7acad2f26b65e847",
+      "url": "https://cdn.1j1ju.com/medias/ea/58/df-dominion-intrigue-rulebook.pdf",
+      "yearPublished": 2009
+    },
+    {
+      "bggID": 122515,
+      "fetchedAt": "2026-08-11T19:17:55Z",
+      "name": "Keyflower",
+      "pageCount": 8,
+      "rank": 136,
+      "sha256": "735db022abfae40eb437601ce3e68532eab7650a973a9902f522f56417335fef",
+      "url": "https://cdn.1j1ju.com/medias/b3/67/65-keyflower-the-farmers-rulebook.pdf",
+      "yearPublished": 2012
+    },
+    {
+      "bggID": 170042,
+      "fetchedAt": "2026-08-11T19:18:06Z",
+      "name": "Raiders of the North Sea",
+      "pageCount": 7,
+      "rank": 137,
+      "sha256": "2bd3601c5709698becc198584d3d7c8c321640a05a56ae3399af757ae88afa20",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/02/raiders-of-the-north-sea-rulebook.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 4098,
+      "fetchedAt": "2026-08-11T19:18:19Z",
+      "name": "Age of Steam",
+      "pageCount": 5,
+      "rank": 138,
+      "sha256": "a9377c30bdae35606cd221adf604806b66ed7a5c6470a9cb9eddd51f4e9faf02",
+      "url": "https://cdn.1j1ju.com/medias/77/8c/75-age-of-steam-rulebook.pdf",
+      "yearPublished": 2002
+    },
+    {
+      "bggID": 264220,
+      "fetchedAt": "2026-08-11T19:18:46Z",
+      "name": "Tainted Grail: The Fall of Avalon",
+      "pageCount": 24,
+      "rank": 139,
+      "sha256": "0513b419b4ef60765319ec12dd08b96cfcb2058bb1ceb8fe4551a53ef7f81ad0",
+      "url": "https://cdn.1j1ju.com/medias/11/7a/e2-tainted-grail-the-fall-of-avalon-rulebook.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 146021,
+      "fetchedAt": "2026-08-11T19:18:59Z",
+      "name": "Eldritch Horror",
+      "pageCount": 16,
+      "rank": 140,
+      "sha256": "8147dc576209e4f23b9b376bb667656e622dfb8c93837d5b98d0066f96262883",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/02/eldritch-horror-rulebook.pdf",
+      "yearPublished": 2013
+    },
+    {
+      "bggID": 18602,
+      "fetchedAt": "2026-08-11T19:19:08Z",
+      "name": "Caylus",
+      "pageCount": 6,
+      "rank": 141,
+      "sha256": "def1ef7b7480058e6b7935c5b9240182520495329a563c88c96849fddcea6020",
+      "url": "https://cdn.1j1ju.com/medias/e5/d0/ee-caylus-rulebook.pdf",
+      "yearPublished": 2005
+    },
+    {
+      "bggID": 73439,
+      "fetchedAt": "2026-08-11T19:19:19Z",
+      "name": "Troyes",
+      "pageCount": 6,
+      "rank": 142,
+      "sha256": "f44ad102b4aa9c2f61a036d746fb8f8de2183569df187b6a6d77fcce33336a83",
+      "url": "https://cdn.1j1ju.com/medias/14/3b/77-troyes-the-ladies-of-troyes-rulebook.pdf",
+      "yearPublished": 2010
+    },
+    {
+      "bggID": 203993,
+      "fetchedAt": "2026-08-11T19:19:35Z",
+      "name": "Lorenzo il Magnifico",
+      "pageCount": 12,
+      "rank": 143,
+      "sha256": "2aaee2da671f441830a8dd174b436851cd7bafbefede22f206cc3c3253e1a62c",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/lorenzo-il-magnifico_Official-Rules.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 269385,
+      "fetchedAt": "2026-08-11T19:19:50Z",
+      "name": "The Lord of the Rings: Journeys in Middle-Earth",
+      "pageCount": 16,
+      "rank": 144,
+      "sha256": "fc0698e3579b20ba3e9abdfb1270f84f2bc9e3c4c9392271677154d596a2272e",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/the-lord-of-the-rings-journeys-in-middle-earth_Official-Rules.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 172386,
+      "fetchedAt": "2026-08-11T19:20:10Z",
+      "name": "Mombasa",
+      "pageCount": 12,
+      "rank": 145,
+      "sha256": "d73ca55f935bd852567ac803bf86a795bc37fb1e222cb6b8b8d34f254cb51442",
+      "url": "https://cdn.1j1ju.com/medias/45/00/09-mombasa-rulebook.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 36218,
+      "fetchedAt": "2026-08-11T19:20:26Z",
+      "name": "Dominion",
+      "pageCount": 231,
+      "rank": 146,
+      "sha256": "4cc433b7a618350f95d108fffc999c4dc75d4c16635a55235163d6e7edd1c784",
+      "url": "https://siteassets.pagecloud.com/dominion-rules/uploads/DR3.1-qb2fc.pdf",
+      "yearPublished": 2008
+    },
+    {
+      "bggID": 43015,
+      "fetchedAt": "2026-08-11T19:20:38Z",
+      "name": "Hansa Teutonica",
+      "pageCount": 14,
+      "rank": 147,
+      "sha256": "3eb1798034974e130395799efa96bab41dbf80e39fcaef84dee5df7d99b53ef0",
+      "url": "https://cdn.1j1ju.com/medias/df/af/68-hansa-teutonica-big-box-rulebook.pdf",
+      "yearPublished": 2009
+    },
+    {
+      "bggID": 163412,
+      "fetchedAt": "2026-08-11T19:20:52Z",
+      "name": "Patchwork",
+      "pageCount": 2,
+      "rank": 148,
+      "sha256": "0e1e25daa8fb81f63af58b508a34d101ef1a47528b1748bdcf765d2434e07faf",
+      "url": "https://www.boardgamecapital.com/game_rules/patchwork.pdf",
+      "yearPublished": 2014
+    },
+    {
+      "bggID": 102680,
+      "fetchedAt": "2026-08-11T19:21:04Z",
+      "name": "Trajan",
+      "pageCount": 16,
+      "rank": 149,
+      "sha256": "aaf06f2cf3aeb00a13699edb7e9dfee4c669a8d6da9ef9a28eabf16aed11f3b1",
+      "url": "https://www.yucata.de/Games/Trajanum/images/Screen_Forum_Trajanum_Auflage_B_2019_Rules_engl_RZ.pdf",
+      "yearPublished": 2011
+    },
+    {
+      "bggID": 391163,
+      "fetchedAt": "2026-08-11T19:21:45Z",
+      "name": "Forest Shuffle",
+      "pageCount": 8,
+      "rank": 150,
+      "sha256": "ae8dc0c4d028b1fe6cca1b3ac0070eb6c4c103e0c6d9a75426c54c8a0afe50bf",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/forest-shuffle_Official-Rules.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 218417,
+      "fetchedAt": "2026-08-11T19:22:00Z",
+      "name": "Aeon's End: War Eternal",
+      "pageCount": 20,
+      "rank": 151,
+      "sha256": "d4496bf1b1a69d52d59a1bfb544f1b220465ffbfcc453d1fb2834706d7cf423b",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/10/9e-aeons-end-rulebook.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 12493,
+      "fetchedAt": "2026-08-11T19:22:11Z",
+      "name": "Twilight Imperium: Third Edition",
+      "pageCount": 38,
+      "rank": 152,
+      "sha256": "6b23b14314f0f54abf5ca09785db54e73b2ace6c4590d97258ea5f09019d845e",
+      "url": "https://images-cdn.fantasyflightgames.com/filer_public/da/df/dadf9f07-78f3-43ac-9cce-dd6b55b24ec2/ti4_living_rules_reference_v1_3_web.pdf",
+      "yearPublished": 2005
+    },
+    {
+      "bggID": 144733,
+      "fetchedAt": "2026-08-11T19:22:40Z",
+      "name": "Russian Railroads",
+      "pageCount": 5,
+      "rank": 153,
+      "sha256": "edfc554d26f7234252ac234779b06d5ccae5bb4c0ac033a63710b3ba4e7890d4",
+      "url": "https://how-to-play.s3.us-east-2.amazonaws.com/144733/rules/144733_rules.pdf",
+      "yearPublished": 2013
+    },
+    {
+      "bggID": 205896,
+      "fetchedAt": "2026-08-11T19:23:14Z",
+      "name": "Rising Sun",
+      "pageCount": 28,
+      "rank": 154,
+      "sha256": "74d8a29a71e020a4a6d1cd8b9cf53e1dfcedb0768fc688487d092c8b3aa0abea",
+      "url": "https://cdn.1j1ju.com/medias/2d/2c/5b-rising-sun-rulebook.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 356080,
+      "fetchedAt": "2026-08-11T19:25:21Z",
+      "name": "The Elder Scrolls: Betrayal of the Second Era",
+      "pageCount": 98,
+      "rank": 156,
+      "sha256": "327152b830188a6de399dad99a4322d18e3634900fbf02df562b90825b51308f",
+      "url": "https://meepletron-storage.s3.us-east-2.amazonaws.com/resources/the-elder-scrolls-betrayal-of-the-second-era-rulebook.pdf",
+      "yearPublished": 2025
+    },
+    {
+      "bggID": 196340,
+      "fetchedAt": "2026-08-11T19:25:38Z",
+      "name": "Yokohama",
+      "pageCount": 16,
+      "rank": 157,
+      "sha256": "4a6377da566e7d1e5c2b26e9981aef48fbc0eff0ac47f959fa6db5e80aa7519f",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/yokohama_Official-Rules.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 175155,
+      "fetchedAt": "2026-08-11T19:25:55Z",
+      "name": "Forbidden Stars",
+      "pageCount": 16,
+      "rank": 158,
+      "sha256": "f63a12e5e4d7face40631f22a0a1a0e4ed0f66cc43810f65dfeb6e281fc7ad41",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/forbidden-stars_Official-Rules.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 254640,
+      "fetchedAt": "2026-08-11T19:26:06Z",
+      "name": "Just One",
+      "pageCount": 3,
+      "rank": 159,
+      "sha256": "618c7e2ac80912de1cb9277f3e1e236aed200b33f555098e54ca7cda37a4f8b7",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/02/8f-just-one-rulebook.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 325494,
+      "fetchedAt": "2026-08-11T19:26:21Z",
+      "name": "ISS Vanguard",
+      "pageCount": 48,
+      "rank": 160,
+      "sha256": "dcef9ff0d6a83000f3e2c0b1984f324c4d6b53097de47533d10b3d14bdd22826",
+      "url": "https://hobbygames.ru/download/rules/iss-vanguard-corebox-rules.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 400602,
+      "fetchedAt": "2026-08-11T19:27:01Z",
+      "name": "Civolution",
+      "pageCount": 44,
+      "rank": 161,
+      "sha256": "dcd90405697524634b0ef7650d92b1fb3ca09e647209021bc6ff20f3e15d5eac",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/civolution_Official-Rules.pdf",
+      "yearPublished": 2024
+    },
+    {
+      "bggID": 198928,
+      "fetchedAt": "2026-08-11T19:27:15Z",
+      "name": "Iberia",
+      "pageCount": 12,
+      "rank": 162,
+      "sha256": "2b6bcff5c888bf7eec70cc7038b27f0515e496f75820ccbc7523f8d5ae4f0527",
+      "url": "https://cdn.1j1ju.com/medias/f1/1a/18-pandemic-iberia-rulebook.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 178900,
+      "fetchedAt": "2026-08-11T19:27:29Z",
+      "name": "Codenames",
+      "pageCount": 8,
+      "rank": 163,
+      "sha256": "fb727fc1584a07b98097f4ef41df49665c84d093ada58b9f52fd5da1cbacfb06",
+      "url": "https://www.boardgamecapital.com/game_rules/codenames.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 233371,
+      "fetchedAt": "2026-08-11T19:27:49Z",
+      "name": "Clank! In! Space!: A Deck-Building Adventure",
+      "pageCount": 12,
+      "rank": 164,
+      "sha256": "708bfcab14a2834b5060c43436b44d1c992b035e79177152837a0dab1b113ceb",
+      "url": "https://cdn.1j1ju.com/medias/4e/e4/76-clank-in-space-rulebook.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 189932,
+      "fetchedAt": "2026-08-11T19:28:08Z",
+      "name": "Tyrants of the Underdark",
+      "pageCount": 24,
+      "rank": 165,
+      "sha256": "7abc2eb2082409952cb7f0fd650a77ad95909cfd80ea287454d58d0b28bde37c",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/tyrants-of-the-underdark_Official-Rules.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 235802,
+      "fetchedAt": "2026-08-11T19:28:31Z",
+      "name": "Too Many Bones: Undertow",
+      "pageCount": 32,
+      "rank": 166,
+      "sha256": "d1ffb9613ac5c460a37d91a69a7b19f6368bca8038f015e2c2ba5f26fb87620c",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/too-many-bones-undertow_Official-Rules.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 258779,
+      "fetchedAt": "2026-08-11T19:28:53Z",
+      "name": "Planet Unknown",
+      "pageCount": 16,
+      "rank": 167,
+      "sha256": "c9423708465102aae244df02dafb68be51a45e07f17713f645121fc8b5af93ae",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/planet-unknown_Official-Rules.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 358661,
+      "fetchedAt": "2026-08-11T19:29:39Z",
+      "name": "Andromeda's Edge",
+      "pageCount": 28,
+      "rank": 168,
+      "sha256": "de488fdfae666a531b7c15aef84bad03a1be6c79b048be1ade8d72ce6281e0da",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/andromedas-edge_Official-Rules.pdf",
+      "yearPublished": 2024
+    },
+    {
+      "bggID": 180263,
+      "fetchedAt": "2026-08-11T19:31:02Z",
+      "name": "The 7th Continent",
+      "pageCount": 24,
+      "rank": 169,
+      "sha256": "8312987925995c99a8ebf5d2ff6857c0454c4896cde621cf7895ed0eadb71f1e",
+      "url": "https://the7thcontinent.seriouspoulp.com/documents/t7c/The7thContinent_Classic_rulebook_EN_final.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 172287,
+      "fetchedAt": "2026-08-11T19:31:15Z",
+      "name": "Champions of Midgard",
+      "pageCount": 16,
+      "rank": 170,
+      "sha256": "986c261cfc3a34f783c3a65b3f9d2b94a050b3168f43e0d263bb78c605896b82",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/04/MIDGARD_Rulebook_EN.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 220877,
+      "fetchedAt": "2026-08-11T19:31:29Z",
+      "name": "Rajas of the Ganges",
+      "pageCount": 2,
+      "rank": 171,
+      "sha256": "4f90559ac95674bd026b9b94d15e5106b11789e427f902e27439fb5cabf61609",
+      "url": "https://www.yucata.de/Games/Rajas/images/rules/mango.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 463,
+      "fetchedAt": "2026-08-11T19:31:41Z",
+      "name": "Magic: The Gathering",
+      "pageCount": 312,
+      "rank": 172,
+      "sha256": "9e2268a0ed58f229c5b974a3ae7986c5f91a5a052c4af1a9e672906a427c044c",
+      "url": "https://media.wizards.com/2026/downloads/MagicCompRules%2020260807.pdf",
+      "yearPublished": 1993
+    },
+    {
+      "bggID": 304783,
+      "fetchedAt": "2026-08-11T19:31:54Z",
+      "name": "Hadrian's Wall",
+      "pageCount": 24,
+      "rank": 173,
+      "sha256": "eadcaeee22ec4a69ad48c6f84c540cb4a89b56412322a52aa8d69ed637587554",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/08/hadrians-wall-rulebook.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 30549,
+      "fetchedAt": "2026-08-11T19:32:10Z",
+      "name": "Pandemic",
+      "pageCount": 8,
+      "rank": 174,
+      "sha256": "d8faa02f8e0eea00dcdaa15c962ba091a24a7c4b8522c182e81d035ce3bf95cd",
+      "url": "http://www.boardgamecapital.com/game_rules/pandemic.pdf",
+      "yearPublished": 2008
+    },
+    {
+      "bggID": 132531,
+      "fetchedAt": "2026-08-11T19:32:23Z",
+      "name": "Roll for the Galaxy",
+      "pageCount": 12,
+      "rank": 175,
+      "sha256": "0b3303185988b9da226d6bcc72432989311658f67148bf688d57186730bd886f",
+      "url": "https://cdn.1j1ju.com/medias/49/ac/94-roll-for-the-galaxy-rulebook.pdf",
+      "yearPublished": 2014
+    },
+    {
+      "bggID": 118048,
+      "fetchedAt": "2026-08-11T19:33:10Z",
+      "name": "Targi",
+      "pageCount": 6,
+      "rank": 176,
+      "sha256": "499462e863c1ba9ef3b9b2a6a07b86f1038765e732a4dda933ce834abb5ee727",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/08/691479_Targi-Manual.pdf",
+      "yearPublished": 2012
+    },
+    {
+      "bggID": 209418,
+      "fetchedAt": "2026-08-11T19:33:25Z",
+      "name": "Dominion: Second Edition",
+      "pageCount": 187,
+      "rank": 177,
+      "sha256": "43804dde6478a45ec84bae205e60d1b01a41da9e4c8f0cc68d655c171c3cccf0",
+      "url": "https://madforest.com/Dominion_CompleteRules_v11.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 147020,
+      "fetchedAt": "2026-08-11T19:33:41Z",
+      "name": "Star Realms",
+      "pageCount": 44,
+      "rank": 178,
+      "sha256": "7c53fe82dcf832a4804423e8d2e38a031268b1a7c48c181a1f1758a545f05f48",
+      "url": "https://files.wisewizardgames.com/starrealms/StarRealms_Frontiers_RuleBook2.pdf",
+      "yearPublished": 2014
+    },
+    {
+      "bggID": 161970,
+      "fetchedAt": "2026-08-11T19:34:04Z",
+      "name": "Alchemists",
+      "pageCount": 20,
+      "rank": 179,
+      "sha256": "5d188528fc7fd237e1c9d770918ea552d61204fd441f8c3a79d9eb5a9f39fa85",
+      "url": "https://cdn.1j1ju.com/medias/ef/97/2b-alchemists-rulebook.pdf",
+      "yearPublished": 2014
+    },
+    {
+      "bggID": 14996,
+      "fetchedAt": "2026-08-11T19:34:15Z",
+      "name": "Ticket to Ride: Europe",
+      "pageCount": 8,
+      "rank": 180,
+      "sha256": "13543a0cca4819bfcd396f1d4ca5c987d1ee8be8691b940a516697a9c585e957",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/02/Ticket-to-ride-europe-15th-anniversary-rulebook.pdf",
+      "yearPublished": 2005
+    },
+    {
+      "bggID": 266524,
+      "fetchedAt": "2026-08-11T19:34:31Z",
+      "name": "Parks",
+      "pageCount": 12,
+      "rank": 181,
+      "sha256": "f8d720f4e2f1870d64560e25296ec2756db7b50299ba9a7350e838e1ccf84572",
+      "url": "https://cdn.1j1ju.com/medias/f9/b4/d6-parks-rulebook.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 249259,
+      "fetchedAt": "2026-08-11T19:34:51Z",
+      "name": "War Chest",
+      "pageCount": 20,
+      "rank": 182,
+      "sha256": "014cf48bbfdebcea308154a505c0055931e9fd7683c2d95d559823f7a1aabe55",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/war-chest_Official-Rules.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 268864,
+      "fetchedAt": "2026-08-11T19:35:01Z",
+      "name": "Undaunted: Normandy",
+      "pageCount": 24,
+      "rank": 183,
+      "sha256": "8634299b23daede7e86bf99f3d0f249879c1e766475fdfa74578971fa5e6db72",
+      "url": "https://cdn.1j1ju.com/medias/c4/59/26-undaunted-normandy-rulebook.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 263918,
+      "fetchedAt": "2026-08-11T19:35:11Z",
+      "name": "Cartographers",
+      "pageCount": 12,
+      "rank": 184,
+      "sha256": "466780211e6cdb17a7511f3298f8a24734cdd51eb5485f77d0472a53f4de3765",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/02/01-cartographers-a-roll-player-tale-rulebook.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 262712,
+      "fetchedAt": "2026-08-11T19:35:44Z",
+      "name": "Res Arcana",
+      "pageCount": 2,
+      "rank": 185,
+      "sha256": "d5e281700001d247194c8c86f9c0200b206ffe1090fb6ee7e40fda35bbe2d060",
+      "url": "http://boardgame.bg/res%20arcana%20lux%20et%20tenebrae%20rules.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 77423,
+      "fetchedAt": "2026-08-11T19:36:18Z",
+      "name": "The Lord of the Rings: The Card Game",
+      "pageCount": 36,
+      "rank": 186,
+      "sha256": "ef604fe7a639dfcb59e1b63538c77cb39bfbbda512ba0e9d2756ade92ef084ee",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/the-lord-of-the-rings-the-card-game-revised-core-set_Official-Rules.pdf",
+      "yearPublished": 2011
+    },
+    {
+      "bggID": 271324,
+      "fetchedAt": "2026-08-11T19:36:49Z",
+      "name": "It's a Wonderful World",
+      "pageCount": 8,
+      "rank": 187,
+      "sha256": "908ec6beab114db5a0d4f3889b8eeacf43447775cc00236e05897e9881581123",
+      "url": "https://www.laboitedejeu.fr/wp-content/uploads/2021/01/ITS-EN-STD-rules-web.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 34635,
+      "fetchedAt": "2026-08-11T19:37:01Z",
+      "name": "Stone Age",
+      "pageCount": 9,
+      "rank": 188,
+      "sha256": "04d641d03aecaa3da4ec89ef592f15070be3c9c2404d8162371bcd2351e3a10d",
+      "url": "http://www.boardgamecapital.com/game_rules/stone-age.pdf",
+      "yearPublished": 2008
+    },
+    {
+      "bggID": 274364,
+      "fetchedAt": "2026-08-11T19:37:11Z",
+      "name": "Watergate",
+      "pageCount": 24,
+      "rank": 189,
+      "sha256": "d8f3ec97b047ef0f89a0fd43d454bde48452edb8ed1aed8ee7e5c8c828b51fcd",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/05/7c-watergate-rulebook.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 271896,
+      "fetchedAt": "2026-08-11T19:37:23Z",
+      "name": "Star Wars: Outer Rim",
+      "pageCount": 12,
+      "rank": 190,
+      "sha256": "94a4317e8e573412674798e7cf6ffddca427f983c07087c8e3b7f5fdb3a46d72",
+      "url": "https://images-cdn.fantasyflightgames.com/filer_public/b8/a9/b8a953a5-26da-4f15-88a8-5eecc3eaa4df/sw07_outerrim_rulebook_v2-compressed.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 420033,
+      "fetchedAt": "2026-08-11T19:37:35Z",
+      "name": "Vantage",
+      "pageCount": 16,
+      "rank": 191,
+      "sha256": "a0bf35774dc5996dec705c402a738cfeeb0d4441f4a01ecbfbb95cf16116b577",
+      "url": "https://playheavenlygames.com/wp-content/uploads/2025/02/vantage_rulebook_r19_web.pdf",
+      "yearPublished": 2025
+    },
+    {
+      "bggID": 294484,
+      "fetchedAt": "2026-08-11T19:37:53Z",
+      "name": "Unmatched: Cobble & Fog",
+      "pageCount": 11,
+      "rank": 192,
+      "sha256": "e54e7096dc25ac703f385e9fefafa6696e96525836c66bb21d2bb3c0531fa4e9",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/unmatched-cobble-fog_Official-Rules.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 148949,
+      "fetchedAt": "2026-08-11T19:38:07Z",
+      "name": "Istanbul",
+      "pageCount": 8,
+      "rank": 193,
+      "sha256": "9119f9fd9cbcca588de22d9f5715ecc83595530c43e83fa74656c9d2634afced",
+      "url": "https://cdn.1j1ju.com/medias/74/c0/33-istanbul-rulebook.pdf",
+      "yearPublished": 2014
+    },
+    {
+      "bggID": 328871,
+      "fetchedAt": "2026-08-11T19:38:34Z",
+      "name": "Terraforming Mars: Ares Expedition",
+      "pageCount": 16,
+      "rank": 194,
+      "sha256": "800e1f4b857c951e31613ee00b4d6937d3040ffa6145f7eacdd983f10097c2d1",
+      "url": "https://cdn.1j1ju.com/medias/13/3f/fb-terraforming-mars-rule.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 316377,
+      "fetchedAt": "2026-08-11T19:41:02Z",
+      "name": "7 Wonders (Second Edition)",
+      "pageCount": 12,
+      "rank": 196,
+      "sha256": "cafb37d6c15dc0f2b9934c3a56a0b20e944245fee7c460b98e7fdc7475f02362",
+      "url": "https://cdn.1j1ju.com/medias/c8/d6/88-7-wonders-rule.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 364011,
+      "fetchedAt": "2026-08-11T19:41:19Z",
+      "name": "Great Western Trail: Argentina",
+      "pageCount": 20,
+      "rank": 197,
+      "sha256": "88be4a0b83dda037566941e46d1e936ec6280c37e9860c0405a58a9bd412c2fa",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/great-western-trail-argentina_Official-Rules.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 82222,
+      "fetchedAt": "2026-08-11T19:41:34Z",
+      "name": "Xia: Legends of a Drift System",
+      "pageCount": 20,
+      "rank": 198,
+      "sha256": "f14b9fa888994e163a3a952f6f1cbb0c04e3c19e00375456eec6552b744d5c57",
+      "url": "https://cdn.shopify.com/s/files/1/0627/8594/5652/files/xia-rule-book.pdf?v=1705015809",
+      "yearPublished": 2014
+    },
+    {
+      "bggID": 296151,
+      "fetchedAt": "2026-08-11T19:41:50Z",
+      "name": "Viscounts of the West Kingdom",
+      "pageCount": 32,
+      "rank": 199,
+      "sha256": "497a298a3a72df904330db3a5600e13a9fed20064fd0ebfa1fc1e7bb1d16d4d1",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/viscounts-of-the-west-kingdom_Official-Rules.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 146652,
+      "fetchedAt": "2026-08-11T19:42:07Z",
+      "name": "Legendary Encounters: An Alien Deck Building Game",
+      "pageCount": 28,
+      "rank": 200,
+      "sha256": "7a597bedfb9938723f9d4336f6cb3b005e0d71ddff59ced2624c9d5350eced04",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/legendary-encounters-an-alien-deck-building-game_Official-Rules.pdf",
+      "yearPublished": 2014
+    },
+    {
+      "bggID": 54043,
+      "fetchedAt": "2026-08-11T19:42:20Z",
+      "name": "Jaipur",
+      "pageCount": 5,
+      "rank": 201,
+      "sha256": "6d73738e1527c9164a720839c2d3a07b2b0a20713f62eea1d711e5c0e97cea12",
+      "url": "https://www.boardgamecapital.com/game_rules/jaipur.pdf",
+      "yearPublished": 2009
+    },
+    {
+      "bggID": 244522,
+      "fetchedAt": "2026-08-11T19:42:32Z",
+      "name": "That's Pretty Clever!",
+      "pageCount": 9,
+      "rank": 202,
+      "sha256": "bf2098e9f4685253203851250986d208c44bfe5d1186d11c7d92988435e6540f",
+      "url": "https://cdn.1j1ju.com/medias/40/79/cb-thats-pretty-clever-rulebook.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 281259,
+      "fetchedAt": "2026-08-11T19:43:15Z",
+      "name": "The Isle of Cats",
+      "pageCount": 1,
+      "rank": 203,
+      "sha256": "c29335ab08dcb80b6c8d81bd55e68a5e727ee6a89fbeba80c0253a040d2b6cb6",
+      "url": "http://www.skellig-rules.de/downloads/0048-0002/The%20Isle%20of%20Cats%20Remote%20Edition%20v1.0.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 127023,
+      "fetchedAt": "2026-08-11T19:43:41Z",
+      "name": "Kemet",
+      "pageCount": 12,
+      "rank": 204,
+      "sha256": "b790159028f6e6022da0e0725690160de6c0e1c915735c090b120e5f9b4dcdcb",
+      "url": "https://cdn.1j1ju.com/medias/af/f0/59-kemet-blood-and-sand-rulebook.pdf",
+      "yearPublished": 2012
+    },
+    {
+      "bggID": 2511,
+      "fetchedAt": "2026-08-11T19:43:58Z",
+      "name": "Sherlock Holmes Consulting Detective: The Thames Murders & Other Cases",
+      "pageCount": 16,
+      "rank": 205,
+      "sha256": "140bd117db3e16cb611d8d781010c5da7c4e3acdf123794bd9cca753808f3aeb",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/sherlock-holmes-consulting-detective-the-thames-murders-other-cases_Official-Rules.pdf",
+      "yearPublished": 1981
+    },
+    {
+      "bggID": 103885,
+      "fetchedAt": "2026-08-11T19:44:12Z",
+      "name": "Star Wars: X-Wing Miniatures Game",
+      "pageCount": 43,
+      "rank": 206,
+      "sha256": "57b35dbc2905abd56db689d233dbe72c569b24d04f1f19a4a99f41d0e968e80a",
+      "url": "https://images-cdn.fantasyflightgames.com/filer_public/d4/14/d41434fe-79e8-4ed2-aa73-11ba2fb1208f/_swzrulesreference_v130_book_wq_12420.pdf",
+      "yearPublished": 2012
+    },
+    {
+      "bggID": 265188,
+      "fetchedAt": "2026-08-11T19:44:45Z",
+      "name": "Glen More II: Chronicles",
+      "pageCount": 40,
+      "rank": 207,
+      "sha256": "45288660ace99841475bdea357657bcea04c3102316ab711f311c933490a13ea",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/glen-more-ii-chronicles_Official-Rules.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 283948,
+      "fetchedAt": "2026-08-11T19:45:08Z",
+      "name": "Marco Polo II: In the Service of the Khan",
+      "pageCount": 16,
+      "rank": 208,
+      "sha256": "5127922a5ddf2b8880b54cfe9f26f2d682f5edb0e062381100682dcb89f00584",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/marco-polo-ii-in-the-service-of-the-khan_Official-Rules.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 233398,
+      "fetchedAt": "2026-08-11T19:45:25Z",
+      "name": "Endeavor: Age of Sail",
+      "pageCount": 2,
+      "rank": 209,
+      "sha256": "0832361cd95286e968d0156a5cf29d1263c5189e3f3db4efa9c0ba8fdd08b987",
+      "url": "https://how-to-play.s3.us-east-2.amazonaws.com/233398/rules/233398_rules.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 350184,
+      "fetchedAt": "2026-08-11T19:45:52Z",
+      "name": "Earth",
+      "pageCount": 9,
+      "rank": 210,
+      "sha256": "92c6dde5921987171a01bc6af003035a7f9d10edc7f3e92dd20e002015780526",
+      "url": "https://www.nationalgeographic.com/earthmonthsweeps/downloads/NatGeoEarthMonthSweepstakes%20Official%20Rules%202026.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 283355,
+      "fetchedAt": "2026-08-11T19:46:03Z",
+      "name": "Dune",
+      "pageCount": 18,
+      "rank": 211,
+      "sha256": "6cec497ac331e807b552992ccb2d2166b1f6f367322e95fea79add6454425e5d",
+      "url": "https://cdn.1j1ju.com/medias/6c/7d/4a-dune-1979-rulebook.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 329082,
+      "fetchedAt": "2026-08-11T19:46:16Z",
+      "name": "Radlands",
+      "pageCount": 16,
+      "rank": 212,
+      "sha256": "95e5d9a34e81e3134a93b532c8722fe65ca06eaa73d3f86657944424931a2e50",
+      "url": "https://cdn.1j1ju.com/medias/e9/5f/a2-radlands-rulebook.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 339789,
+      "fetchedAt": "2026-08-11T19:46:36Z",
+      "name": "Welcome to the Moon",
+      "pageCount": 36,
+      "rank": 213,
+      "sha256": "b4ffde05763f02799e1e12eb018ea031fc7c97c78ecb67ed09de01968e7c79e9",
+      "url": "https://cdn.1j1ju.com/medias/46/c2/07-welcome-to-the-moon-rulebook.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 416851,
+      "fetchedAt": "2026-08-11T19:46:49Z",
+      "name": "Castle Combo",
+      "pageCount": 12,
+      "rank": 214,
+      "sha256": "68e6f92883977333d4ca718d569427ae29230aad05e539dd56300cc1802bbe85",
+      "url": "https://bghub.org/r/castlecombo.pdf",
+      "yearPublished": 2024
+    },
+    {
+      "bggID": 233867,
+      "fetchedAt": "2026-08-11T19:47:07Z",
+      "name": "Welcome To...",
+      "pageCount": 12,
+      "rank": 215,
+      "sha256": "fc4804a038214e28ec674f96cbb2d8446040e76d13f2a5a447241168dee9c13c",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/welcome-to_Official-Rules.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 332686,
+      "fetchedAt": "2026-08-11T19:49:48Z",
+      "name": "John Company: Second Edition",
+      "pageCount": 48,
+      "rank": 216,
+      "sha256": "dd536b350ed29a6f88fdbb57fce5f54fb4900c79c78f9e18ebb290230d1190d0",
+      "url": "https://cardboardappendix.com/games/john-company-second-edition/downloads/John%20Company%20Second%20Edition%20Rulebook.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 374173,
+      "fetchedAt": "2026-08-11T19:50:04Z",
+      "name": "Star Wars: The Deckbuilding Game",
+      "pageCount": 32,
+      "rank": 217,
+      "sha256": "603c86912891b6bcfb1d89b5eae23fbf08b14c5d9d332eb3122807832ac590ad",
+      "url": "https://cdn.1j1ju.com/medias/62/18/30-star-wars-the-deckbuilding-game-rulebook.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 400366,
+      "fetchedAt": "2026-08-11T19:50:44Z",
+      "name": "Wondrous Creatures",
+      "pageCount": 32,
+      "rank": 218,
+      "sha256": "3dba82948142e692614cfd6f582d20c3d7f53987e80faae8cd6e102f9fe39d27",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/wondrous-creatures_Official-Rules.pdf",
+      "yearPublished": 2024
+    },
+    {
+      "bggID": 314491,
+      "fetchedAt": "2026-08-11T19:50:58Z",
+      "name": "Meadow",
+      "pageCount": 16,
+      "rank": 219,
+      "sha256": "25f9aef7d5a3e67e418c9baeb2f41ca0ecf9d960ed8a90f4f45b24bee6e23b73",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/10/5a-meadow-rulebook.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 43111,
+      "fetchedAt": "2026-08-11T19:51:12Z",
+      "name": "Chaos in the Old World",
+      "pageCount": 32,
+      "rank": 220,
+      "sha256": "20610e8453595beecf5f114e417cc5d1a66526df1e0c4f03da40fbb03fe84bdb",
+      "url": "http://www.fantasyflightgames.com/ffg_content/chaos_in_the_old_world/chaos-in-the-world-rule-book/chaos-in-the-old-world-rule-book-web.pdf",
+      "yearPublished": 2009
+    },
+    {
+      "bggID": 188920,
+      "fetchedAt": "2026-08-11T19:51:22Z",
+      "name": "This War of Mine: The Board Game",
+      "pageCount": 12,
+      "rank": 221,
+      "sha256": "e3ece06921ae98d656c7072ec77cca84e4f92e776f83e7d52bd1b55c8cabfa3e",
+      "url": "https://cdn.1j1ju.com/medias/9b/8a/1b-this-war-of-mine-the-board-game-rulebook.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 118,
+      "fetchedAt": "2026-08-11T19:51:38Z",
+      "name": "Modern Art",
+      "pageCount": 28,
+      "rank": 222,
+      "sha256": "3491baafe8262db46e3bf47cea5c17120b5fb96f78d52d3fad18b2bb82fca1b4",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/modern-art_Official-Rules.pdf",
+      "yearPublished": 1992
+    },
+    {
+      "bggID": 342070,
+      "fetchedAt": "2026-08-11T19:51:55Z",
+      "name": "Thunder Road: Vendetta",
+      "pageCount": 12,
+      "rank": 223,
+      "sha256": "a997f3135f0ad4bd2211097d619045bdfc2e25ed292806bc98bf567033fb3a28",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/thunder-road-vendetta_Official-Rules.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 10630,
+      "fetchedAt": "2026-08-11T19:52:07Z",
+      "name": "Memoir '44",
+      "pageCount": 17,
+      "rank": 224,
+      "sha256": "8cdc9c70bfec340cbddda1b2884ab3fa949886fd735167e1c57068574c5e64de",
+      "url": "https://cdn.1j1ju.com/medias/5b/6d/be-memoir-44-rulebook.pdf",
+      "yearPublished": 2004
+    },
+    {
+      "bggID": 9609,
+      "fetchedAt": "2026-08-11T19:52:21Z",
+      "name": "War of the Ring",
+      "pageCount": 24,
+      "rank": 225,
+      "sha256": "76358d33cd9cece5e39e5100c576c9f4cfa474def91f9857d92d097b8cbb687d",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/war-of-the-ring_Official-Rules.pdf",
+      "yearPublished": 2004
+    },
+    {
+      "bggID": 227224,
+      "fetchedAt": "2026-08-11T19:52:32Z",
+      "name": "The Red Cathedral",
+      "pageCount": 11,
+      "rank": 226,
+      "sha256": "3add94f29c077eab7e91833ec0e73b6ad8a02d64c4167812786eb1723e369fa8",
+      "url": "https://www.yucata.de/Games/RedCathedral/images/rules/base-rules-en.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 199561,
+      "fetchedAt": "2026-08-11T19:52:42Z",
+      "name": "Sagrada",
+      "pageCount": 4,
+      "rank": 227,
+      "sha256": "c7c8d54e36bd83aa4b92b0a44184c140cce87c57253b93c5d744aa76f174408f",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/02/Sagrada-Instructions.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 242302,
+      "fetchedAt": "2026-08-11T19:53:04Z",
+      "name": "Space Base",
+      "pageCount": 32,
+      "rank": 228,
+      "sha256": "f6858ca431cfb36b0bb5b3e0dfd81e14444357446b7fc811ae33ce3dc7cbccfe",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/space-base_Official-Rules.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 375459,
+      "fetchedAt": "2026-08-11T19:53:16Z",
+      "name": "Speakeasy",
+      "pageCount": 1,
+      "rank": 229,
+      "sha256": "d49ba77cc955522d61937dd1a33f3ea51dede03e55175047c58003d6e7a439c8",
+      "url": "https://cdn.1j1ju.com/medias/b9/db/5b-speakeasy-rulebook.pdf",
+      "yearPublished": 2025
+    },
+    {
+      "bggID": 256680,
+      "fetchedAt": "2026-08-11T19:53:51Z",
+      "name": "Return to Dark Tower",
+      "pageCount": 28,
+      "rank": 230,
+      "sha256": "38f4b31ac62571ef78a1d0d2ecd3708f16b75a4448ea5407a950529ab2eaa897",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/return-to-dark-tower_Official-Rules.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 299659,
+      "fetchedAt": "2026-08-11T19:54:05Z",
+      "name": "Clash of Cultures: Monumental Edition",
+      "pageCount": 36,
+      "rank": 231,
+      "sha256": "d6cf3c95ad12b80d3fb41141250fbb04bc8044008d56f424813bc6155d3311e9",
+      "url": "https://wizkids.com/posters/repository/wizkids/Clash-of-Cultures---Rulebook---WEB---2021-02-05-compressed.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 39463,
+      "fetchedAt": "2026-08-11T19:54:16Z",
+      "name": "Cosmic Encounter",
+      "pageCount": 16,
+      "rank": 232,
+      "sha256": "0f6f8c965abd1ee68237eb83fdea2980dbf73652d417d7c8bb20ad8fca4fc912",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/02/cosmic-encounter-rulebook.pdf",
+      "yearPublished": 2008
+    },
+    {
+      "bggID": 104162,
+      "fetchedAt": "2026-08-11T19:54:44Z",
+      "name": "Descent: Journeys in the Dark (Second Edition)",
+      "pageCount": 24,
+      "rank": 233,
+      "sha256": "389c7b1b5fe5548e6bf055bee102295b4828ccc6795d81aad6ae27602e628c0d",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/descent-journeys-in-the-dark-second-edition_Official-Rules.pdf",
+      "yearPublished": 2012
+    },
+    {
+      "bggID": 25021,
+      "fetchedAt": "2026-08-11T19:54:57Z",
+      "name": "Sekigahara: The Unification of Japan",
+      "pageCount": 20,
+      "rank": 234,
+      "sha256": "74c7485d121c5f4ac032ed6ab920676881766d561c9589fb892b9ed264015ebc",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/sekigahara-the-unification-of-japan_Official-Rules.pdf",
+      "yearPublished": 2011
+    },
+    {
+      "bggID": 300531,
+      "fetchedAt": "2026-08-11T19:55:23Z",
+      "name": "Paleo",
+      "pageCount": 12,
+      "rank": 235,
+      "sha256": "e25557f8724650419837f690aeadaaa474b652b5610e4d39100c618b92e87e90",
+      "url": "https://cdn.1j1ju.com/medias/f7/1c/d2-paleo-rulebook.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 155426,
+      "fetchedAt": "2026-08-11T19:55:55Z",
+      "name": "Castles of Mad King Ludwig",
+      "pageCount": 16,
+      "rank": 236,
+      "sha256": "f0cdb72f0473ad7376f3a048e7aeaa003553c82e763fb5e2c4f40074eb7c6a7a",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/the-palace-of-mad-king-ludwig_Official-Rules.pdf",
+      "yearPublished": 2014
+    },
+    {
+      "bggID": 367150,
+      "fetchedAt": "2026-08-11T19:56:22Z",
+      "name": "Dune: War for Arrakis",
+      "pageCount": 36,
+      "rank": 237,
+      "sha256": "25709ea97449e34db100eb11f1109250121b8898149dec5312fb7ecaa83f8f39",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/dune-war-for-arrakis_Official-Rules.pdf",
+      "yearPublished": 2024
+    },
+    {
+      "bggID": 188,
+      "fetchedAt": "2026-08-11T19:56:33Z",
+      "name": "Go",
+      "pageCount": 1,
+      "rank": 238,
+      "sha256": "cfa0ec3779e16addd6507c816f30714877b9ceb3fbe32ddae763241816c4de75",
+      "url": "https://www.britgo.org/files/rules/GoQuickRef.pdf",
+      "yearPublished": 2200
+    },
+    {
+      "bggID": 822,
+      "fetchedAt": "2026-08-11T19:57:08Z",
+      "name": "Carcassonne",
+      "pageCount": 6,
+      "rank": 240,
+      "sha256": "ec812ff3d94e6bd8eca250c1d503515acfa59bf517436ea2a2c93306fe4ac945",
+      "url": "https://www.boardgamecapital.com/game_rules/carcassonne.pdf",
+      "yearPublished": 2000
+    },
+    {
+      "bggID": 103343,
+      "fetchedAt": "2026-08-11T19:57:24Z",
+      "name": "A Game of Thrones: The Board Game (Second Edition)",
+      "pageCount": 32,
+      "rank": 241,
+      "sha256": "6063393641108ddf388d0621aa89ffdd973184d1dbc3be3710229a74004532e8",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/04/va65_agot2_rulebook_web.pdf",
+      "yearPublished": 2011
+    },
+    {
+      "bggID": 31627,
+      "fetchedAt": "2026-08-11T19:57:36Z",
+      "name": "Ticket to Ride: Nordic Countries",
+      "pageCount": 4,
+      "rank": 242,
+      "sha256": "f1f9e4764aa61adf9c20a5dc52e478b3c39e3673f5b6b1d85928bee330e3c1e3",
+      "url": "https://cdn.1j1ju.com/medias/6b/fd/06-ticket-to-ride-nordic-countries-rulebook.pdf",
+      "yearPublished": 2007
+    },
+    {
+      "bggID": 148228,
+      "fetchedAt": "2026-08-11T19:57:48Z",
+      "name": "Splendor",
+      "pageCount": 4,
+      "rank": 243,
+      "sha256": "790b368342b03a2d0463d4f2a487ca15cb6eee081ec55c10c7ce88839615a68a",
+      "url": "http://www.boardgamecapital.com/game_rules/splendor.pdf",
+      "yearPublished": 2014
+    },
+    {
+      "bggID": 17133,
+      "fetchedAt": "2026-08-11T19:58:06Z",
+      "name": "Railways of the World",
+      "pageCount": 2,
+      "rank": 244,
+      "sha256": "c68d0cb0a614ebf079dfc4cf303ff0c7d481927bc4d94e645dc3a2fc3870179f",
+      "url": "https://hadojex.files.wordpress.com/2015/06/railways-of-the-world-rules-pdf.pdf",
+      "yearPublished": 2005
+    },
+    {
+      "bggID": 287954,
+      "fetchedAt": "2026-08-11T19:59:29Z",
+      "name": "Azul: Summer Pavilion",
+      "pageCount": 12,
+      "rank": 245,
+      "sha256": "90c34f98636d5319220c5df6379912cd6e24798b8cc9769a760e43fd2cbc03a0",
+      "url": "https://cdn.svc.asmodee.net/production-nextmove/uploads/sites/4/2024/06/EN_Azul-SP-Mini_Low_Res-1.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 282524,
+      "fetchedAt": "2026-08-11T19:59:46Z",
+      "name": "Horrified",
+      "pageCount": 16,
+      "rank": 246,
+      "sha256": "c63d9618291f4b5fe0cde90645c4d6e15c65dc0de9e3a0816016ca810175ac8c",
+      "url": "https://www.boardgamecapital.com/game_rules/horrified.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 70149,
+      "fetchedAt": "2026-08-11T19:59:58Z",
+      "name": "Ora et Labora",
+      "pageCount": 8,
+      "rank": 247,
+      "sha256": "5a17aa6f94e7acb07303044b67ed5dd8b6b727af2feaeaface21c85d279b973f",
+      "url": "https://cdn.1j1ju.com/medias/58/af/d4-ora-labora-rulebook.pdf",
+      "yearPublished": 2011
+    },
+    {
+      "bggID": 171131,
+      "fetchedAt": "2026-08-11T20:00:11Z",
+      "name": "Captain Sonar",
+      "pageCount": 4,
+      "rank": 248,
+      "sha256": "3d9ce792e5a3134e7fbfa57824321b6f7c57f7dee2a74d6b3405308815b8c1d4",
+      "url": "https://cdn.1j1ju.com/medias/73/1d/ee-sonar-family-rulebook.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 104006,
+      "fetchedAt": "2026-08-11T20:00:27Z",
+      "name": "Village",
+      "pageCount": 12,
+      "rank": 249,
+      "sha256": "997a1e886225eab14b06373867972b6a84164af4e7cabb7adc716a6d5c6b53cb",
+      "url": "https://cdn.1j1ju.com/medias/2b/4d/41-village-rulebook.pdf",
+      "yearPublished": 2011
+    },
+    {
+      "bggID": 269207,
+      "fetchedAt": "2026-08-11T20:00:39Z",
+      "name": "The Taverns of Tiefenthal",
+      "pageCount": 12,
+      "rank": 250,
+      "sha256": "095541c940b0f63c1acdfceec4960f62d7ea155e64b430877afb088433c64582",
+      "url": "https://www.yucata.de/Games/TavernsOfTiefenthal/images/rules/88255_The_Taverns_Rules_UK_ok120619-min.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 123260,
+      "fetchedAt": "2026-08-11T20:00:57Z",
+      "name": "Suburbia",
+      "pageCount": 4,
+      "rank": 251,
+      "sha256": "ee3c54d8c1ca3e96883453928335929f1b1b302436b235b1ee48153495f4758a",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/suburbia_Official-Rules.pdf",
+      "yearPublished": 2012
+    },
+    {
+      "bggID": 215,
+      "fetchedAt": "2026-08-11T20:01:08Z",
+      "name": "Tichu",
+      "pageCount": 4,
+      "rank": 252,
+      "sha256": "30c01ad2811975ecef78a4a4278adf57a85160e9d2ee04d4d376be2f40463b8c",
+      "url": "https://cdn.1j1ju.com/medias/f4/75/98-tichu-rulebook.pdf",
+      "yearPublished": 1991
+    },
+    {
+      "bggID": 367220,
+      "fetchedAt": "2026-08-11T20:01:18Z",
+      "name": "Sea Salt & Paper",
+      "pageCount": 14,
+      "rank": 253,
+      "sha256": "15d19a76b09bf0c8d7904c770dfddfd9f3fb327e022f9e2edce96d7ea7620ccf",
+      "url": "https://tekeli.li/pocketmod/sea_salt_and_paper.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 385761,
+      "fetchedAt": "2026-08-11T20:01:41Z",
+      "name": "Faraway",
+      "pageCount": 7,
+      "rank": 254,
+      "sha256": "107c2aade28afed511aff7f6c789cebfc7dd0ca288318df04291fb5bd2500ee3",
+      "url": "https://pakufuda.store/wp-content/uploads/2025/05/Faraway-rules-EN.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 150376,
+      "fetchedAt": "2026-08-11T20:02:22Z",
+      "name": "Dead of Winter: A Crossroads Game",
+      "pageCount": 20,
+      "rank": 255,
+      "sha256": "41f37d18f07bf04303c364916dcc0bab62d379b85373661650b0118be5812ca7",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/dead-of-winter-a-crossroads-game_Official-Rules.pdf",
+      "yearPublished": 2014
+    },
+    {
+      "bggID": 14105,
+      "fetchedAt": "2026-08-11T20:02:36Z",
+      "name": "Commands & Colors: Ancients",
+      "pageCount": 6,
+      "rank": 256,
+      "sha256": "6b9a63a93b722d1dc994664fa0cbe84b23452b0f6cd87219341b91aafd541ad1",
+      "url": "https://www.littlewars.se/candc/CommandAndColorsCampaignRules.pdf",
+      "yearPublished": 2006
+    },
+    {
+      "bggID": 285967,
+      "fetchedAt": "2026-08-11T20:02:53Z",
+      "name": "Ankh: Gods of Egypt",
+      "pageCount": 32,
+      "rank": 257,
+      "sha256": "92d1903210addc9d2f7d6dca39a9ef39f55b00b9a7152b18c6e1c664713b2f89",
+      "url": "https://cdn.1j1ju.com/medias/b5/14/70-ankh-gods-of-egypt-rulebook.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 293014,
+      "fetchedAt": "2026-08-11T20:03:48Z",
+      "name": "Nidavellir",
+      "pageCount": 7,
+      "rank": 258,
+      "sha256": "a9ceabbb6b506547f2f31fa334f8f66c6f2588486fb60a958674ef9548ebf640",
+      "url": "https://cdn.1j1ju.com/medias/15/f2/3e-nidavellir-idavoll-rulebook.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 241451,
+      "fetchedAt": "2026-08-11T20:04:03Z",
+      "name": "Aeon's End: Legacy",
+      "pageCount": 20,
+      "rank": 259,
+      "sha256": "d4496bf1b1a69d52d59a1bfb544f1b220465ffbfcc453d1fb2834706d7cf423b",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/10/9e-aeons-end-rulebook.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 7854,
+      "fetchedAt": "2026-08-11T20:04:14Z",
+      "name": "YINSH",
+      "pageCount": 4,
+      "rank": 260,
+      "sha256": "3dc23c940c347de713c091037c0ff231cd84689b2600160be50a75ddd0646fd2",
+      "url": "https://www.riograndegames.com/wp-content/uploads/2013/02/Yinsh-Rules.pdf",
+      "yearPublished": 2003
+    },
+    {
+      "bggID": 165722,
+      "fetchedAt": "2026-08-11T20:04:28Z",
+      "name": "KLASK",
+      "pageCount": 3,
+      "rank": 261,
+      "sha256": "bcbb9e4561a754b56a491c0b7030db11331234c471f99ed4738fccb7e3f1d8bf",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/klask_Official-Rules.pdf",
+      "yearPublished": 2014
+    },
+    {
+      "bggID": 9209,
+      "fetchedAt": "2026-08-11T20:04:41Z",
+      "name": "Ticket to Ride",
+      "pageCount": 4,
+      "rank": 262,
+      "sha256": "4adc355105f8d49d206ab9faf18b03a56f31e305a9029e91cb4894412d85617a",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/03/Ticket-To-ride.pdf",
+      "yearPublished": 2004
+    },
+    {
+      "bggID": 245638,
+      "fetchedAt": "2026-08-11T20:05:07Z",
+      "name": "Coimbra",
+      "pageCount": 16,
+      "rank": 263,
+      "sha256": "113bfb6048a17ce5cd733604ba0fc0352f07f9991d1835784aa23849311a34fa",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/coimbra_Official-Rules.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 306735,
+      "fetchedAt": "2026-08-11T20:05:18Z",
+      "name": "Under Falling Skies",
+      "pageCount": 6,
+      "rank": 264,
+      "sha256": "7f05557da8e495678e2d06e44106f26cfdb534dc2e26bef951ccade280429bd8",
+      "url": "https://www.volpegiocosa.it/wp-content/uploads/2021/06/Under_Falling_Skies_2nd_edition_rules_EN.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 91,
+      "fetchedAt": "2026-08-11T20:05:47Z",
+      "name": "Paths of Glory",
+      "pageCount": 32,
+      "rank": 266,
+      "sha256": "abe7f8e84106576871948d79f12b89a32695cfa01b436051873652baa978afd9",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/paths-of-glory_Official-Rules.pdf",
+      "yearPublished": 1999
+    },
+    {
+      "bggID": 182631,
+      "fetchedAt": "2026-08-11T20:06:10Z",
+      "name": "Star Realms: Colony Wars",
+      "pageCount": 16,
+      "rank": 267,
+      "sha256": "db3ed86520fba1b744bfa44931c8a2f5264c6e753350c11871b766fcc5db68f1",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/star-realms-colony-wars_Official-Rules.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 329839,
+      "fetchedAt": "2026-08-11T20:06:28Z",
+      "name": "So Clover!",
+      "pageCount": 6,
+      "rank": 268,
+      "sha256": "9dd3a8e883eea2d3234aeef3361555c4feac0a5fe98d6daf887526bc4b6d2a4f",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/so-clover_Official-Rules.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 188834,
+      "fetchedAt": "2026-08-11T20:06:38Z",
+      "name": "Secret Hitler",
+      "pageCount": 7,
+      "rank": 269,
+      "sha256": "b4bf3d970b433e45d6fa67de4dfc6130f8e4d35a12edbdd92a0a817171581231",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/02/Secret_Hitler_Rules.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 260605,
+      "fetchedAt": "2026-08-11T20:06:50Z",
+      "name": "Camel Up (Second Edition)",
+      "pageCount": 4,
+      "rank": 270,
+      "sha256": "d62dffe774f42f7cd19ac41c99a660e7ab70f0e3d8ed5549f684a2d7249cd45c",
+      "url": "https://cdn.1j1ju.com/medias/33/c8/d5-camel-up-rulebook.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 295486,
+      "fetchedAt": "2026-08-11T20:07:02Z",
+      "name": "My City",
+      "pageCount": 8,
+      "rank": 271,
+      "sha256": "e3fa37c292aa4bf2b1c43ecd84dcce47cab4246d6acc883655c90c15ab453003",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/my-city_Official-Rules.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 54998,
+      "fetchedAt": "2026-08-11T20:07:17Z",
+      "name": "Cyclades",
+      "pageCount": 8,
+      "rank": 272,
+      "sha256": "40c36c58e5337562c79706f4fcd3a985d21fe79432c3e1c0f0a4b6d78168895a",
+      "url": "https://cdn.1j1ju.com/medias/a5/48/50-cyclades-rulebook.pdf",
+      "yearPublished": 2009
+    },
+    {
+      "bggID": 223040,
+      "fetchedAt": "2026-08-11T20:07:34Z",
+      "name": "Fantasy Realms",
+      "pageCount": 8,
+      "rank": 273,
+      "sha256": "4163a2c8f97b18529f3a57018326cbb24fbb0c1c23ccdd8abb1c5f0b06b65e46",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/fantasy-realms_Official-Rules.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 283155,
+      "fetchedAt": "2026-08-11T20:07:50Z",
+      "name": "Calico",
+      "pageCount": 16,
+      "rank": 274,
+      "sha256": "378353510a182c826e93198ca56f983629721e614d760ca904266a19e58bcfc6",
+      "url": "https://www.alderac.com/wp-content/uploads/2025/02/Calico_Rulebook.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 126042,
+      "fetchedAt": "2026-08-11T20:08:02Z",
+      "name": "Nations",
+      "pageCount": 38,
+      "rank": 275,
+      "sha256": "201515c9d78bae31655c8140e1d31ee0b9ee1216e36e3c3a98abfabdd7d65b28",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/nations_Official-Rules.pdf",
+      "yearPublished": 2013
+    },
+    {
+      "bggID": 295895,
+      "fetchedAt": "2026-08-11T20:08:40Z",
+      "name": "Distilled",
+      "pageCount": 13,
+      "rank": 278,
+      "sha256": "257ebf30fadc85db37c1e3552f6d4a07c0c3192e4cb0d75cbbefa1898afa1ac5",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/distilled_Official-Rules.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 146886,
+      "fetchedAt": "2026-08-11T20:08:57Z",
+      "name": "La Granja",
+      "pageCount": 20,
+      "rank": 279,
+      "sha256": "5d73d0539b98bb55da8c026ad395fceb2322b96ae2f4f50e53dd08ad8362bf56",
+      "url": "https://cdn.1j1ju.com/medias/31/7e/9f-la-granja-rulebook.pdf",
+      "yearPublished": 2014
+    },
+    {
+      "bggID": 21050,
+      "fetchedAt": "2026-08-11T20:09:27Z",
+      "name": "Combat Commander: Europe",
+      "pageCount": 24,
+      "rank": 280,
+      "sha256": "978279c567dede1f2fae225427019a824675a105489551cf7881dcd9857cdcfc",
+      "url": "https://s3-us-west-2.amazonaws.com/gmtwebsiteassets/living_rules/CC_Rulebook_v1.1.pdf",
+      "yearPublished": 2006
+    },
+    {
+      "bggID": 195421,
+      "fetchedAt": "2026-08-11T20:09:39Z",
+      "name": "Near and Far",
+      "pageCount": 40,
+      "rank": 281,
+      "sha256": "304c402710bdedaf01046ebd99dcea9eb07aca41579d1a47296f146fe7f19841",
+      "url": "https://cdn.1j1ju.com/medias/12/41/40-near-and-far-rulebook.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 351913,
+      "fetchedAt": "2026-08-11T20:09:52Z",
+      "name": "Tiletum",
+      "pageCount": 32,
+      "rank": 282,
+      "sha256": "5ca56d748ddee7262cc99e773846f65e4d9a7ac2b68427bdaf789e2cdf5fc6f7",
+      "url": "https://www.yucata.de/Games/Tiletum/images/rules/tiletum_rulebook_final_web.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 3,
+      "fetchedAt": "2026-08-11T20:10:03Z",
+      "name": "Samurai",
+      "pageCount": 8,
+      "rank": 283,
+      "sha256": "31151532a7f95527ba4c8e48c42c0f2b79c8451ee7c826aac53c64cfe59fdbcd",
+      "url": "http://www.boardgamecapital.com/game_rules/samurai.pdf",
+      "yearPublished": 1998
+    },
+    {
+      "bggID": 129437,
+      "fetchedAt": "2026-08-11T20:10:29Z",
+      "name": "Legendary: A Marvel Deck Building Game",
+      "pageCount": 24,
+      "rank": 284,
+      "sha256": "f3be59dbc9979e8be59471b071776bace94842a95b0bd09294ebe1c4feb59cc3",
+      "url": "https://upperdeck.com/wp-content/uploads/2026/04/Legendary_2ndEdition_Rulebook.pdf",
+      "yearPublished": 2012
+    },
+    {
+      "bggID": 158600,
+      "fetchedAt": "2026-08-11T20:17:57Z",
+      "name": "Hanamikoji",
+      "pageCount": 2,
+      "rank": 286,
+      "sha256": "662765d0f77dd24235ec59f6c00b629ac69078a62e7fbd044a803bb7458326a2",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/hanamikoji_Official-Rules.pdf",
+      "yearPublished": 2013
+    },
+    {
+      "bggID": 150145,
+      "fetchedAt": "2026-08-11T20:18:30Z",
+      "name": "Skull King",
+      "pageCount": 28,
+      "rank": 287,
+      "sha256": "3f79402bc235852d3c305d9de042bcd34e0abd87c139c29e56f64b104f09f8ea",
+      "url": "https://www.boardgamecapital.com/game_rules/skull-king.pdf",
+      "yearPublished": 2013
+    },
+    {
+      "bggID": 192291,
+      "fetchedAt": "2026-08-11T20:18:43Z",
+      "name": "Sushi Go Party!",
+      "pageCount": 9,
+      "rank": 288,
+      "sha256": "23d99e33b772dacdc5c995ee18f7c7b1eabf01218aab20dabb1129a1838e9c5d",
+      "url": "https://cdn.1j1ju.com/medias/f2/97/92-sushi-go-party-rulebook.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 199478,
+      "fetchedAt": "2026-08-11T20:18:54Z",
+      "name": "Flamme Rouge",
+      "pageCount": 4,
+      "rank": 289,
+      "sha256": "12b47781f0fea31683138cee766c74be6ea8379889ced00afebe8be41b8414d3",
+      "url": "https://cdn.1j1ju.com/medias/2c/50/2b-flamme-rouge-rulebook.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 232405,
+      "fetchedAt": "2026-08-11T20:19:15Z",
+      "name": "Western Legends",
+      "pageCount": 24,
+      "rank": 290,
+      "sha256": "0553a1119df580bde49154e1630460e9f76f7f06db174b12dcd523cad644b956",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/western-legends_Official-Rules.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 176189,
+      "fetchedAt": "2026-08-11T20:19:32Z",
+      "name": "Zombicide: Black Plague",
+      "pageCount": 56,
+      "rank": 291,
+      "sha256": "480e1739b4ec8cebc3898810bc3846ee353699c534301629ec5c4fe73cda398e",
+      "url": "https://cdn.1j1ju.com/medias/60/62/da-zombicide-black-plague-rulebook.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 156129,
+      "fetchedAt": "2026-08-11T20:19:43Z",
+      "name": "Deception: Murder in Hong Kong",
+      "pageCount": 2,
+      "rank": 292,
+      "sha256": "b2d6eab6163d40e4f9338e2395c594ff544c8bf939213d8c63fc44e77ab03dd4",
+      "url": "https://www.gen42.com/wp-content/uploads/DeceptionExp_Rules_online_EN_202302.pdf",
+      "yearPublished": 2014
+    },
+    {
+      "bggID": 274637,
+      "fetchedAt": "2026-08-11T20:20:02Z",
+      "name": "Unmatched: Battle of Legends, Volume One",
+      "pageCount": 9,
+      "rank": 293,
+      "sha256": "39f490b1a5fb88fe0511ba5788f9edb09db27bfeb735009244a49997dd3b0145",
+      "url": "https://cdn.1j1ju.com/medias/c8/82/19-unmatched-battle-of-legends-volume-one-rulebook.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 176494,
+      "fetchedAt": "2026-08-11T20:20:15Z",
+      "name": "Isle of Skye: From Chieftain to King",
+      "pageCount": 2,
+      "rank": 294,
+      "sha256": "27afaa30804bf7a5aab9c23f4e3183c59f2900cec5200d16a8c486a959a83309",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/isle-of-skye-from-chieftain-to-king_Official-Rules.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 318977,
+      "fetchedAt": "2026-08-11T20:20:26Z",
+      "name": "MicroMacro: Crime City",
+      "pageCount": 4,
+      "rank": 295,
+      "sha256": "3a72dc703eb812c4b770bfd6ca22b24380c67a9dead8184bf5b2daf569842a1a",
+      "url": "https://cdn.1j1ju.com/medias/d2/0d/2b-micromacro-crime-city-rulebook.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 19857,
+      "fetchedAt": "2026-08-11T20:20:43Z",
+      "name": "Glory to Rome",
+      "pageCount": 18,
+      "rank": 296,
+      "sha256": "8bdaf7c349d6bd25fa09f92811ae207b10280adc491f7f486c93ed8bc6fdb3ef",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/glory-to-rome_Official-Rules.pdf",
+      "yearPublished": 2005
+    },
+    {
+      "bggID": 311193,
+      "fetchedAt": "2026-08-11T20:20:56Z",
+      "name": "Anno 1800: The Board Game",
+      "pageCount": 16,
+      "rank": 297,
+      "sha256": "653bfca518a7f27fb7d8bc0afba22213e140bb522d208c569c053e4ddb9a0d30",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/anno-1800-the-board-game_Official-Rules.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 284189,
+      "fetchedAt": "2026-08-11T20:21:17Z",
+      "name": "Foundations of Rome",
+      "pageCount": 1,
+      "rank": 298,
+      "sha256": "8c3a447c73a0a4862bfa643e891cf59a3c6da07d5f7bbaf8cf3a301deb252067",
+      "url": "https://playheavenlygames.com/wp-content/uploads/2024/04/foundations-of-rome-v3-rules-summary.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 286096,
+      "fetchedAt": "2026-08-11T20:21:28Z",
+      "name": "Tapestry",
+      "pageCount": 4,
+      "rank": 299,
+      "sha256": "70ff5ca7bacb832cf14d144a85807d5398934ac75ad9574652097e450b86230a",
+      "url": "https://www.boardgamecapital.com/game_rules/tapestry.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 329500,
+      "fetchedAt": "2026-08-11T20:21:38Z",
+      "name": "Unconscious Mind",
+      "pageCount": 21,
+      "rank": 300,
+      "sha256": "5d8bffc0ce0d4638d244bacf558805bfa5e29028eeb5bb93f9347bb8e4edbfdf",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/unconscious-mind_Official-Rules.pdf",
+      "yearPublished": 2024
+    },
+    {
+      "bggID": 169426,
+      "fetchedAt": "2026-08-11T20:21:50Z",
+      "name": "Roll Player",
+      "pageCount": 16,
+      "rank": 301,
+      "sha256": "0ae1cee918d58e165308cdef58b731e89a916652e919e7b61dbe74cb29e5240b",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/roll-player_Official-Rules.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 156546,
+      "fetchedAt": "2026-08-11T20:22:16Z",
+      "name": "Monikers",
+      "pageCount": 56,
+      "rank": 303,
+      "sha256": "a018084e73444e24656ba6503ddb0ebb6b6ef22230bff573a070fb0f1578fef5",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/02/MonikersPnP.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 224783,
+      "fetchedAt": "2026-08-11T20:22:43Z",
+      "name": "Vindication",
+      "pageCount": 44,
+      "rank": 304,
+      "sha256": "a3afdddea06901da69437b29bead65b61922c0b909d475e55c673f25066b0ee5",
+      "url": "https://cdn.1j1ju.com/medias/95/87/31-vindication-rulebook.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 19777,
+      "fetchedAt": "2026-08-11T20:23:01Z",
+      "name": "Indonesia",
+      "pageCount": 23,
+      "rank": 305,
+      "sha256": "ca3161777043b94b0f28fe6945e780f09b4b3521712ad6cde8df6240f0ad74cc",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/indonesia_Official-Rules.pdf",
+      "yearPublished": 2005
+    },
+    {
+      "bggID": 434654,
+      "fetchedAt": "2026-08-11T20:23:12Z",
+      "name": "Toy Battle",
+      "pageCount": 6,
+      "rank": 306,
+      "sha256": "fa4f2944d2df14a7fd56cbe97b8aa057104a5cbaf824f91918401d514ac972af",
+      "url": "https://cdn.svc.asmodee.net/production-rprod/storage/games/toy_battle/rules/toy-en01-rules-1744030094a4kQo.pdf",
+      "yearPublished": 2025
+    },
+    {
+      "bggID": 300322,
+      "fetchedAt": "2026-08-11T20:24:05Z",
+      "name": "Hallertau",
+      "pageCount": 24,
+      "rank": 307,
+      "sha256": "1911bccecc29b1c046a39d3acee7de38e1e60b4be62ce1c85c863435f4606617",
+      "url": "https://bghub.org/r/hallertau.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 323612,
+      "fetchedAt": "2026-08-11T20:24:28Z",
+      "name": "Bitoku",
+      "pageCount": 32,
+      "rank": 308,
+      "sha256": "fbcf187e0be4b22a847ef5f49e1e17c221b8e4b7b407be5443d543b2cc218e0d",
+      "url": "https://cdn.1j1ju.com/medias/be/32/f0-bitoku-rulebook.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 555,
+      "fetchedAt": "2026-08-11T20:24:41Z",
+      "name": "The Princes of Florence",
+      "pageCount": 16,
+      "rank": 309,
+      "sha256": "057968a9ea47dec59d2af0c6cddc9233e66833b309234accede0eb96529d352f",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/the-princes-of-florence_Official-Rules.pdf",
+      "yearPublished": 2000
+    },
+    {
+      "bggID": 446497,
+      "fetchedAt": "2026-08-11T20:24:52Z",
+      "name": "Hot Streak",
+      "pageCount": 1,
+      "rank": 310,
+      "sha256": "c87b8565f88d4c6567cd9018549ded9ae0a1b1e6d9081584e4548ef8f92d5a50",
+      "url": "https://www.talkingstickresort.com/media/2k4jb1bw/hot-streak-summer-official-rules.pdf",
+      "yearPublished": 2025
+    },
+    {
+      "bggID": 198994,
+      "fetchedAt": "2026-08-11T20:25:05Z",
+      "name": "Hero Realms",
+      "pageCount": 40,
+      "rank": 311,
+      "sha256": "08c955d97a6640a8b86c4129269353b6f52056bdc1e2a962fa08a29779880b80",
+      "url": "https://www.herorealms.com/wp-content/uploads/2021/10/HeroRealms_RoT_RuleBook_2E_WEB.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 297562,
+      "fetchedAt": "2026-08-11T20:25:34Z",
+      "name": "Kemet: Blood and Sand",
+      "pageCount": 12,
+      "rank": 312,
+      "sha256": "b790159028f6e6022da0e0725690160de6c0e1c915735c090b120e5f9b4dcdcb",
+      "url": "https://cdn.1j1ju.com/medias/af/f0/59-kemet-blood-and-sand-rulebook.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 277085,
+      "fetchedAt": "2026-08-11T20:25:46Z",
+      "name": "Love Letter",
+      "pageCount": 24,
+      "rank": 313,
+      "sha256": "b0f2dd6a6f28075ac5b4625d486f2b871ac4a30b142e936ce1e9de0c77a4fcc3",
+      "url": "https://www.boardgamecapital.com/game_rules/love-letter.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 228341,
+      "fetchedAt": "2026-08-11T20:26:11Z",
+      "name": "Pulsar 2849",
+      "pageCount": 20,
+      "rank": 314,
+      "sha256": "b379983c1d0b88e6ac6e1cf67f1639b51cb3977d8357087b08be858e48f02fd7",
+      "url": "https://cdn.1j1ju.com/medias/9b/0e/28-pulsar-2849-rulebook.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 194655,
+      "fetchedAt": "2026-08-11T20:26:27Z",
+      "name": "Santorini",
+      "pageCount": 6,
+      "rank": 315,
+      "sha256": "0d1a056e6753d031c8c067f706cbfa064018bfb4279ac9e3c0ed95b4a3d7f19d",
+      "url": "https://cdn.1j1ju.com/medias/fc/ec/5d-santorini-rulebook.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 421,
+      "fetchedAt": "2026-08-11T20:26:42Z",
+      "name": "1830: Railways & Robber Barons",
+      "pageCount": 28,
+      "rank": 316,
+      "sha256": "ce28d75d879579231d2a28f342cd042684853bad3350018f5a9d33437f567637",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/1830-railways-robber-barons_Official-Rules.pdf",
+      "yearPublished": 1986
+    },
+    {
+      "bggID": 230253,
+      "fetchedAt": "2026-08-11T20:26:57Z",
+      "name": "Star Realms: Frontiers",
+      "pageCount": 44,
+      "rank": 317,
+      "sha256": "410be002a51afd1c6be2efc8692fb703585ff66c5d846d879174a66ded6cda61",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/star-realms-frontiers_Official-Rules.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 349067,
+      "fetchedAt": "2026-08-11T20:27:22Z",
+      "name": "The Lord of the Rings: The Card Game \u2013 Revised Core Set",
+      "pageCount": 36,
+      "rank": 318,
+      "sha256": "ef604fe7a639dfcb59e1b63538c77cb39bfbbda512ba0e9d2756ade92ef084ee",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/the-lord-of-the-rings-the-card-game-revised-core-set_Official-Rules.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 9216,
+      "fetchedAt": "2026-08-11T20:27:37Z",
+      "name": "Goa",
+      "pageCount": 12,
+      "rank": 319,
+      "sha256": "e86e8f65bdaf108e9a3364209ca134be39adaaa7e94dd87dcf760dab48b238a6",
+      "url": "https://www.boardgamecapital.com/game_rules/goa.pdf",
+      "yearPublished": 2004
+    },
+    {
+      "bggID": 109276,
+      "fetchedAt": "2026-08-11T20:27:51Z",
+      "name": "Kanban: Driver's Edition",
+      "pageCount": 24,
+      "rank": 320,
+      "sha256": "d09cdca785107379277fd8a8bd8da5daa6b7cdc2247dc6f0b650a28320cc584c",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/kanban-drivers-edition_Official-Rules.pdf",
+      "yearPublished": 2014
+    },
+    {
+      "bggID": 31481,
+      "fetchedAt": "2026-08-11T20:28:16Z",
+      "name": "Galaxy Trucker",
+      "pageCount": 8,
+      "rank": 321,
+      "sha256": "bfc098600fc0470157056d10c80fad3438dccfb196579b128c8545668b1b12e6",
+      "url": "https://cdn.1j1ju.com/medias/91/7f/16-galaxy-trucker-latest-models-rulebook.pdf",
+      "yearPublished": 2007
+    },
+    {
+      "bggID": 20551,
+      "fetchedAt": "2026-08-11T20:28:27Z",
+      "name": "Shogun",
+      "pageCount": 14,
+      "rank": 322,
+      "sha256": "6c6d4cd163adbe54a8161768df298c3b56844a4339ebdad775cb50f254a2a3b2",
+      "url": "https://cdn.1j1ju.com/medias/4c/13/3d-shogun-rulebook.pdf",
+      "yearPublished": 2006
+    },
+    {
+      "bggID": 400314,
+      "fetchedAt": "2026-08-11T20:28:40Z",
+      "name": "Apiary",
+      "pageCount": 17,
+      "rank": 323,
+      "sha256": "35087d21d32af8b94d335c6d6b53cdf011c9a5893a3572e268021082360d8aab",
+      "url": "https://bghub.org/r/apiary.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 128621,
+      "fetchedAt": "2026-08-11T20:29:01Z",
+      "name": "Viticulture",
+      "pageCount": 20,
+      "rank": 324,
+      "sha256": "b1d545512df4a18e284378fb62f2908675bd2da8a16be489b24b14eaaf895f90",
+      "url": "https://www.boardgamecapital.com/game_rules/viticulture.pdf",
+      "yearPublished": 2013
+    },
+    {
+      "bggID": 284653,
+      "fetchedAt": "2026-08-11T20:29:18Z",
+      "name": "Mind MGMT: The Psychic Espionage \u201cGame.\u201d",
+      "pageCount": 11,
+      "rank": 325,
+      "sha256": "c185e7e24fedb2ebbaedc8f3caa0aeeef7a15991568774293558545c92eee48f",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/mind-mgmt-the-psychic-espionage-game_Official-Rules.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 356123,
+      "fetchedAt": "2026-08-11T20:29:31Z",
+      "name": "Turing Machine",
+      "pageCount": 5,
+      "rank": 326,
+      "sha256": "95ea4dfde38db5b26e41b117d530d2df422b7445a5fbde1fff86b9176f783299",
+      "url": "https://cdn.1j1ju.com/medias/a6/12/e4-turing-machine-rulebook.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 244271,
+      "fetchedAt": "2026-08-11T20:29:59Z",
+      "name": "Dice Throne: Season Two \u2013 Battle Chest",
+      "pageCount": 9,
+      "rank": 327,
+      "sha256": "f7121efc0146946b6be1225c3dfae82f3fa58c72667fe340189148e9d3576480",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/dice-throne-season-two-battle-chest_Official-Rules.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 370591,
+      "fetchedAt": "2026-08-11T20:30:37Z",
+      "name": "Dorfromantik: The Board Game",
+      "pageCount": 12,
+      "rank": 328,
+      "sha256": "0a9975ca208f74ff9ce0dff054c4b501a2d01497f7b6958867d46703ffb6f881",
+      "url": "https://meepletron-storage.s3.us-east-2.amazonaws.com/resources/dorfromantik-Sakura-rulebook.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 331106,
+      "fetchedAt": "2026-08-11T20:30:51Z",
+      "name": "The Witcher: Old World",
+      "pageCount": 36,
+      "rank": 329,
+      "sha256": "14d0f22feb955126e71afc7c6d150685c04a57e8c934d7817010c6d95a814d6b",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/the-witcher-old-world_Official-Rules.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 262211,
+      "fetchedAt": "2026-08-11T20:31:49Z",
+      "name": "Cloudspire",
+      "pageCount": 36,
+      "rank": 330,
+      "sha256": "b61c695521d1e0857d22d6f86dd4994e44489cb335628db5b9f4f3543a8dbe80",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/cloudspire_Official-Rules.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 204583,
+      "fetchedAt": "2026-08-11T20:31:58Z",
+      "name": "Kingdomino",
+      "pageCount": 1,
+      "rank": 331,
+      "sha256": "cc8875cab7d327f22db88352406f02a6bb84fc37ba092dba31a749c463bdd977",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/02/Kingdomino.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 760,
+      "fetchedAt": "2026-08-11T20:32:10Z",
+      "name": "Battle Line",
+      "pageCount": 4,
+      "rank": 332,
+      "sha256": "b6e29e016727e6f5c5306675ce3cefc60d4a39ca63aeee0fcc6a9bc9eb95ad1b",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/battle-line-medieval_Official-Rules.pdf",
+      "yearPublished": 2000
+    },
+    {
+      "bggID": 127060,
+      "fetchedAt": "2026-08-11T20:32:22Z",
+      "name": "Bora Bora",
+      "pageCount": 1,
+      "rank": 333,
+      "sha256": "7e0632fd57fe43c44a88e71b17126f9389ddd456217c9cab006ff9891f0231ff",
+      "url": "https://www.miamidade.gov/resources/economy/board-and-code/bora/2026-07-16-agenda.pdf",
+      "yearPublished": 2013
+    },
+    {
+      "bggID": 140620,
+      "fetchedAt": "2026-08-11T20:32:58Z",
+      "name": "Lewis & Clark: The Expedition",
+      "pageCount": 16,
+      "rank": 334,
+      "sha256": "03d15a061a4eb96d71940707bb9cc56b4733d20b258f0356e8d7f7e1b25a60dd",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/lewis-clark-the-expedition_Official-Rules.pdf",
+      "yearPublished": 2013
+    },
+    {
+      "bggID": 2655,
+      "fetchedAt": "2026-08-11T20:33:12Z",
+      "name": "Hive",
+      "pageCount": 2,
+      "rank": 335,
+      "sha256": "ae429bef23dd63c3dc7d7ce4cbdf855fb89d566140e595fbdbf1b1c6cbff436a",
+      "url": "https://cdn.1j1ju.com/medias/96/cb/a5-hive-rulebook.pdf",
+      "yearPublished": 2001
+    },
+    {
+      "bggID": 298047,
+      "fetchedAt": "2026-08-11T20:33:27Z",
+      "name": "Marvel United",
+      "pageCount": 12,
+      "rank": 336,
+      "sha256": "3415bdbe3918f010990a081864aaab5ef601f736e0d7ca2be65649daf5a128be",
+      "url": "https://hallofunited.com/wp-content/uploads/2021/04/marvel_united_rulebook.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 291572,
+      "fetchedAt": "2026-08-11T20:33:56Z",
+      "name": "Oath",
+      "pageCount": 32,
+      "rank": 337,
+      "sha256": "50b67ceec58a6a8d77d7f1a482bd0557a8664719bd0a95940ea9115218a8ac29",
+      "url": "https://cdn.1j1ju.com/medias/52/ba/4a-oath-chronicles-of-empire-exile-rulebook.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 318184,
+      "fetchedAt": "2026-08-11T20:34:11Z",
+      "name": "Imperium: Classics",
+      "pageCount": 13,
+      "rank": 338,
+      "sha256": "dc523a79c5bf8d077be5aec2abd32e0bfbcbbf769f00266cb322e11dd818a8f0",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/imperium-classics_Official-Rules.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 206718,
+      "fetchedAt": "2026-08-11T20:34:29Z",
+      "name": "Ethnos",
+      "pageCount": 16,
+      "rank": 339,
+      "sha256": "339c766c600d8cc4e0b42b2ca9833477b8d0e0b6f11fc2149a9c50a97b23f344",
+      "url": "https://cdn.1j1ju.com/medias/81/56/43-ethnos-rulebook.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 27708,
+      "fetchedAt": "2026-08-11T20:34:58Z",
+      "name": "1960: The Making of the President",
+      "pageCount": 20,
+      "rank": 340,
+      "sha256": "7f9353a343fea3efb374c9a02ab1d60ed15e708f4666a59e75bd4f1192c3ae57",
+      "url": "https://cdn.1j1ju.com/medias/2e/f6/79-1960-the-making-of-the-president-rulebook.pdf",
+      "yearPublished": 2007
+    },
+    {
+      "bggID": 246784,
+      "fetchedAt": "2026-08-11T20:35:16Z",
+      "name": "Cryptid",
+      "pageCount": 12,
+      "rank": 341,
+      "sha256": "5227ee1c21a688d740da278a4c3cc831c2e66c06d1c17a96209d864d498d0da5",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/cryptid_Official-Rules.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 144344,
+      "fetchedAt": "2026-08-11T20:35:32Z",
+      "name": "Rococo",
+      "pageCount": 20,
+      "rank": 342,
+      "sha256": "e1021e6d5efe967f03da39da24547c1a1c3ccc7118b03abe5fc1182daa166778",
+      "url": "https://cdn.1j1ju.com/medias/9a/a7/c2-rococo-deluxe-rulebook.pdf",
+      "yearPublished": 2013
+    },
+    {
+      "bggID": 342810,
+      "fetchedAt": "2026-08-11T20:35:48Z",
+      "name": "Marrakesh",
+      "pageCount": 2,
+      "rank": 343,
+      "sha256": "3c3c7595f763be704456102b736aeef51321dba09f82d38f64b8cbedf028da57",
+      "url": "https://pakufuda.store/wp-content/uploads/2025/11/GIGAMIC_MARRAKESH_RULES_EN.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 385529,
+      "fetchedAt": "2026-08-11T20:36:08Z",
+      "name": "The Vale of Eternity",
+      "pageCount": 12,
+      "rank": 344,
+      "sha256": "3351cc9e7ac306b9321b9a2196e4338adc728041fbf548c2b8456cfb297e8ad5",
+      "url": "https://www.nos-jeux-de-societe.fr/wp-content/uploads/2024/01/the-vale-of-eternity-regles-pdf.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 454103,
+      "fetchedAt": "2026-08-11T20:36:51Z",
+      "name": "Magical Athlete",
+      "pageCount": 28,
+      "rank": 345,
+      "sha256": "6a14158f26d60e15b40360b678cb1a9917f4f5389a803f90815ab6fa4d5546dd",
+      "url": "https://gamers-hq.de/media/pdf/g0/6d/14/How-to-play-MAGICAL-ATHLETE.pdf",
+      "yearPublished": 2025
+    },
+    {
+      "bggID": 305096,
+      "fetchedAt": "2026-08-11T20:37:05Z",
+      "name": "Endless Winter: Paleoamericans",
+      "pageCount": 24,
+      "rank": 346,
+      "sha256": "baabfa215afa6179940a2f5cb93096cc002e7028d701c2a0478ba7774c08b446",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/endless-winter-paleoamericans_Official-Rules.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 50,
+      "fetchedAt": "2026-08-11T20:37:18Z",
+      "name": "Lost Cities",
+      "pageCount": 2,
+      "rank": 347,
+      "sha256": "5b8a1b4370d0761c4e61b5445d252e7f6fd78b3ae9741091684e108b2c8c04c3",
+      "url": "https://www.boardgamecapital.com/game_rules/lost-cities.pdf",
+      "yearPublished": 1999
+    },
+    {
+      "bggID": 350316,
+      "fetchedAt": "2026-08-11T20:37:34Z",
+      "name": "Wayfarers of the South Tigris",
+      "pageCount": 24,
+      "rank": 348,
+      "sha256": "f5f336c4731b0fc07e4955f47a4d85e9216f20254baeedb084d7f2cec8e25dce",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/wayfarers-of-the-south-tigris_Official-Rules.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 223321,
+      "fetchedAt": "2026-08-11T20:37:51Z",
+      "name": "Detective: A Modern Crime Board Game",
+      "pageCount": 16,
+      "rank": 349,
+      "sha256": "fd03244031074f7ab3fc51190e2ea25211fc53b4dbdd371951071a74994f0eaf",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/detective-a-modern-crime-board-game_Official-Rules.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 27833,
+      "fetchedAt": "2026-08-11T20:38:03Z",
+      "name": "Steam",
+      "pageCount": 16,
+      "rank": 350,
+      "sha256": "1446c4525e1460ba7f25abadc1ab0bd751020c42e0490ab1f577ff0661b662c1",
+      "url": "https://cdn.1j1ju.com/medias/a4/77/09-steam-rulebook.pdf",
+      "yearPublished": 2009
+    },
+    {
+      "bggID": 417197,
+      "fetchedAt": "2026-08-11T20:38:14Z",
+      "name": "Rebirth",
+      "pageCount": 105,
+      "rank": 351,
+      "sha256": "84881d4268d84ed2cad989aa637c5c7101ca6d2172a4eafdecb05a99e9fd5850",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/rebirth_Official-Rules.pdf",
+      "yearPublished": 2024
+    },
+    {
+      "bggID": 239188,
+      "fetchedAt": "2026-08-11T20:38:33Z",
+      "name": "Chronicles of Crime",
+      "pageCount": 8,
+      "rank": 352,
+      "sha256": "11be23cdbd0760f8d3638e81aaffb8ebadddcfc34e4954a4f28878bc28f0d10e",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/chronicles-of-crime-2400_Official-Rules.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 139976,
+      "fetchedAt": "2026-08-11T20:38:46Z",
+      "name": "Cthulhu Wars",
+      "pageCount": 44,
+      "rank": 353,
+      "sha256": "4a27d032e39acbb124df9ebd8af599bc8cde30e7c061a89760e19a3b07a857c5",
+      "url": "https://cdn.1j1ju.com/medias/48/d1/62-cthulhu-wars-duel-rulebook.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 46213,
+      "fetchedAt": "2026-08-11T20:39:14Z",
+      "name": "Telestrations",
+      "pageCount": 9,
+      "rank": 354,
+      "sha256": "1390f007727314b42c16ec2887c4087e40a984a1919aa32a334d3de8f5193118",
+      "url": "https://bghub.org/r/telestrations.pdf",
+      "yearPublished": 2009
+    },
+    {
+      "bggID": 257499,
+      "fetchedAt": "2026-08-11T20:39:35Z",
+      "name": "Arkham Horror (Third Edition)",
+      "pageCount": 16,
+      "rank": 355,
+      "sha256": "28c88deaa538b6132f212cb3107bebea294c6240caef651088d4a39c277e95f6",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/arkham-horror-third-edition_Official-Rules.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 332800,
+      "fetchedAt": "2026-08-11T20:39:48Z",
+      "name": "Summoner Wars (Second Edition)",
+      "pageCount": 2,
+      "rank": 356,
+      "sha256": "7533bf9989526440058c1871ee86e22ca5f743b92173bbc7568ee4231f68e82f",
+      "url": "https://media.plaidhatgames.com/filer_public/d2/45/d24519b9-2a55-4cb8-85c7-bee4961d35a1/rules_changes.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 92828,
+      "fetchedAt": "2026-08-11T20:40:01Z",
+      "name": "Dixit: Odyssey",
+      "pageCount": 4,
+      "rank": 357,
+      "sha256": "a3d0b2c61420c8ad04147a323143bf5885b26b92040cf2bc83d9e9211265a4db",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/dixit-odyssey_Official-Rules.pdf",
+      "yearPublished": 2011
+    },
+    {
+      "bggID": 172,
+      "fetchedAt": "2026-08-11T20:40:32Z",
+      "name": "For Sale",
+      "pageCount": 8,
+      "rank": 358,
+      "sha256": "288bfafb0b7d637a428e86adf58c7b15863131b0dc1cc284c79368ca350682db",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/for-sale_Official-Rules.pdf",
+      "yearPublished": 1997
+    },
+    {
+      "bggID": 108745,
+      "fetchedAt": "2026-08-11T20:41:07Z",
+      "name": "Seasons",
+      "pageCount": 16,
+      "rank": 359,
+      "sha256": "fa842d3eaa6025eb154ad542d96a271bb1e21c604d65134441b5bb560d0bb12a",
+      "url": "https://cdn.1j1ju.com/medias/26/3b/1d-seasons-rulebook.pdf",
+      "yearPublished": 2012
+    },
+    {
+      "bggID": 333255,
+      "fetchedAt": "2026-08-11T20:42:00Z",
+      "name": "Keep the Heroes Out!",
+      "pageCount": 14,
+      "rank": 360,
+      "sha256": "76a2dc26721d4f38e68b4914fa59e7562b8828954a519c419f3c5c7b1a5fe94d",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/keep-the-heroes-out_Official-Rules.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 350933,
+      "fetchedAt": "2026-08-11T20:43:02Z",
+      "name": "The Guild of Merchant Explorers",
+      "pageCount": 12,
+      "rank": 361,
+      "sha256": "2b6ba0931d7d80dfa7ebc74560325517d63017035c804d99cc1ff492f14723f9",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/the-guild-of-merchant-explorers_Official-Rules.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 160477,
+      "fetchedAt": "2026-08-11T20:43:13Z",
+      "name": "Onitama",
+      "pageCount": 12,
+      "rank": 362,
+      "sha256": "5b23106b161f82e38e22acdecb592bb625057be40407774ad00471dcf2f243a1",
+      "url": "http://boardgame.bg/onitama%20rules.pdf",
+      "yearPublished": 2014
+    },
+    {
+      "bggID": 276182,
+      "fetchedAt": "2026-08-11T20:43:26Z",
+      "name": "Dead Reckoning",
+      "pageCount": 8,
+      "rank": 363,
+      "sha256": "825cd5917a0397206248b4604fd5d56894da4aa4b8384e5ae502b0e3795546a4",
+      "url": "https://www.alderac.com/wp-content/uploads/2022/03/DeadReckoning_Deckhand_Rulebook_Solo_REVISED.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 146508,
+      "fetchedAt": "2026-08-11T20:43:48Z",
+      "name": "T.I.M.E Stories",
+      "pageCount": 20,
+      "rank": 364,
+      "sha256": "82cb533bf0f9f67dde354b2a2b4118278af91ec9fd6f31cf55169e18380e7fda",
+      "url": "https://cdn.1j1ju.com/medias/84/27/e7-time-stories-rulebook.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 111341,
+      "fetchedAt": "2026-08-11T20:44:00Z",
+      "name": "The Great Zimbabwe",
+      "pageCount": 9,
+      "rank": 365,
+      "sha256": "a2fd44a00ba40b4f1b6ada93a7cabad8e99341ebd8bfe2c7885de7e9cd95dcfb",
+      "url": "https://splottercon.com/wp-content/uploads/2023/07/The_Great_Zimbabwe_rules.pdf",
+      "yearPublished": 2012
+    },
+    {
+      "bggID": 411567,
+      "fetchedAt": "2026-08-11T20:44:28Z",
+      "name": "The Gang",
+      "pageCount": 20,
+      "rank": 366,
+      "sha256": "7c991f0c477f951485ab60eb90082291093583af6946a3214d5de85860de09ba",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/the-gang_Official-Rules.pdf",
+      "yearPublished": 2024
+    },
+    {
+      "bggID": 5,
+      "fetchedAt": "2026-08-11T20:44:42Z",
+      "name": "Acquire",
+      "pageCount": 16,
+      "rank": 367,
+      "sha256": "37102dbf63f53dd9cd8f46ef19e6c43a30dcbdeae0ed59c493e5211c87cb3998",
+      "url": "https://renegadegamestudios.com/content/File%20Storage%20for%20site/Rulebooks/Acquire/Acquire_RGS_Rulebook_WEB.pdf",
+      "yearPublished": 1963
+    },
+    {
+      "bggID": 308119,
+      "fetchedAt": "2026-08-11T20:44:54Z",
+      "name": "Pax Renaissance: 2nd Edition",
+      "pageCount": 31,
+      "rank": 368,
+      "sha256": "b0c15b32e02bad5b2bcdaa5db2262487305e3d924d4c4efa819c0dd5ab6a1948",
+      "url": "http://www.hexagonia.com/rules/pax_ren_2ed.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 302723,
+      "fetchedAt": "2026-08-11T20:45:17Z",
+      "name": "Forgotten Waters",
+      "pageCount": 8,
+      "rank": 369,
+      "sha256": "11e2b104a5f8f76084d574f9ab1cf76aea3e9637b88a55c14934a044a8f49bbb",
+      "url": "https://www.boardgamecapital.com/game_rules/forgotten-waters.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 295374,
+      "fetchedAt": "2026-08-11T20:45:34Z",
+      "name": "Long Shot: The Dice Game",
+      "pageCount": 9,
+      "rank": 370,
+      "sha256": "af1730c5275fd59aeabc36f235b4cbf5fc09e2aca769d1dc1262a4d18f2ff529",
+      "url": "https://media-api.bandofcapes.com/file_upload/Long_Shot_DG_Rules_Booklet_4.1_3c913dce.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 155068,
+      "fetchedAt": "2026-08-11T20:45:59Z",
+      "name": "Arcadia Quest",
+      "pageCount": 19,
+      "rank": 371,
+      "sha256": "2004e6207527599df2553c6a7f5ee1fdf2448c0feb31b74c8c1a5a989447a319",
+      "url": "https://cdn.1j1ju.com/medias/ad/a8/87-arcadia-quest-rulebook.pdf",
+      "yearPublished": 2014
+    },
+    {
+      "bggID": 129622,
+      "fetchedAt": "2026-08-11T20:46:13Z",
+      "name": "Love Letter",
+      "pageCount": 24,
+      "rank": 372,
+      "sha256": "b0f2dd6a6f28075ac5b4625d486f2b871ac4a30b142e936ce1e9de0c77a4fcc3",
+      "url": "https://www.boardgamecapital.com/game_rules/love-letter.pdf",
+      "yearPublished": 2012
+    },
+    {
+      "bggID": 66589,
+      "fetchedAt": "2026-08-11T20:46:28Z",
+      "name": "Navegador",
+      "pageCount": 12,
+      "rank": 373,
+      "sha256": "7b24fad95d049973ea500d55a148c78383d875a9b39a778a01abd5650b79e73b",
+      "url": "https://cdn.1j1ju.com/medias/3b/a1/8f-navegador-rulebook.pdf",
+      "yearPublished": 2010
+    },
+    {
+      "bggID": 319966,
+      "fetchedAt": "2026-08-11T20:46:39Z",
+      "name": "The King Is Dead: Second Edition",
+      "pageCount": 12,
+      "rank": 374,
+      "sha256": "aa25505b02e102522e08f21d7f68e303904cad5f32e692139a66f05f284e28a1",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/the-king-is-dead-second-edition_Official-Rules.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 176734,
+      "fetchedAt": "2026-08-11T20:46:56Z",
+      "name": "The Manhattan Project: Energy Empire",
+      "pageCount": 2,
+      "rank": 375,
+      "sha256": "44795cc8323e2915f06b6255bad59eaf6c075b7f1d2f41a7d0962941325638a1",
+      "url": "https://how-to-play.s3.us-east-2.amazonaws.com/176734/rules/176734_rules.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 354934,
+      "fetchedAt": "2026-08-11T20:47:13Z",
+      "name": "Legacy of Yu",
+      "pageCount": 16,
+      "rank": 376,
+      "sha256": "fcf140562ff0376cdc38b3c9b887128bf0e80523b90e066ea0a18e443b0e64d2",
+      "url": "https://www.garphill.com/cdn/shop/files/LegacyOfYuRulebook.pdf?v=17152756500671595704",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 311988,
+      "fetchedAt": "2026-08-11T20:47:50Z",
+      "name": "Frostpunk: The Board Game",
+      "pageCount": 44,
+      "rank": 377,
+      "sha256": "a08b8188f4f474177ade97cc9ef36a6d6a400a3ce930ac25ebfc76981fe2af31",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/frostpunk-the-board-game_Official-Rules.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 379078,
+      "fetchedAt": "2026-08-11T20:49:23Z",
+      "name": "Expeditions",
+      "pageCount": 16,
+      "rank": 378,
+      "sha256": "7bd809478d8a9f6bf190d5df01e1eff20355cff7fe89b666765593ef0346f568",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/expeditions_Official-Rules.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 63888,
+      "fetchedAt": "2026-08-11T20:50:34Z",
+      "name": "Innovation",
+      "pageCount": 17,
+      "rank": 379,
+      "sha256": "7f3ebc5720193fc9d74dde4b1582b84558c2b8c84e2749d9a397dd5d7972cabf",
+      "url": "https://asmadigames.com/rules/InnoUlt_Rulebook_Spreads.pdf",
+      "yearPublished": 2010
+    },
+    {
+      "bggID": 345972,
+      "fetchedAt": "2026-08-11T20:50:54Z",
+      "name": "Cat in the Box: Deluxe Edition",
+      "pageCount": 12,
+      "rank": 380,
+      "sha256": "ef6bdee9cae135c009273f71399d4c2e2d4018ee274dacb27c965fc64c073fe4",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/cat-in-the-box-deluxe-edition_Official-Rules.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 24181,
+      "fetchedAt": "2026-08-11T20:51:05Z",
+      "name": "Imperial",
+      "pageCount": 28,
+      "rank": 381,
+      "sha256": "578450fc1652381f46bc89161dbf049680f64b21a54689ebe1f1c3b72a54fe4f",
+      "url": "https://imperial-assault.com/pdfs/Imperial%20Assault%20Rules%20Reference%20Guide.pdf",
+      "yearPublished": 2006
+    },
+    {
+      "bggID": 384213,
+      "fetchedAt": "2026-08-11T20:51:53Z",
+      "name": "Fromage",
+      "pageCount": 9,
+      "rank": 382,
+      "sha256": "9b5ee7b047459e9cfa831407789f4c3499ebc30457e2036d147e12959559503e",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/fromage_Official-Rules.pdf",
+      "yearPublished": 2024
+    },
+    {
+      "bggID": 97207,
+      "fetchedAt": "2026-08-11T20:52:38Z",
+      "name": "Dungeon Petz",
+      "pageCount": 20,
+      "rank": 383,
+      "sha256": "c53b53cd864d0f1756a3fa0cdc857c0a934bcd30764cfb6803c8df9f12b2359a",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/dungeon-petz_Official-Rules.pdf",
+      "yearPublished": 2011
+    },
+    {
+      "bggID": 408180,
+      "fetchedAt": "2026-08-11T20:52:58Z",
+      "name": "Shackleton Base: A Journey to the Moon",
+      "pageCount": 16,
+      "rank": 384,
+      "sha256": "9c1b236f13d6365bfa1ac6ffe1e96c0f1d647fc8cb8c6dd5bf46c6d25aa9e6e4",
+      "url": "https://bghub.org/r/shackletonbaseajourneytothemoon.pdf",
+      "yearPublished": 2024
+    },
+    {
+      "bggID": 260180,
+      "fetchedAt": "2026-08-11T20:53:08Z",
+      "name": "Project L",
+      "pageCount": 20,
+      "rank": 385,
+      "sha256": "6c69b8514849a68471f5cd638d341b27b16aa489195cbe576a8e61f9ec50c878",
+      "url": "https://cdn.1j1ju.com/medias/82/ee/c6-project-l-rulebook.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 47,
+      "fetchedAt": "2026-08-11T20:53:29Z",
+      "name": "Chinatown",
+      "pageCount": 8,
+      "rank": 387,
+      "sha256": "1b986f7b013d6590d2b45d08558b3f93b482391086ec98b81ea9b237754fed74",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/chinatown_Official-Rules.pdf",
+      "yearPublished": 1999
+    },
+    {
+      "bggID": 234277,
+      "fetchedAt": "2026-08-11T20:53:57Z",
+      "name": "Nusfjord",
+      "pageCount": 16,
+      "rank": 388,
+      "sha256": "7b99840c53b5b86040c28320a448a81202ef2f6a3d5d4d05c8a958e1175a1580",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/nusfjord_Official-Rules.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 54,
+      "fetchedAt": "2026-08-11T20:54:08Z",
+      "name": "Tikal",
+      "pageCount": 40,
+      "rank": 389,
+      "sha256": "6d14dd596ff00e0d8d44ef24d9eed1025111527a6e083907423e986eb19173e7",
+      "url": "https://www.riograndegames.com/wp-content/uploads/2013/02/Tikal-Rules.pdf",
+      "yearPublished": 1999
+    },
+    {
+      "bggID": 38453,
+      "fetchedAt": "2026-08-11T20:54:27Z",
+      "name": "Space Alert",
+      "pageCount": 40,
+      "rank": 390,
+      "sha256": "e2b1ecd54b7a9ac974c58b08c29128e54f0b95116662626d1559520623b9071e",
+      "url": "https://cdn.1j1ju.com/medias/75/d2/93-space-alert-the-new-frontier-rulebook.pdf",
+      "yearPublished": 2008
+    },
+    {
+      "bggID": 184921,
+      "fetchedAt": "2026-08-11T20:54:48Z",
+      "name": "Bunny Kingdom",
+      "pageCount": 12,
+      "rank": 391,
+      "sha256": "7ae516ba4dd007347151281c4d45261d0aa837db0e15d805654b13fd8c07c4f6",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/bunny-kingdom_Official-Rules.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 209685,
+      "fetchedAt": "2026-08-11T20:55:13Z",
+      "name": "Century: Spice Road",
+      "pageCount": 2,
+      "rank": 392,
+      "sha256": "57aef9dc23612abec590da09333f130d6d801e05672b55eaf2a3b5ead21dbc71",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/century-spice-road_Official-Rules.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 22545,
+      "fetchedAt": "2026-08-11T20:55:26Z",
+      "name": "Age of Empires III: The Age of Discovery",
+      "pageCount": 16,
+      "rank": 393,
+      "sha256": "a81a5ad7669839fe89ddbaab693a11ffb285766ca5028e469db6cba14b1a1c5f",
+      "url": "https://cdn.1j1ju.com/medias/76/b1/bb-age-of-empires-iii-the-age-of-discovery-rulebook.pdf",
+      "yearPublished": 2007
+    },
+    {
+      "bggID": 143693,
+      "fetchedAt": "2026-08-11T20:56:03Z",
+      "name": "Glass Road",
+      "pageCount": 20,
+      "rank": 395,
+      "sha256": "ed6498913b1ab758139959e8485899dec263ff58d2eebc69487c61d38ec6c726",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/glass-road_Official-Rules.pdf",
+      "yearPublished": 2013
+    },
+    {
+      "bggID": 202426,
+      "fetchedAt": "2026-08-11T20:56:20Z",
+      "name": "Sidereal Confluence",
+      "pageCount": 16,
+      "rank": 396,
+      "sha256": "3787f5e57a3edc19648efc3970996473c9b93442c60085cdcc228334357f9921",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/sidereal-confluence_Official-Rules.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 227789,
+      "fetchedAt": "2026-08-11T20:56:51Z",
+      "name": "Heaven & Ale",
+      "pageCount": 8,
+      "rank": 397,
+      "sha256": "bb7f2d34aa4619736143b33f1b5a93c3b110410200af11e155afd082476573d5",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/heaven-ale_Official-Rules.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 397385,
+      "fetchedAt": "2026-08-11T20:57:17Z",
+      "name": "Pirates of Maracaibo",
+      "pageCount": 16,
+      "rank": 398,
+      "sha256": "a19c2d0f3ce106793e877539e544a311032f3f4d0a805112de19c1614bd08507",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/pirates-of-maracaibo_Official-Rules.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 271601,
+      "fetchedAt": "2026-08-11T20:57:31Z",
+      "name": "Feed the Kraken",
+      "pageCount": 20,
+      "rank": 399,
+      "sha256": "188a613599787e7427053db38fba797f5b7fa9c1b6b3e119838e532472238f04",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/08/feed-the-kraken-rules.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 245655,
+      "fetchedAt": "2026-08-11T20:58:40Z",
+      "name": "The King's Dilemma",
+      "pageCount": 48,
+      "rank": 401,
+      "sha256": "f7eb6a089ef25639d5c28e14c0c167678b1c097d1477fe607acf8725c590a664",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/the-kings-dilemma_Official-Rules.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 155873,
+      "fetchedAt": "2026-08-11T20:59:01Z",
+      "name": "Power Grid Deluxe: Europe/North America",
+      "pageCount": 12,
+      "rank": 402,
+      "sha256": "ba1d2f0cf710eb4bd069562feea62acdc2c7ce6e21fe75406279aee71d865c59",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/power-grid-deluxe-europe-north-america_Official-Rules.pdf",
+      "yearPublished": 2014
+    },
+    {
+      "bggID": 301880,
+      "fetchedAt": "2026-08-11T20:59:13Z",
+      "name": "Raiders of Scythia",
+      "pageCount": 20,
+      "rank": 403,
+      "sha256": "f44df83fdf964a33a376ce5a20c7eddbf55b143bc3cc2e14328c6589e57bd1b7",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/raiders-of-scythia_Official-Rules.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 219650,
+      "fetchedAt": "2026-08-11T21:00:13Z",
+      "name": "Arydia: The Paths We Dare Tread",
+      "pageCount": 36,
+      "rank": 404,
+      "sha256": "945aa462952bd2516b872ed95688244c9e3f209f8a4e935543a01f32ca873cf2",
+      "url": "https://meepletron-storage.s3.us-east-2.amazonaws.com/resources/arydia-the-paths-we-dare-tread-rulebook.pdf",
+      "yearPublished": 2025
+    },
+    {
+      "bggID": 154203,
+      "fetchedAt": "2026-08-11T21:00:29Z",
+      "name": "Imperial Settlers",
+      "pageCount": 16,
+      "rank": 405,
+      "sha256": "98c7e716c460934f725a9fbbf55445e39807b4c9241dccfface50f98cf283574",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/imperial-settlers_Official-Rules.pdf",
+      "yearPublished": 2014
+    },
+    {
+      "bggID": 336382,
+      "fetchedAt": "2026-08-11T21:00:43Z",
+      "name": "Marvel United: X-Men",
+      "pageCount": 12,
+      "rank": 406,
+      "sha256": "68b66a50a16afa4c52c759c92a4038dc1afeda2013440db8e17d8be4263d6b9f",
+      "url": "https://cdn.1j1ju.com/medias/c3/20/d3-marvel-united-rulebook.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 336986,
+      "fetchedAt": "2026-08-11T21:00:55Z",
+      "name": "Flamecraft",
+      "pageCount": 20,
+      "rank": 407,
+      "sha256": "8be283d5e18083a318962d922726bc96b174cbfac3aad86735d7c3dd8393a80e",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/02/d9-flamecraft-rulebook.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 181279,
+      "fetchedAt": "2026-08-11T21:01:14Z",
+      "name": "Fury of Dracula (Third/Fourth Edition)",
+      "pageCount": 16,
+      "rank": 408,
+      "sha256": "cfc3cc262ae36c1e3754f92474afdfb68404248cf35d24b4a9bc519cbd952bd1",
+      "url": "https://www.boardgamecapital.com/game_rules/fury-of-dracula.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 54138,
+      "fetchedAt": "2026-08-11T21:01:29Z",
+      "name": "Imperial 2030",
+      "pageCount": 16,
+      "rank": 409,
+      "sha256": "b9c2a0e2a34e7e12622a3c94f1e119aab2f76414c8ea259279c12a34f12b560a",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/imperial-2030_Official-Rules.pdf",
+      "yearPublished": 2009
+    },
+    {
+      "bggID": 40692,
+      "fetchedAt": "2026-08-11T21:01:42Z",
+      "name": "Small World",
+      "pageCount": 1,
+      "rank": 410,
+      "sha256": "b7332b764a2c11c8c22a362a9a9e5d349c3f41a8822c1bea8af777739e3059f3",
+      "url": "http://cdn0.daysofwonder.com/smallworld/en/img/sw_le_rules_en.pdf",
+      "yearPublished": 2009
+    },
+    {
+      "bggID": 188866,
+      "fetchedAt": "2026-08-11T21:02:03Z",
+      "name": "Awkward Guests: The Walton Case",
+      "pageCount": 20,
+      "rank": 411,
+      "sha256": "3d76b3246597be0f5926b5f2e26ae42e7da4cbeda71d1a2797406631dbddfb74",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/awkward-guests-the-walton-case_Official-Rules.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 93260,
+      "fetchedAt": "2026-08-11T21:02:39Z",
+      "name": "Summoner Wars: Master Set",
+      "pageCount": 20,
+      "rank": 413,
+      "sha256": "db50bcfeeaae1e552855754622a18939683912d2e7185600808df2fdcf9eaba2",
+      "url": "https://cdn.1j1ju.com/medias/d7/25/ba-summoner-wars-second-edition-rulebook.pdf",
+      "yearPublished": 2011
+    },
+    {
+      "bggID": 318084,
+      "fetchedAt": "2026-08-11T21:03:31Z",
+      "name": "Furnace",
+      "pageCount": 12,
+      "rank": 414,
+      "sha256": "c09104aec10eaa86c041f593bbebea8abde8652349f9788dc8ec9db93ff3971c",
+      "url": "https://www.arcanewonders.com/wp-content/uploads/2022/12/Furnace_Interbellum-rules_ENG_7_14_2022.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 436126,
+      "fetchedAt": "2026-08-11T21:03:42Z",
+      "name": "Finspan",
+      "pageCount": 12,
+      "rank": 415,
+      "sha256": "338e6332cd2fab7728ec32f6d21b913cc2385fc4513fbd771b42a97beb9c41a6",
+      "url": "https://thetablepriest.com/wp-content/uploads/2025/01/Finspan-Rulebook-EN.pdf",
+      "yearPublished": 2025
+    },
+    {
+      "bggID": 285192,
+      "fetchedAt": "2026-08-11T21:04:11Z",
+      "name": "Destinies",
+      "pageCount": 2,
+      "rank": 416,
+      "sha256": "34e3fe5510ca53c154bf02b1f282c6db1632b921114bf261ac58e20d2601cdf9",
+      "url": "https://iellogames.com/wp-content/uploads/2022/08/SOI_004_Rules_EN_Light.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 48726,
+      "fetchedAt": "2026-08-11T21:04:30Z",
+      "name": "Alien Frontiers",
+      "pageCount": 28,
+      "rank": 417,
+      "sha256": "10f70e82c1145428715c6a9087d606e8f853dc58f32ab0bc59802e6c85097592",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/alien-frontiers_Official-Rules.pdf",
+      "yearPublished": 2010
+    },
+    {
+      "bggID": 59294,
+      "fetchedAt": "2026-08-11T21:04:43Z",
+      "name": "Runewars",
+      "pageCount": 40,
+      "rank": 418,
+      "sha256": "e5b88da242ecf379d109e3739dd08f9978db79f1541414091317e1d76d2b0831",
+      "url": "https://images-cdn.fantasyflightgames.com/ffg_content/runewars/minisite/runewars-rulebook-web.pdf",
+      "yearPublished": 2010
+    },
+    {
+      "bggID": 246192,
+      "fetchedAt": "2026-08-11T21:06:17Z",
+      "name": "Gizmos",
+      "pageCount": 4,
+      "rank": 419,
+      "sha256": "399d3217e48b7d7b0058dde711076ac258ea5af637dd44d05d3073b75fe82bb6",
+      "url": "https://cmon-files.s3.amazonaws.com/pdf/assets_item/resource/169/Rulebook_Gizmos.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 304420,
+      "fetchedAt": "2026-08-11T21:06:32Z",
+      "name": "Bonfire",
+      "pageCount": 4,
+      "rank": 420,
+      "sha256": "f9bbe48b2f10182f55009809b9e87281df5119941a091c9a9a6ca56d1f919893",
+      "url": "https://cdn.1j1ju.com/medias/d2/e5/a9-bonfire-trees-creatures-rulebook.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 21241,
+      "fetchedAt": "2026-08-11T21:06:51Z",
+      "name": "Neuroshima Hex",
+      "pageCount": 24,
+      "rank": 421,
+      "sha256": "da32e91765a89f53e7febede4b3fb906a80f81067d1cb9c49d7ac0855d66b91b",
+      "url": "https://cdn.1j1ju.com/medias/4e/ec/59-neuroshima-hex-3-0-rulebook.pdf",
+      "yearPublished": 2006
+    },
+    {
+      "bggID": 203420,
+      "fetchedAt": "2026-08-11T21:07:03Z",
+      "name": "EXIT: The Game \u2013 The Abandoned Cabin",
+      "pageCount": 8,
+      "rank": 422,
+      "sha256": "b91f188883383099634c14d45425728ff0f46c1eda678bf34060e285c9f4976b",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/exit-the-game-the-abandoned-cabin_Official-Rules.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 368173,
+      "fetchedAt": "2026-08-11T21:08:34Z",
+      "name": "Let's Go! To Japan",
+      "pageCount": 16,
+      "rank": 424,
+      "sha256": "bdd7df191292d622ffa280f8508cb90b451e7811ee2def1a92f39ab0e8340da5",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/lets-go-to-japan_Official-Rules.pdf",
+      "yearPublished": 2024
+    },
+    {
+      "bggID": 172081,
+      "fetchedAt": "2026-08-11T21:08:50Z",
+      "name": "Burgle Bros.",
+      "pageCount": 1,
+      "rank": 425,
+      "sha256": "5103d66b957ba38132cbc460a226df68da7077cdde82ea8d367f14460c833978",
+      "url": "https://playheavenlygames.com/wp-content/uploads/2024/01/burgle-bros-v1-rules-summary.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 274638,
+      "fetchedAt": "2026-08-11T21:09:09Z",
+      "name": "Unmatched: Robin Hood vs. Bigfoot",
+      "pageCount": 9,
+      "rank": 426,
+      "sha256": "4eb95d1c02206bdbc64d94254404109f5dca9803727ecfd59d16111078c2fd1b",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/unmatched-robin-hood-vs-bigfoot_Official-Rules.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 25292,
+      "fetchedAt": "2026-08-11T21:10:12Z",
+      "name": "Merchants & Marauders",
+      "pageCount": 12,
+      "rank": 428,
+      "sha256": "1b81d80fb66c9745390a9fee483415ede9ea3c8e9bfd72a52c9f9f692a86f0ee",
+      "url": "https://cdn.1j1ju.com/medias/41/73/0e-merchants-marauders-seas-of-glory-rulebook.pdf",
+      "yearPublished": 2010
+    },
+    {
+      "bggID": 219513,
+      "fetchedAt": "2026-08-11T21:10:24Z",
+      "name": "B\u00e4renpark",
+      "pageCount": 6,
+      "rank": 429,
+      "sha256": "f07a9face2298ea0306a637802861c08719de005718cb5dae6343cbf55adcd53",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/barenpark_Official-Rules.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 334986,
+      "fetchedAt": "2026-08-11T21:10:36Z",
+      "name": "Daybreak",
+      "pageCount": 4,
+      "rank": 430,
+      "sha256": "88a3d07cf1abccd2a3eb07ddbba36bde8f9a234ec078d1508b215653c9719cab",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/daybreak_Official-Rules.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 172818,
+      "fetchedAt": "2026-08-11T21:10:49Z",
+      "name": "Above and Below",
+      "pageCount": 16,
+      "rank": 431,
+      "sha256": "ca5985a8d87091f1fdcbbb309e61fccf5e6c173b0a07532c9733e646ccbaf0db",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/above-and-below_Official-Rules.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 434367,
+      "fetchedAt": "2026-08-11T21:11:05Z",
+      "name": "Nippon: Zaibatsu",
+      "pageCount": 12,
+      "rank": 432,
+      "sha256": "0949f31e089747e1d91bfb6631014e43b016d3720fd158327e195c695a6d22a5",
+      "url": "https://cdn.1j1ju.com/medias/fb/82/20-nippon-rulebook.pdf",
+      "yearPublished": 2026
+    },
+    {
+      "bggID": 193037,
+      "fetchedAt": "2026-08-11T21:11:43Z",
+      "name": "Dead of Winter: The Long Night",
+      "pageCount": 24,
+      "rank": 433,
+      "sha256": "dc9002541e8cd7e7273a7ae2d00320fa9b021fd9e77e7e9a0d482999360190e6",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/dead-of-winter-the-long-night_Official-Rules.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 297030,
+      "fetchedAt": "2026-08-11T21:12:00Z",
+      "name": "Tekhenu: Obelisk of the Sun",
+      "pageCount": 32,
+      "rank": 434,
+      "sha256": "9cee945e4ce21dcf69f813e069cc6e6266097650d416d1e239f12aa7ec50e7bc",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/tekhenu-obelisk-of-the-sun_Official-Rules.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 39856,
+      "fetchedAt": "2026-08-11T21:12:10Z",
+      "name": "Dixit",
+      "pageCount": 2,
+      "rank": 435,
+      "sha256": "cf7a3539458016d82d4b8c7b381cca7c155c91ac7a84cfbcd6ca9a8802337f5a",
+      "url": "https://www.playiro.com/api/pdf/dixit-rules-1777377248864.pdf",
+      "yearPublished": 2008
+    },
+    {
+      "bggID": 372,
+      "fetchedAt": "2026-08-11T21:12:46Z",
+      "name": "Schotten Totten",
+      "pageCount": 4,
+      "rank": 436,
+      "sha256": "5897959760b21f0234f3d70efb9cfe17c484051515e16975705325b4c8d2ce5f",
+      "url": "https://eldrbarry.net/hatr/games/Schotten.pdf",
+      "yearPublished": 1999
+    },
+    {
+      "bggID": 77130,
+      "fetchedAt": "2026-08-11T21:17:52Z",
+      "name": "Sid Meier's Civilization: The Board Game",
+      "pageCount": 32,
+      "rank": 437,
+      "sha256": "8c340d91f4dfc3d4da58c233c522608984e90c11e42c428b66cdd18ae0528baa",
+      "url": "https://archive.org/download/civilization-the-boardgame-rules/Civilization%20The%20Boardgame%20Rules_text.pdf",
+      "yearPublished": 2010
+    },
+    {
+      "bggID": 40354,
+      "fetchedAt": "2026-08-11T21:18:04Z",
+      "name": "Maria",
+      "pageCount": 13,
+      "rank": 438,
+      "sha256": "d69a3dbaae77f9f4a43499511f2425dd8b1b3ccb97be39b6859f0793991c346e",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/maria_Official-Rules.pdf",
+      "yearPublished": 2009
+    },
+    {
+      "bggID": 176920,
+      "fetchedAt": "2026-08-11T21:18:19Z",
+      "name": "Mission: Red Planet (Second/Third Edition)",
+      "pageCount": 8,
+      "rank": 439,
+      "sha256": "c0b21ded73fd3f0456473a49e8af11e77625bd90db790d223599601530de7064",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/mission-red-planet-second-third-edition_Official-Rules.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 128271,
+      "fetchedAt": "2026-08-11T21:18:31Z",
+      "name": "Ginkgopolis",
+      "pageCount": 8,
+      "rank": 440,
+      "sha256": "006346245e55e91f3221159c792f2c2b0f1e513e1607ac8150bdf465380d350b",
+      "url": "https://cdn.1j1ju.com/medias/69/7f/98-ginkgopolis-rulebook.pdf",
+      "yearPublished": 2012
+    },
+    {
+      "bggID": 140934,
+      "fetchedAt": "2026-08-11T21:18:43Z",
+      "name": "Arboretum",
+      "pageCount": 2,
+      "rank": 441,
+      "sha256": "e0913294996e7d0095e97eecd48a809cd5a2acdbc8b092b09518a50564010d7b",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/arboretum_Official-Rules.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 59959,
+      "fetchedAt": "2026-08-11T21:18:57Z",
+      "name": "Letters from Whitechapel",
+      "pageCount": 24,
+      "rank": 442,
+      "sha256": "675190c93d983dda2241a3b225b06f6e3619227596f63b772f282103a872bcc0",
+      "url": "https://www.fantasyflightgames.com/ffg_content/letters-from-whitechapel/LFH_rules_letter_EN%20low%20res.pdf",
+      "yearPublished": 2011
+    },
+    {
+      "bggID": 351040,
+      "fetchedAt": "2026-08-11T21:19:26Z",
+      "name": "Ready Set Bet",
+      "pageCount": 8,
+      "rank": 443,
+      "sha256": "638321adc9990e8b4e6ede6942e87c90cd042c672a763cb359cd18d05b8a03ad",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/ready-set-bet_Official-Rules.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 70919,
+      "fetchedAt": "2026-08-11T21:19:39Z",
+      "name": "Takenoko",
+      "pageCount": 8,
+      "rank": 444,
+      "sha256": "ad0d4ca54432f634ed53f7ee5ebd8c4a020354b0ca994826f1de769e002de53e",
+      "url": "https://www.boardgamecapital.com/game_rules/takenoko.pdf",
+      "yearPublished": 2011
+    },
+    {
+      "bggID": 155987,
+      "fetchedAt": "2026-08-11T21:20:00Z",
+      "name": "Abyss",
+      "pageCount": 12,
+      "rank": 445,
+      "sha256": "7e2964204f87b301139b209a646b8f6d7d167aa8dd69f4d8a231145f342e6f7b",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/abyss_Official-Rules.pdf",
+      "yearPublished": 2014
+    },
+    {
+      "bggID": 45315,
+      "fetchedAt": "2026-08-11T21:20:18Z",
+      "name": "Dungeon Lords",
+      "pageCount": 24,
+      "rank": 446,
+      "sha256": "45c6bbff1f8ce52d748c75655b8fe6a00f016d47a72b06d7e726c8237fb51600",
+      "url": "https://cdn.1j1ju.com/medias/06/47/71-dungeon-lords-rulebook.pdf",
+      "yearPublished": 2009
+    },
+    {
+      "bggID": 334590,
+      "fetchedAt": "2026-08-11T21:20:29Z",
+      "name": "For Northwood! A Solo Trick-Taking Game",
+      "pageCount": 16,
+      "rank": 447,
+      "sha256": "8a5a8202eed08d3f0fd2d6d3b11459415138271880ac254be1ea5a9d91ac762e",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/for-northwood-a-solo-trick-taking-game_Official-Rules.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 13122,
+      "fetchedAt": "2026-08-11T21:21:07Z",
+      "name": "Antiquity",
+      "pageCount": 51,
+      "rank": 448,
+      "sha256": "7e731d694ed40a340f0199ea63e684b09f920aa1a2563f0ef12c5d7dcf139d51",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/antiquity_Official-Rules.pdf",
+      "yearPublished": 2004
+    },
+    {
+      "bggID": 8217,
+      "fetchedAt": "2026-08-11T21:21:37Z",
+      "name": "San Juan",
+      "pageCount": 16,
+      "rank": 450,
+      "sha256": "60d24d790fbcd578507bd1406dd16e06baaf438a170276b3ccd70c2003bf2e6b",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/san-juan-second-edition_Official-Rules.pdf",
+      "yearPublished": 2004
+    },
+    {
+      "bggID": 319910,
+      "fetchedAt": "2026-08-11T21:21:55Z",
+      "name": "Pagan: Fate of Roanoke",
+      "pageCount": 36,
+      "rank": 451,
+      "sha256": "38a50d1ca156000fc8aaf3af8c69a3f13e9351a0f1d0cd33201339380a03321e",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/pagan-fate-of-roanoke_Official-Rules.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 552,
+      "fetchedAt": "2026-08-11T21:22:09Z",
+      "name": "Bus",
+      "pageCount": 1,
+      "rank": 452,
+      "sha256": "bd04212cfa2afbba4ba913d781b62f1a078b786f1a725550a80205db9a9f0db9",
+      "url": "https://s3.amazonaws.com/scschoolfiles/1699/bus_rules_english.pdf",
+      "yearPublished": 1999
+    },
+    {
+      "bggID": 318182,
+      "fetchedAt": "2026-08-11T21:22:23Z",
+      "name": "Imperium: Legends",
+      "pageCount": 13,
+      "rank": 453,
+      "sha256": "dc523a79c5bf8d077be5aec2abd32e0bfbcbbf769f00266cb322e11dd818a8f0",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/imperium-legends_Official-Rules.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 90137,
+      "fetchedAt": "2026-08-11T21:22:39Z",
+      "name": "Blood Bowl: Team Manager \u2013 The Card Game",
+      "pageCount": 20,
+      "rank": 454,
+      "sha256": "63097bd062bb2d6141f2ab18971aa7b267434c849b3f4c82f11b670dc726b375",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/blood-bowl-team-manager-the-card-game_Official-Rules.pdf",
+      "yearPublished": 2011
+    },
+    {
+      "bggID": 246684,
+      "fetchedAt": "2026-08-11T21:23:21Z",
+      "name": "Smartphone Inc.",
+      "pageCount": 13,
+      "rank": 455,
+      "sha256": "e70a33ec0e3ddc450e27985ac38f55a0d2cf7cd48107f68a878d5063655238b8",
+      "url": "https://bghub.org/r/smartphoneinc.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 181304,
+      "fetchedAt": "2026-08-11T21:23:33Z",
+      "name": "Mysterium",
+      "pageCount": 12,
+      "rank": 456,
+      "sha256": "f1003cd28452a05c489f9ab9d23ec0823991b412500cef68ec894d814083f328",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/02/37-mysterium-rulebook.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 303057,
+      "fetchedAt": "2026-08-11T21:24:15Z",
+      "name": "Pan Am",
+      "pageCount": 7,
+      "rank": 457,
+      "sha256": "eb28e1bb38db188726941478308d9567b1f940027da2a9eee9c56f05891a2150",
+      "url": "https://www.orderofgamers.com/downloads/PanAm_v1.1.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 245934,
+      "fetchedAt": "2026-08-11T21:24:31Z",
+      "name": "Carpe Diem",
+      "pageCount": 12,
+      "rank": 458,
+      "sha256": "1d113dbd78a17d1c12dd12219e0264d06bfe6fcf97377ec19f1eb8733d86d9f5",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/carpe-diem_Official-Rules.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 199042,
+      "fetchedAt": "2026-08-11T21:24:44Z",
+      "name": "Harry Potter: Hogwarts Battle",
+      "pageCount": 15,
+      "rank": 459,
+      "sha256": "a7158a4b8f5bf166e044b532ae6e7915d94976a2c47bf38dfe7e81abe310d240",
+      "url": "https://cdn.1j1ju.com/medias/59/d8/64-harry-potter-hogwarts-battle-rulebook.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 315767,
+      "fetchedAt": "2026-08-11T21:24:55Z",
+      "name": "Cartographers Heroes",
+      "pageCount": 16,
+      "rank": 460,
+      "sha256": "1dd97780b3db20471d346de4b169f9db1157190568ced8be0574334bfa34cbeb",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/cartographers-heroes_Official-Rules.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 195539,
+      "fetchedAt": "2026-08-11T21:25:10Z",
+      "name": "The Godfather: Corleone's Empire",
+      "pageCount": 28,
+      "rank": 461,
+      "sha256": "4236f4033dfe2ec2f54c8089bc76f305f27f91a7d3b660ec1e8b8c3f8b015605",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/the-godfather-corleones-empire_Official-Rules.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 171,
+      "fetchedAt": "2026-08-11T21:25:23Z",
+      "name": "Chess",
+      "pageCount": 17,
+      "rank": 462,
+      "sha256": "2735be09203b4af2d2e09f0d2304e7d4d5a56e7e376ab6a4cfa8b80817f1fa10",
+      "url": "https://scoutresources.org.uk/downloads/ideabase_chessrules.pdf",
+      "yearPublished": 1475
+    },
+    {
+      "bggID": 146439,
+      "fetchedAt": "2026-08-11T21:25:46Z",
+      "name": "BattleLore: Second Edition",
+      "pageCount": 20,
+      "rank": 463,
+      "sha256": "709de3c3168c770a925acb8c0a02b2cafc06841289b9e651683bf3c439310862",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/battlelore-second-edition_Official-Rules.pdf",
+      "yearPublished": 2013
+    },
+    {
+      "bggID": 342900,
+      "fetchedAt": "2026-08-11T21:26:19Z",
+      "name": "Earthborne Rangers",
+      "pageCount": 48,
+      "rank": 464,
+      "sha256": "7738ec6fd2dab30baa53cebc461e179746442650d1f0d12537f481495b7dfc69",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/earthborne-rangers_Official-Rules.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 119890,
+      "fetchedAt": "2026-08-11T21:26:31Z",
+      "name": "Agricola: All Creatures Big and Small",
+      "pageCount": 8,
+      "rank": 465,
+      "sha256": "a225b920d6dbd4b4c93552acb3a50b712667d448e53045d3d24f8b0c6e5ae55f",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/agricola-all-creatures-big-and-small_Official-Rules.pdf",
+      "yearPublished": 2012
+    },
+    {
+      "bggID": 37046,
+      "fetchedAt": "2026-08-11T21:26:42Z",
+      "name": "Ghost Stories",
+      "pageCount": 12,
+      "rank": 466,
+      "sha256": "a40a9a7d499f65c6b1bcd71c3292239e41705b3a61b6eec131ed7cb5291eb5e1",
+      "url": "https://cdn.1j1ju.com/medias/38/e1/af-ghost-stories-black-secret-rulebook.pdf",
+      "yearPublished": 2008
+    },
+    {
+      "bggID": 41114,
+      "fetchedAt": "2026-08-11T21:26:52Z",
+      "name": "The Resistance",
+      "pageCount": 2,
+      "rank": 467,
+      "sha256": "d21d063b681a62ea5b3a7d6b8692fe9be7dc06a44cffe5eb994796fa769a4b3d",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/04/43-the-resistance-rulebook.pdf",
+      "yearPublished": 2009
+    },
+    {
+      "bggID": 386368,
+      "fetchedAt": "2026-08-11T21:27:23Z",
+      "name": "Ezra and Nehemiah",
+      "pageCount": 40,
+      "rank": 468,
+      "sha256": "0de4a83d350ee22bd7d81f70720d938a0df2d85719bd26bfa521b0fcdcf4099a",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/ezra-and-nehemiah_Official-Rules.pdf",
+      "yearPublished": 2024
+    },
+    {
+      "bggID": 368305,
+      "fetchedAt": "2026-08-11T21:28:40Z",
+      "name": "Life of the Amazonia",
+      "pageCount": 28,
+      "rank": 469,
+      "sha256": "33c6fce45f3ab883f3948eadf50c32fbaf37cd0069d9c7facb41b537b53e37c0",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/life-of-the-amazonia_Official-Rules.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 269210,
+      "fetchedAt": "2026-08-11T21:28:56Z",
+      "name": "Twice as Clever!",
+      "pageCount": 8,
+      "rank": 470,
+      "sha256": "2c7972f42705014d1dee8e1618f47fdf641c872fb479e8ea5dde22cf4e67aff0",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/twice-as-clever_Official-Rules.pdf",
+      "yearPublished": 2019
+    },
+    {
+      "bggID": 284742,
+      "fetchedAt": "2026-08-11T21:29:11Z",
+      "name": "Honey Buzz",
+      "pageCount": 9,
+      "rank": 471,
+      "sha256": "d5e1338d66c64ad13a8d18389965a05fe84e870a3c5495b2261cf6443cb17b65",
+      "url": "https://cdn.1j1ju.com/medias/75/c5/89-honey-buzz-rulebook.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 25554,
+      "fetchedAt": "2026-08-11T21:29:23Z",
+      "name": "Notre Dame",
+      "pageCount": 12,
+      "rank": 472,
+      "sha256": "60d1192a2af258d02d2c91180bac7e3e07ae3c46701e744eeebd99f6b71fe6f1",
+      "url": "https://cdn.1j1ju.com/medias/e7/73/16-notre-dame-10th-anniversary-rulebook.pdf",
+      "yearPublished": 2007
+    },
+    {
+      "bggID": 290484,
+      "fetchedAt": "2026-08-11T21:30:37Z",
+      "name": "Unsettled",
+      "pageCount": 48,
+      "rank": 473,
+      "sha256": "2cc105d5430e176b2bb45265809c5adf0ea7f7e3dcde1b3546a3f66ab4f47a59",
+      "url": "https://gamers-hq.de/media/pdf/g0/91/9d/Unsettled_Rulebook.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 24480,
+      "fetchedAt": "2026-08-11T21:31:03Z",
+      "name": "The Pillars of the Earth",
+      "pageCount": 8,
+      "rank": 474,
+      "sha256": "eece2993d2560f1e63a257485d5207d654c4b9a8fec28c79d72dd4419944fbef",
+      "url": "https://cdn.1j1ju.com/medias/c4/79/3f-the-pillars-of-the-earth-rulebook.pdf",
+      "yearPublished": 2006
+    },
+    {
+      "bggID": 335764,
+      "fetchedAt": "2026-08-11T21:31:48Z",
+      "name": "Unmatched: Battle of Legends, Volume Two",
+      "pageCount": 11,
+      "rank": 475,
+      "sha256": "8341dcea289a3bb60983be420ea47bd0e886301d5f321b6b858e4a1b5437305a",
+      "url": "https://restorationgames.com/wp-content/uploads/2021/11/UM-Battle_of_Legends_vol2_Rules-two-page.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 367498,
+      "fetchedAt": "2026-08-11T21:32:15Z",
+      "name": "Horizons of Spirit Island",
+      "pageCount": 36,
+      "rank": 476,
+      "sha256": "ef5e9d64a23b64672ef75638210c7d471ff34c2441630c22224e442585a27e47",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/horizons-of-spirit-island_Official-Rules.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 206480,
+      "fetchedAt": "2026-08-11T21:32:28Z",
+      "name": "Imperial Struggle",
+      "pageCount": 20,
+      "rank": 477,
+      "sha256": "c952d92ddd82fd6e80186202e241696e02338e009b6d95113b40a018a8958984",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/imperial-struggle_Official-Rules.pdf",
+      "yearPublished": 2020
+    },
+    {
+      "bggID": 318243,
+      "fetchedAt": "2026-08-11T21:32:52Z",
+      "name": "Hitster",
+      "pageCount": 2,
+      "rank": 479,
+      "sha256": "5d78b3b992bb156672d204e5376a90838169938c51c81ccf7467f619ae7946aa",
+      "url": "https://how-to-play.s3.us-east-2.amazonaws.com/318243/rules/318243_rules.pdf",
+      "yearPublished": 2022
+    },
+    {
+      "bggID": 385610,
+      "fetchedAt": "2026-08-11T21:33:11Z",
+      "name": "Kutn\u00e1 Hora: The City of Silver",
+      "pageCount": 20,
+      "rank": 480,
+      "sha256": "63a1ec150dc1d01c1c7027a628d44e5f9e9472de08f67921bfc1b71992a65bbf",
+      "url": "https://filemanager.czechgames.com/storage/files/kutna-hora-the-city-of-silver/rules/kutna-hora-rules-en.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 244711,
+      "fetchedAt": "2026-08-11T21:33:26Z",
+      "name": "Newton",
+      "pageCount": 16,
+      "rank": 481,
+      "sha256": "033ed18dc55edf39230510a804df75d4198d4bf63db8bcb7a33b14e8c966ede3",
+      "url": "https://cdn.1j1ju.com/medias/4f/0e/7b-newton-rulebook.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 260428,
+      "fetchedAt": "2026-08-11T21:33:37Z",
+      "name": "Fall of Rome",
+      "pageCount": 16,
+      "rank": 482,
+      "sha256": "88a4b94c1003c9044082279638910422f21af2b9ea496dc32e5ca20d86a5518e",
+      "url": "http://fallofromegame.com/rules/Tactics/PDF/Tactics.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 177478,
+      "fetchedAt": "2026-08-11T21:33:57Z",
+      "name": "IKI",
+      "pageCount": 16,
+      "rank": 483,
+      "sha256": "02cdbb557579f52b306417b9ea5557c3ceeb1243a44458d2798617b61b8b1b12",
+      "url": "https://cdn.1j1ju.com/medias/c5/3c/20-iki-rulebook.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 365258,
+      "fetchedAt": "2026-08-11T21:34:27Z",
+      "name": "World Wonders",
+      "pageCount": 40,
+      "rank": 484,
+      "sha256": "50a59bf026a45a0d7a4fc8be7609c00d222021e702b0432f24512ca05b992cab",
+      "url": "https://www.wondersccg.com/wp-content/uploads/2026/03/Wonders-Comp-Rules-v1.3.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 352515,
+      "fetchedAt": "2026-08-11T21:34:40Z",
+      "name": "Trio",
+      "pageCount": 2,
+      "rank": 485,
+      "sha256": "1cac9d82f86266da756345ca64be6a37bbffbe179491396496c2dc511ac41c2d",
+      "url": "https://media-api.bandofcapes.com/file_upload/regle_trio_0722_EN_v3_b7505a7c.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 163745,
+      "fetchedAt": "2026-08-11T21:34:52Z",
+      "name": "Star Wars: Armada",
+      "pageCount": 16,
+      "rank": 486,
+      "sha256": "57fb2841ee40aca46f6b0ff9a99a0a3ac485f556729601797fb1312bed099265",
+      "url": "https://cdn.1j1ju.com/medias/10/ee/c8-star-wars-armada-rules-reference.pdf",
+      "yearPublished": 2015
+    },
+    {
+      "bggID": 367041,
+      "fetchedAt": "2026-08-11T21:35:14Z",
+      "name": "Scholars of the South Tigris",
+      "pageCount": 28,
+      "rank": 487,
+      "sha256": "1c81b1bc4710ef241c27a9250eec4d6b953d30500387755c6fb58c957e77a2e9",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/scholars-of-the-south-tigris_Official-Rules.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 234487,
+      "fetchedAt": "2026-08-11T21:35:29Z",
+      "name": "Altiplano",
+      "pageCount": 8,
+      "rank": 488,
+      "sha256": "b9c5429b322ef42e95db6909f3541843def8c61023e576191c66ee38162f1c15",
+      "url": "https://cdn.1j1ju.com/medias/a3/a3/14-altiplano-the-traveler-rulebook.pdf",
+      "yearPublished": 2017
+    },
+    {
+      "bggID": 15987,
+      "fetchedAt": "2026-08-11T21:35:49Z",
+      "name": "Arkham Horror",
+      "pageCount": 16,
+      "rank": 489,
+      "sha256": "cc3b3f15ee7e34793e9e03c70089444120f982624a44970661f1a85babd7f936",
+      "url": "https://cdn.1j1ju.com/medias/69/07/f6-arkham-horror-the-card-game-rulebook.pdf",
+      "yearPublished": 2005
+    },
+    {
+      "bggID": 250458,
+      "fetchedAt": "2026-08-11T21:36:05Z",
+      "name": "G\u00f9g\u014dng",
+      "pageCount": 20,
+      "rank": 490,
+      "sha256": "b52b529f5bc236d7228a1d89f04ed0c8ad4845c04a5f7bbd9dc4a706791d2e45",
+      "url": "https://cdn.1j1ju.com/medias/da/01/ab-gugong-rulebook.pdf",
+      "yearPublished": 2018
+    },
+    {
+      "bggID": 39683,
+      "fetchedAt": "2026-08-11T21:36:16Z",
+      "name": "At the Gates of Loyang",
+      "pageCount": 1,
+      "rank": 491,
+      "sha256": "6ee2d0bc50af5f4332671bad822a0e8d1d6ebc47ec6f1badecc42923c0fdfcca",
+      "url": "https://how-to-play.s3.us-east-2.amazonaws.com/39683/rules/39683_rules.pdf",
+      "yearPublished": 2009
+    },
+    {
+      "bggID": 9217,
+      "fetchedAt": "2026-08-11T21:36:35Z",
+      "name": "Saint Petersburg",
+      "pageCount": 20,
+      "rank": 492,
+      "sha256": "97b1d00c9466336241749cdae518e0d1905006bbd64a3c025f3dd2f40a6386d6",
+      "url": "https://cdn.1j1ju.com/medias/d2/2d/56-saint-petersbourg-rulebook.pdf",
+      "yearPublished": 2004
+    },
+    {
+      "bggID": 322708,
+      "fetchedAt": "2026-08-11T21:36:55Z",
+      "name": "Descent: Legends of the Dark",
+      "pageCount": 32,
+      "rank": 493,
+      "sha256": "be37221ba6ee03f44e24d8f4b9c3925af250762cbac55723f1b753f25ecb7fd8",
+      "url": "https://cdn.1j1ju.com/medias/c7/8f/84-descent-legends-of-the-dark-rulebook.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 379629,
+      "fetchedAt": "2026-08-11T21:37:07Z",
+      "name": "Knarr",
+      "pageCount": 43,
+      "rank": 494,
+      "sha256": "7b2112910620ffcf546b260f48fad500d0b66d9fa094076f572957336b08bace",
+      "url": "https://knarr.us/wp-content/uploads/2024/08/2024-Knarr-Class-Rules.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 192458,
+      "fetchedAt": "2026-08-11T21:37:20Z",
+      "name": "51st State: Master Set",
+      "pageCount": 12,
+      "rank": 495,
+      "sha256": "a887f7514e0399d51d5c7b9d709e91797df430fe24f6b246bc4680286d88794c",
+      "url": "https://cdn.1j1ju.com/medias/cd/79/a3-51st-state-rulebook.pdf",
+      "yearPublished": 2016
+    },
+    {
+      "bggID": 381297,
+      "fetchedAt": "2026-08-11T21:37:30Z",
+      "name": "Unmatched Adventures: Tales to Amaze",
+      "pageCount": 16,
+      "rank": 496,
+      "sha256": "53ecc4328abd481c9f656d7e5b91b9ff541b882268abff101d27ae6741b88674",
+      "url": "https://officialgamerules.org/wp-content/uploads/2025/05/unmatched-tales-to-amaze-rules.pdf",
+      "yearPublished": 2023
+    },
+    {
+      "bggID": 343905,
+      "fetchedAt": "2026-08-11T21:37:47Z",
+      "name": "Boonlake",
+      "pageCount": 24,
+      "rank": 497,
+      "sha256": "7ad9040d0dfb1065f61fe6b4208b49a97623f5171d2701b32c4a4d8c02cd33e1",
+      "url": "https://cdn.1j1ju.com/medias/2e/7f/07-boonlake-rulebook.pdf",
+      "yearPublished": 2021
+    },
+    {
+      "bggID": 92415,
+      "fetchedAt": "2026-08-11T21:39:01Z",
+      "name": "Skull",
+      "pageCount": 4,
+      "rank": 498,
+      "sha256": "e7fa2b3e1af215347867ea5c6289abd7c885956a30ec617355b905f10da597b7",
+      "url": "http://www.skull-and-roses.com/pdf/Skull_rules_Us.pdf",
+      "yearPublished": 2011
+    },
+    {
+      "bggID": 234,
+      "fetchedAt": "2026-08-11T21:39:12Z",
+      "name": "Hannibal: Rome vs. Carthage",
+      "pageCount": 31,
+      "rank": 499,
+      "sha256": "8c4d40710d8e8369b91f21138b03d5e9cf3b3879b6a3389bd28a2017ba009564",
+      "url": "https://board-game-rules.com/wp-content/uploads/2025/01/hannibal-rome-vs-carthage_Official-Rules.pdf",
+      "yearPublished": 1996
+    },
+    {
+      "bggID": 286751,
+      "fetchedAt": "2026-08-11T21:39:46Z",
+      "name": "Zombicide: 2nd Edition",
+      "pageCount": 68,
+      "rank": 500,
+      "sha256": "2a6dcd7c16e8a9c5929962452b59cc7fba087be5400eb32ee7f02a6fa74ea501",
+      "url": "https://gallu.com.ua/content/files/rules-zombicide-2nd-edition-ua-in-english-35851673.pdf",
+      "yearPublished": 2021
     }
   ],
-  "unresolved": [],
-  "updatedAt": "2026-08-11T13:53:05Z",
+  "unresolved": [
+    175640,
+    308765,
+    128882,
+    381248,
+    224037,
+    232832,
+    221194,
+    270633,
+    2653,
+    136888,
+    163967,
+    187617,
+    247367,
+    345584,
+    357563,
+    425549,
+    96848
+  ],
+  "updatedAt": "2026-08-11T21:39:46Z",
   "version": 1
 }

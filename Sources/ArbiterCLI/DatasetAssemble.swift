@@ -226,7 +226,9 @@ struct DatasetAssemble: AsyncParsableCommand {
                 fileData.append(try encoder.encode(row))
                 fileData.append(Data("\n".utf8))
             }
-            try fileData.write(to: rowsDirectory.appendingPathComponent("\(authored.bggID).jsonl"))
+            // "-authored" suffix so curated teaching rows coexist with (never
+            // overwrite) machine-generated ruling rows for the same game.
+            try fileData.write(to: rowsDirectory.appendingPathComponent("\(authored.bggID)-authored.jsonl"))
             totalRows += rows.count
             totalRejected += rejected.count
 
