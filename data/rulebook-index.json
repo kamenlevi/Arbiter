@@ -101,16 +101,6 @@
       "yearPublished": 2016
     },
     {
-      "bggID": 162886,
-      "fetchedAt": "2026-08-11T13:46:59Z",
-      "name": "Spirit Island",
-      "pageCount": 24,
-      "rank": 11,
-      "sha256": "a09baddf9756fdc2cf71dd19e98008e29024df9b20ff192da8a0923ced5212b1",
-      "url": "https://meepletron-storage.s3.us-east-2.amazonaws.com/resources/spirit_island-branch-and-claw-rulebook.pdf",
-      "yearPublished": 2017
-    },
-    {
       "bggID": 291457,
       "fetchedAt": "2026-08-11T13:47:17Z",
       "name": "Gloomhaven: Jaws of the Lion",
@@ -4848,7 +4838,8 @@
     345584,
     357563,
     425549,
-    96848
+    96848,
+    162886
   ],
   "updatedAt": "2026-08-11T21:39:46Z",
   "version": 1
