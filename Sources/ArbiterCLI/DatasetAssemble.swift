@@ -89,6 +89,39 @@ struct DatasetAssemble: AsyncParsableCommand {
         abstract: "Verify authored Q&A files and assemble them into training rows."
     )
 
+    /// Wide-retrieval teaching context sized for the 4B student (~17k chars of
+    /// material): one chunk from each cited page first, then top BM25 hits.
+    static func studentTeachingMessage(question: String, game: Game, pages: [RulebookPage], citedPages: [Int]) -> String {
+        let index = TextIndex(pages: pages)
+        var chunks: [TextChunk] = []
+        for page in citedPages.sorted() {
+            if let chunk = index.chunks.first(where: { $0.pageNumber == page }) {
+                chunks.append(chunk)
+            }
+        }
+        for hit in index.search(question, topK: 20) where chunks.count < 14 {
+            if !chunks.contains(where: { $0.pageNumber == hit.pageNumber && $0.text == hit.text }) {
+                chunks.append(hit)
+            }
+        }
+        let ordered = chunks.prefix(14).sorted { $0.pageNumber < $1.pageNumber }
+
+        var material = ""
+        for chunk in ordered {
+            material += "=== \(chunk.documentName) — page \(chunk.pageNumber) ===\n\(chunk.text)\n\n"
+        }
+        return """
+        Game: \(game.displayName)
+
+        Complete rulebook text (most relevant sections):
+        \(material)
+
+        Request: \(question)
+
+        Reminder: answer the request directly at the depth asked, use this game's actual terms and numbers, and cite pages inline as [p. N] (the page numbers from the === headers above) after the claims they support.
+        """
+    }
+
     struct AuthoredQuote: Codable {
         var page: Int
         var quote: String
@@ -212,7 +245,12 @@ struct DatasetAssemble: AsyncParsableCommand {
                     rejected.append("\(teaching.question) — teaching gates failed (length \(teaching.answer.count), cited \(cited.count), invalid \(invalid))")
                     continue
                 }
-                let (userMessage, _) = Oracle.teachingUserMessage(question: teaching.question, game: game, pages: pages)
+                // Student-sized context: full rulebooks blow the 4B's training
+                // sequence budget, so teaching rows train on wide retrieval —
+                // top-ranked chunks PLUS one chunk from every cited page, so the
+                // answer never references material outside its own context.
+                let userMessage = Self.studentTeachingMessage(question: teaching.question, game: game,
+                                                              pages: pages, citedPages: cited)
                 rows.append(.init(messages: [
                     .init(role: "system", content: Oracle.teachingSystemPromptPublic),
                     .init(role: "user", content: userMessage),

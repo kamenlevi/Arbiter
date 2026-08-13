@@ -9,31 +9,32 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-DATA="${1:-$HOME/.arbiter/dataset}"
+DATA="${1:-$HOME/.arbiter/dataset-compact}"
 MODEL="${2:-mlx-community/Qwen3.5-4B-MLX-4bit}"
 [ -f "$DATA/train.jsonl" ] || { echo "No train.jsonl in $DATA — run 'arbiter dataset-build' first."; exit 1; }
 [ -x .venv/bin/python ] || { echo "Run Scripts/finetune/setup.sh first."; exit 1; }
 
 ROWS=$(wc -l < "$DATA/train.jsonl" | tr -d ' ')
 # ~3 epochs over the dataset with batch 1 (teaching rows are long).
-ITERS=$(( ROWS * 3 ))
+ITERS=$(( ROWS * 3 / 4 ))
 [ "$ITERS" -lt 200 ] && ITERS=200
 
 echo "Training on $ROWS rows for $ITERS iterations (base: $MODEL)"
 # --mask-prompt: learn only the assistant's answer, not the rulebook excerpts.
 # --max-seq-length 20480: teaching rows carry whole rulebooks; 8k would
 #   silently drop them and train a rulings-only model.
-caffeinate -is .venv/bin/python -m mlx_lm lora \
+caffeinate -is .venv/bin/python train_driver.py \
   --model "$MODEL" \
   --train \
   --data "$DATA" \
   --adapter-path adapters \
-  --batch-size 1 \
-  --num-layers 16 \
+  --batch-size 4 \
+  --num-layers 8 \
   --iters "$ITERS" \
   --steps-per-eval 200 \
   --save-every 200 \
-  --max-seq-length 20480 \
+  --max-seq-length 2048 \
+  --val-batches 10 \
   --mask-prompt \
   --grad-checkpoint
 
