@@ -1,38 +1,40 @@
-// Arbiter for the browser. The model runs on this device via WebGPU; the
-// rulebook never leaves it; and every citation is verified against the book
-// before it reaches the screen.
+// Arbiter for the browser. Same shape as the macOS app — games on the left,
+// answers in the middle, the cited rulebook page on the right — except the
+// model runs on this device and nothing is ever uploaded.
 
 import { TextIndex } from "./lib/retrieval.js";
-import { locateQuote } from "./lib/verify.js";
 import {
   RULING_SCHEMA, RULING_SYSTEM_PROMPT, TEACHING_SYSTEM_PROMPT, buildRulingMessage,
   buildTeachingMessage, classify, extractCitedPages, materialBudget,
   parseJSONObject, stripThinking, verifyRuling,
 } from "./lib/oracle.js";
-import {
-  extractPages, loadCuratedIndex, renderPage, storage, suggestGames,
-} from "./lib/rulebook.js";
+import { extractPages, loadCuratedIndex, storage, suggestGames } from "./lib/rulebook.js";
+import { renderPageWithHighlight } from "./lib/pageview.js";
 import {
   Brain, DEFAULT_MODEL, approximateSizeMB, availableModels, isSecure,
   isSupported, resolveModel,
 } from "./lib/llm.js";
 
 const $ = (id) => document.getElementById(id);
-
-function warn(message) {
-  const banner = $("warning");
-  banner.textContent = message;
-  banner.hidden = false;
-}
 const brain = new Brain();
-const state = { games: [], current: null, catalog: [], busy: false };
-
-// ---------------------------------------------------------------- rendering
+const state = {
+  games: [], current: null, catalog: [], busy: false,
+  page: { number: null, quote: null, zoom: 1 }, pending: null,
+};
 
 const escapeHTML = (text) =>
-  text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-/** Just enough markdown for teaching answers: headings, lists, bold, code. */
+function warn(message) {
+  $("warning").textContent = message;
+  $("warning").hidden = false;
+}
+
+const narrow = () => window.matchMedia("(max-width: 900px)").matches;
+const openModal = (id) => { const m = $(id); if (!m.open) m.showModal(); };
+
+// ---------------------------------------------------------------- answers
+
 function renderMarkdown(text) {
   const lines = escapeHTML(text).split("\n");
   let html = "";
@@ -88,16 +90,18 @@ function renderRuling(target, ruling) {
   for (const source of ruling.sources) {
     html += `<div class="source"><div class="meta">
         <button class="pagelink" data-page="${source.page}" data-quote="${escapeHTML(source.quote)}">Page ${source.page}</button>
-        <span class="badge ok">verified</span></div>
+        <span class="badge">verified</span></div>
       <p class="quote">“${escapeHTML(source.quote)}”</p></div>`;
   }
   if (ruling.notes) html += `<p class="notes">${escapeHTML(ruling.notes)}</p>`;
   target.innerHTML = html;
+  const first = ruling.sources[0];
+  if (first) showPage(first.page, first.quote, { quiet: true });
 }
 
 function renderTeaching(target, text, { streaming = false } = {}) {
-  const cited = extractCitedPages(text).filter((page) =>
-    state.current.pages.some((p) => p.page === page));
+  const cited = extractCitedPages(text)
+    .filter((page) => state.current.pages.some((p) => p.page === page));
   const chips = streaming || !cited.length ? "" :
     `<div class="pagechips">${cited.map((page) =>
       `<button class="pagelink" data-page="${page}">p. ${page}</button>`).join("")}</div>`;
@@ -106,12 +110,12 @@ function renderTeaching(target, text, { streaming = false } = {}) {
      <div class="answer">${renderMarkdown(text)}</div>${chips}`;
 }
 
-// ------------------------------------------------------------------- asking
+// ------------------------------------------------------------------ asking
 
 async function ask(question) {
   if (state.busy) return;
-  if (!state.current) { openSheet("gamesSheet"); return; }
-  if (!brain.ready) { openSheet("modelSheet"); return; }
+  if (!state.current) { toggleSidebar(true); return; }
+  if (!brain.ready) { openModal("modelSheet"); return; }
 
   state.busy = true;
   $("askButton").disabled = true;
@@ -119,12 +123,12 @@ async function ask(question) {
 
   try {
     const pages = state.current.pages;
-    const window = brain.contextWindow;
+    const window_ = brain.contextWindow;
     if (classify(question) === "teaching") {
-      const answerTokens = Math.min(1200, Math.floor(window * 0.32));
+      const answerTokens = Math.min(1200, Math.floor(window_ * 0.32));
       view.say("Reading the rulebook…");
       const { message } = buildTeachingMessage(question, state.current.name, pages,
-        materialBudget(window, TEACHING_SYSTEM_PROMPT, answerTokens));
+        materialBudget(window_, TEACHING_SYSTEM_PROMPT, answerTokens));
       let painted = 0;
       const answer = await brain.chat(TEACHING_SYSTEM_PROMPT, message, {
         maxTokens: answerTokens,
@@ -145,15 +149,14 @@ async function ask(question) {
         });
       } else {
         view.say("Checking the rules…");
-        const answerTokens = Math.min(600, Math.floor(window * 0.16));
+        const answerTokens = Math.min(600, Math.floor(window_ * 0.16));
         const message = buildRulingMessage(question, state.current.name, hits,
-          materialBudget(window, RULING_SYSTEM_PROMPT, answerTokens));
+          materialBudget(window_, RULING_SYSTEM_PROMPT, answerTokens));
         let raw = "";
         try {
           raw = await brain.chat(RULING_SYSTEM_PROMPT, message,
             { maxTokens: answerTokens, schema: RULING_SCHEMA });
         } catch (schemaError) {
-          // Older WebLLM builds (or unsupported models) reject response_format.
           console.warn("Constrained decoding unavailable, falling back:", schemaError);
           raw = await brain.chat(RULING_SYSTEM_PROMPT, message, { maxTokens: answerTokens });
         }
@@ -163,51 +166,55 @@ async function ask(question) {
     }
   } catch (error) {
     view.body.innerHTML = `<div class="verdict none">Something went wrong</div>
-      <p class="answer">${escapeHTML(error.message ?? String(error))}</p>`;
+      <p class="answer">${escapeHTML(error.message ?? error)}</p>`;
   } finally {
     state.busy = false;
     $("askButton").disabled = false;
   }
 }
 
-// ------------------------------------------------------------------- pages
+// ------------------------------------------------------------- page pane
 
-async function showPage(pageNumber, quote) {
-  const page = state.current.pages.find((p) => p.page === pageNumber);
-  if (!page) return;
-  $("pageTitle").textContent = `${state.current.name} — page ${pageNumber}`;
-
-  let html = escapeHTML(page.text);
-  if (quote) {
-    const span = locateQuote(quote, page.text);
-    if (span) {
-      html = `${escapeHTML(page.text.slice(0, span.start))}<mark>${
-        escapeHTML(page.text.slice(span.start, span.end))}</mark>${
-        escapeHTML(page.text.slice(span.end))}`;
-    }
-  }
-  $("pageText").innerHTML = html;
-  $("pageText").hidden = false;
-  $("pageCanvas").hidden = true;
-  $("showText").classList.add("active");
-  $("showScan").classList.remove("active");
-  openSheet("pageSheet");
-  $("pageSheet").querySelector("mark")?.scrollIntoView({ block: "center" });
-  $("showScan").onclick = async () => {
-    $("showScan").classList.add("active");
-    $("showText").classList.remove("active");
-    $("pageText").hidden = true;
-    $("pageCanvas").hidden = false;
-    const record = await storage.get(state.current.id);
-    if (record?.pdf) await renderPage(record.pdf, pageNumber, $("pageCanvas"), window.innerWidth - 32);
-  };
-  $("showText").onclick = () => {
-    $("showText").classList.add("active");
-    $("showScan").classList.remove("active");
-    $("pageText").hidden = false;
-    $("pageCanvas").hidden = true;
-  };
+async function showPage(pageNumber, quote, { quiet = false } = {}) {
+  if (!state.current) return;
+  state.page = { number: pageNumber, quote, zoom: state.page.zoom };
+  if (!quiet || !narrow()) await paintPage();
+  if (!quiet && narrow()) $("pagePane").classList.add("open");
 }
+
+async function paintPage() {
+  const { number, quote, zoom } = state.page;
+  if (!number) return;
+  const record = await storage.get(state.current.id);
+  if (!record?.pdf) return;
+
+  $("paneHint").hidden = true;
+  $("pageLabel").textContent = `${state.current.name} — page ${number}`;
+  const available = ($("pageScroll").clientWidth || 520) - 28;
+  try {
+    const boxes = await renderPageWithHighlight({
+      data: record.pdf, pageNumber: number, quote,
+      canvas: $("pageCanvas"), overlay: $("pageOverlay"), width: available, zoom,
+    });
+    if (boxes.length) {
+      const top = Math.min(...boxes.map((b) => b.top));
+      $("pageScroll").scrollTop = Math.max(0, top - 120);
+    }
+  } catch (error) {
+    console.warn("page render failed", error);
+    $("paneHint").textContent = "This page could not be rendered.";
+    $("paneHint").hidden = false;
+  }
+}
+
+const zoomBy = (factor) => {
+  state.page.zoom = Math.min(4, Math.max(0.5, state.page.zoom * factor));
+  paintPage();
+};
+$("zoomIn").onclick = () => zoomBy(1.25);
+$("zoomOut").onclick = () => zoomBy(0.8);
+$("zoomFit").onclick = () => { state.page.zoom = 1; paintPage(); };
+$("closePane").onclick = () => $("pagePane").classList.remove("open");
 
 document.addEventListener("click", (event) => {
   const link = event.target.closest(".pagelink");
@@ -217,20 +224,36 @@ document.addEventListener("click", (event) => {
 
 // -------------------------------------------------------------------- games
 
+function toggleSidebar(force) {
+  const open = force ?? !$("sidebar").classList.contains("open");
+  $("sidebar").classList.toggle("open", open);
+}
+
 function selectGame(game) {
   state.current = game;
   localStorage.setItem("arbiter.game", game.id);
-  $("currentGame").textContent = game.name;
-  $("gamesSheet").close();
+  $("currentGame").textContent = `${game.name} · ${game.pages.length} pages`;
+  for (const item of $("gameList").children) {
+    item.classList.toggle("on", item.dataset.id === game.id);
+  }
+  if (narrow()) toggleSidebar(false);
+  state.page = { number: null, quote: null, zoom: 1 };
+  $("paneHint").hidden = false;
+  $("paneHint").textContent = "The cited rulebook page appears here.";
+  $("pageOverlay").innerHTML = "";
+  const canvas = $("pageCanvas");
+  canvas.getContext("2d")?.clearRect(0, 0, canvas.width, canvas.height);
+  canvas.width = canvas.height = 0;
 }
 
 async function refreshGames() {
   state.games = (await storage.all()).sort((a, b) => b.addedAt - a.addedAt);
-  $("gameList").innerHTML = state.games.map((game) =>
-    `<li class="row"><button data-game="${game.id}">${escapeHTML(game.name)}
-       <span class="sub">${game.pages.length} pages</span></button>
-       <button class="trash" data-remove="${game.id}" aria-label="Remove ${escapeHTML(game.name)}">✕</button></li>`).join("")
-    || `<li><p class="status">No rulebooks yet. Add a PDF below.</p></li>`;
+  $("gameList").innerHTML = state.games.map((game) => `
+    <li data-id="${game.id}">
+      <button data-game="${game.id}">${escapeHTML(game.name)}
+        <span class="sub">${game.pages.length} pages</span></button>
+      <button class="trash" data-remove="${game.id}" aria-label="Remove">✕</button>
+    </li>`).join("");
   for (const button of $("gameList").querySelectorAll("[data-game]")) {
     button.onclick = () => selectGame(state.games.find((g) => g.id === button.dataset.game));
   }
@@ -240,18 +263,16 @@ async function refreshGames() {
       if (state.current?.id === button.dataset.remove) {
         state.current = null;
         localStorage.removeItem("arbiter.game");
-        $("currentGame").textContent = "No game";
+        $("currentGame").textContent = "No game selected";
       }
       await refreshGames();
     };
   }
   const remembered = state.games.find((g) => g.id === localStorage.getItem("arbiter.game"));
   if (remembered) selectGame(remembered);
-  else if (state.current) $("currentGame").textContent = state.current.name;
 }
 
-async function addPDF(file, name) {
-  const status = $("addStatus");
+async function addPDF(file, name, status = $("addStatus")) {
   status.textContent = "Reading PDF…";
   const bytes = await file.arrayBuffer();
   const pages = await extractPages(bytes.slice(0), (done, total) => {
@@ -266,40 +287,62 @@ async function addPDF(file, name) {
   await refreshGames();
   selectGame(game);
   status.textContent = "";
+  $("addSheet").close();
+  $("gameSearch").value = "";
+  $("searchResults").innerHTML = "";
 }
 
-$("pdfInput").onchange = async (event) => {
-  const file = event.target.files?.[0];
-  if (!file) return;
+/** Tries to fetch the official PDF; most publishers block cross-origin reads. */
+async function addFromCatalog(entry) {
+  state.pending = entry;
+  $("addStatus").textContent = `Fetching ${entry.name}…`;
   try {
-    await addPDF(file, $("gameSearch").value.trim() || null);
-  } catch (error) {
-    $("addStatus").textContent = error.message ?? String(error);
+    const response = await fetch(entry.url, { mode: "cors" });
+    if (!response.ok) throw new Error(String(response.status));
+    const blob = await response.blob();
+    await addPDF(new File([blob], `${entry.name}.pdf`), entry.name);
+    return;
+  } catch {
+    $("addStatus").textContent = "";
+    $("addTitle").textContent = entry.name;
+    $("addExplain").textContent =
+      "This publisher doesn't allow other sites to download their PDF directly, so the file has to come from you: open it, save it, then choose it here. It is parsed on this device and kept offline afterwards.";
+    $("addOpen").href = entry.url;
+    $("addStatus2").textContent = "";
+    openModal("addSheet");
   }
-  event.target.value = "";
-};
+}
+
+for (const input of [$("pdfInput"), $("pdfInput2")]) {
+  input.onchange = async (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const status = input.id === "pdfInput2" ? $("addStatus2") : $("addStatus");
+    try {
+      await addPDF(file, state.pending?.name ?? $("gameSearch").value.trim() ?? null, status);
+      state.pending = null;
+    } catch (error) {
+      status.textContent = error.message ?? String(error);
+    }
+    event.target.value = "";
+  };
+}
 
 $("gameSearch").oninput = () => {
   const matches = suggestGames($("gameSearch").value, state.catalog);
-  $("searchResults").innerHTML = matches.map((entry) =>
-    `<li><button data-url="${entry.url}" data-name="${escapeHTML(entry.name)}">
-      ${escapeHTML(entry.name)}<span class="sub">${entry.yearPublished ?? ""} · open the official PDF, then add it below</span>
-    </button></li>`).join("");
-  for (const button of $("searchResults").querySelectorAll("[data-url]")) {
-    button.onclick = () => {
-      $("gameSearch").value = button.dataset.name;
-      window.open(button.dataset.url, "_blank", "noopener");
-      $("addStatus").textContent = "Save that PDF, then tap “Add rulebook PDF”.";
-    };
+  $("searchResults").innerHTML = matches.map((entry, index) => `
+    <li><button data-index="${index}">${escapeHTML(entry.name)}
+      <span class="sub">${entry.yearPublished ?? ""}</span></button></li>`).join("");
+  for (const button of $("searchResults").querySelectorAll("[data-index]")) {
+    button.onclick = () => addFromCatalog(matches[Number(button.dataset.index)]);
   }
 };
 
 // -------------------------------------------------------------------- model
 
 function paintModelChip() {
-  const chip = $("modelButton");
-  chip.classList.toggle("ready", brain.ready);
-  $("modelState").textContent = brain.ready ? "Ready" : "Model";
+  $("modelButton").classList.toggle("ready", brain.ready);
+  $("modelState").textContent = brain.ready ? "Model ready" : "Load model";
 }
 
 function fillModelPicker() {
@@ -341,10 +384,8 @@ $("loadModelButton").onclick = async () => {
 
 // --------------------------------------------------------------------- boot
 
-const openSheet = (id) => { const sheet = $(id); if (!sheet.open) sheet.showModal(); };
-$("gamesButton").onclick = () => openSheet("gamesSheet");
-$("modelButton").onclick = () => openSheet("modelSheet");
-$("startButton")?.addEventListener("click", () => openSheet("gamesSheet"));
+$("sidebarToggle").onclick = () => toggleSidebar();
+$("modelButton").onclick = () => openModal("modelSheet");
 $("askForm").onsubmit = (event) => {
   event.preventDefault();
   const question = $("askInput").value.trim();
@@ -352,6 +393,7 @@ $("askForm").onsubmit = (event) => {
   $("askInput").value = "";
   ask(question);
 };
+window.addEventListener("resize", () => { if (state.page.number) paintPage(); });
 
 (async function boot() {
   fillModelPicker();

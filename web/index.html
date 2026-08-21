@@ -9,61 +9,81 @@
 </head>
 <body>
 
-<header class="bar">
-  <button id="gamesButton" class="chip" type="button">
-    <span id="currentGame">No game</span> <span class="caret">▾</span>
-  </button>
-  <h1>Arbiter</h1>
-  <button id="modelButton" class="chip" type="button"><span id="modelState">Model</span></button>
+<header class="topbar">
+  <button id="sidebarToggle" class="icon" type="button" aria-label="Games">☰</button>
+  <span class="brand">Arbiter</span>
+  <span id="currentGame" class="title">No game selected</span>
+  <button id="modelButton" class="chip" type="button"><span id="modelState">Load model</span></button>
 </header>
 
 <div id="warning" class="warning" hidden></div>
 
-<main id="feed" class="feed">
-  <section class="empty" id="emptyState">
-    <h2>Ask about the game in front of you.</h2>
-    <p>Add a rulebook, then ask anything. Every answer is quoted from the book and checked against it — if the rules don't cover it, Arbiter says so instead of guessing.</p>
-    <p class="fineprint">The model and your rulebooks stay on this device.</p>
-    <button id="startButton" class="primary" type="button">Add a rulebook</button>
+<div class="split">
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-head">Games</div>
+    <ul id="gameList" class="list"></ul>
+    <div class="sidebar-foot">
+      <input id="gameSearch" type="search" placeholder="Add a game…" autocomplete="off">
+      <ul id="searchResults" class="suggestions"></ul>
+      <label class="filepick">
+        <input id="pdfInput" type="file" accept="application/pdf" hidden>
+        <span>or choose a rulebook PDF…</span>
+      </label>
+      <p id="addStatus" class="status"></p>
+    </div>
+  </aside>
+
+  <main class="column">
+    <div id="feed" class="feed">
+      <section class="empty" id="emptyState">
+        <h2>Ask about the game in front of you.</h2>
+        <p>Add a rulebook, then ask anything. Every answer is quoted from the book and checked against it — if the rules don't cover it, Arbiter says so instead of guessing.</p>
+        <p class="fineprint">The model and your rulebooks stay on this device.</p>
+      </section>
+    </div>
+    <form id="askForm" class="composer" autocomplete="off">
+      <input id="askInput" type="text" placeholder="Ask a rules question…" enterkeyhint="send">
+      <button id="askButton" class="send" type="submit" aria-label="Ask">→</button>
+    </form>
+  </main>
+
+  <section id="pagePane" class="pane">
+    <div class="pane-bar">
+      <span id="pageLabel" class="pane-title">Rulebook</span>
+      <span class="spacer"></span>
+      <button id="zoomOut" class="icon" type="button" aria-label="Zoom out">−</button>
+      <button id="zoomFit" class="icon" type="button" aria-label="Fit page">⤢</button>
+      <button id="zoomIn" class="icon" type="button" aria-label="Zoom in">+</button>
+      <button id="closePane" class="icon only-narrow" type="button" aria-label="Close">✕</button>
+    </div>
+    <div id="pageScroll" class="pane-scroll">
+      <div id="pageStage" class="stage">
+        <canvas id="pageCanvas"></canvas>
+        <div id="pageOverlay" class="overlay"></div>
+      </div>
+      <p id="paneHint" class="pane-hint">The cited rulebook page appears here.</p>
+    </div>
   </section>
-</main>
+</div>
 
-<form id="askForm" class="composer" autocomplete="off">
-  <input id="askInput" type="text" placeholder="Ask a rules question…" enterkeyhint="send">
-  <button id="askButton" class="send" type="submit" aria-label="Ask">→</button>
-</form>
-
-<dialog id="gamesSheet" class="sheet">
-  <header><h2>Games</h2><button class="close" data-close type="button">✕</button></header>
-  <ul id="gameList" class="list"></ul>
-  <div class="field">
-    <input id="gameSearch" type="search" placeholder="Search 480+ known games…">
-    <ul id="searchResults" class="list subtle"></ul>
-  </div>
-  <label class="filepick">
-    <input id="pdfInput" type="file" accept="application/pdf" hidden>
-    <span>Add rulebook PDF…</span>
-  </label>
-  <p id="addStatus" class="status"></p>
-</dialog>
-
-<dialog id="modelSheet" class="sheet">
+<dialog id="modelSheet" class="modal">
   <header><h2>Model</h2><button class="close" data-close type="button">✕</button></header>
-  <p class="status" id="modelInfo">Runs entirely in this browser. First load downloads the weights once (about 1–2 GB) and caches them.</p>
+  <p class="status" id="modelInfo">Runs entirely in this browser. The first load downloads the weights once and keeps them cached.</p>
   <select id="modelSelect" class="field-input"></select>
   <progress id="modelProgress" value="0" max="1" hidden></progress>
   <p class="status" id="modelStatus"></p>
   <button id="loadModelButton" class="primary" type="button">Load model</button>
 </dialog>
 
-<dialog id="pageSheet" class="sheet tall">
-  <header><h2 id="pageTitle">Page</h2><button class="close" data-close type="button">✕</button></header>
-  <div class="segment">
-    <button id="showText" class="seg active" type="button">Text</button>
-    <button id="showScan" class="seg" type="button">Page image</button>
-  </div>
-  <div id="pageText" class="pagetext"></div>
-  <canvas id="pageCanvas" hidden></canvas>
+<dialog id="addSheet" class="modal">
+  <header><h2 id="addTitle">Add rulebook</h2><button class="close" data-close type="button">✕</button></header>
+  <p class="status" id="addExplain"></p>
+  <a id="addOpen" class="secondary" target="_blank" rel="noopener">Open the official PDF ↗</a>
+  <label class="filepick">
+    <input id="pdfInput2" type="file" accept="application/pdf" hidden>
+    <span>Then choose the downloaded file…</span>
+  </label>
+  <p id="addStatus2" class="status"></p>
 </dialog>
 
 <script type="module" src="app.js"></script>

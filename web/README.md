@@ -19,14 +19,18 @@ Requires WebGPU: Chrome/Edge on desktop and Android, Safari on iOS 18+.
 
 ## Using it
 
-1. **Model** → pick a model → *Load model*. First load downloads weights
-   (~1–2 GB) and caches them in the browser; later visits are instant.
-2. **Games** → add a rulebook PDF. Searching the box looks the game up in the
-   curated index of 480+ games and opens the publisher's PDF, which you then
-   add. Parsing happens on-device.
+The layout mirrors the macOS app: games on the left, answers in the middle, the
+cited rulebook page on the right.
+
+1. **Load model** (top right) → pick one → load. The weights download once and
+   stay cached; later visits start instantly.
+2. Type a game in the sidebar's *Add a game…* box and pick it from the curated
+   index of 480+ titles. Arbiter tries to download the official PDF directly;
+   publishers almost always block cross-origin downloads, so it then opens the
+   file for you to save and hand back. Local PDFs can be chosen at any time.
 3. Ask. Point questions get a quote-verified ruling; broad ones ("teach me the
-   game") get a structured explanation with page citations. Tap any citation to
-   read that page with the quote highlighted, or view the rendered page image.
+   game") get a structured explanation with page citations. Answers jump the
+   right-hand pane to the cited page with the passage highlighted on it.
 
 ## Swapping the model
 
@@ -47,7 +51,16 @@ still held to the same contract:
 * `lib/oracle.js` — the prompts and `verifyRuling()`, which drops citations that
   cannot be found and downgrades any "found" verdict left without evidence.
 
+## Why rulebooks are added by hand
+
+Publishers serve their PDFs without cross-origin headers (measured: 0 of 10
+hosts in the curated index allow it), so a static page cannot download them on
+the user's behalf. The app still tries every time — if a host ever permits it,
+the add is one tap. Routing downloads through a CORS proxy would make it
+automatic at the cost of a third-party service seeing every request, which is
+at odds with the on-device promise.
+
 ## Not here yet
 
-Photo/OCR import and the BGG forum fallback are macOS-only for now; the forum
-path needs a CORS proxy, which conflicts with the no-server goal.
+Photo/OCR import and the BGG forum fallback are macOS-only; the forum path
+needs a proxy for the same reason.
