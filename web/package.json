@@ -1,0 +1,6 @@
+{
+  "name": "arbiter-web",
+  "private": true,
+  "type": "module",
+  "description": "Arbiter in the browser: the model and the rulebooks never leave the device."
+}

@@ -1,0 +1,143 @@
+// The answer contract. Prompts are kept identical to the macOS app so both
+// clients behave the same way, and every model claim is checked here before
+// a user ever sees it.
+
+import { TextIndex } from "./retrieval.js";
+import { verifyQuote } from "./verify.js";
+
+export const RULING_SYSTEM_PROMPT = `You are Arbiter, a board game rules judge. You answer rules questions using ONLY the rulebook excerpts provided in the user message. You have no other knowledge of the game.
+
+Respond with a single JSON object and nothing else (no markdown fences, no prose), with this exact shape:
+{"verdict": "FOUND_IN_RULEBOOK" | "CONFLICTING" | "NOT_FOUND", "answer": string or null, "sources": [{"page": integer, "quote": string}], "notes": string or null}
+
+Hard rules:
+- Every claim in "answer" must be supported by at least one source whose "quote" is copied VERBATIM from an excerpt: exact wording, no paraphrasing, no ellipses. Keep quotes between 10 and 60 words.
+- Each source's "page" must be the page number shown in the excerpt's header.
+- If the excerpts do not clearly answer the question, use verdict "NOT_FOUND" with answer null. Never guess. Never answer from general board game knowledge.
+- If the question is about a specific card, tile, or component that the excerpts never mention by name, do NOT generalize from broader rules: use "NOT_FOUND".
+- If excerpts genuinely contradict each other, use "CONFLICTING" and quote both passages.
+- "notes" is for brief caveats (edition differences, related rules worth checking). Otherwise null.`;
+
+export const TEACHING_SYSTEM_PROMPT = `You are Arbiter, a board game rules teacher. You are given the text of the game's rulebook. Answer the user's request directly, concretely, and at exactly the depth they asked for.
+
+Rules:
+- Answer straight to the point. No filler, no "refer to the rulebook", no generic advice that could apply to any board game. Use the actual names, numbers, and terms from this rulebook.
+- Match depth to the ask. "Teach me the game" = a complete structured walkthrough: goal, setup, turn structure, every action in detail, key restrictions, scoring, game end. A narrower ask ("explain combat") = deep on that area only, nothing else.
+- Structure with markdown headings and lists where they genuinely help.
+- Cite pages inline as [p. N] after the claims they support, using the page numbers from the section headers in the provided text.
+- If the user asks for more detail on something you already explained, go DEEPER (edge cases, exact costs, exceptions), never repeat the same summary.
+- If the rulebook genuinely doesn't cover something asked, say so explicitly in one line.`;
+
+const TEACHING_SIGNALS = [
+  "explain the rules", "explain all the rules", "explain the whole",
+  "how do you play", "how to play", "how do i play", "how is it played",
+  "teach me", "teach us", "walk me through", "walkthrough",
+  "overview of", "give me an overview", "rules overview",
+  "summarize the rules", "summary of the rules", "rules summary",
+  "all the rules", "learn this game", "learn the game",
+  "explain the setup", "how do i set up", "how to set up", "setup of the game",
+  "what are the rules", "how does the game work", "how does this game work",
+  "explain scoring", "how does scoring work", "how do i win", "how do you win",
+];
+
+export function classify(question) {
+  const lowered = question.toLowerCase();
+  if (TEACHING_SIGNALS.some((signal) => lowered.includes(signal))) return "teaching";
+  if (lowered.startsWith("explain ") && lowered.length > 20) return "teaching";
+  return "ruling";
+}
+
+export function buildRulingMessage(question, gameName, hits) {
+  let excerpts = "";
+  hits.forEach((chunk, i) => {
+    excerpts += `--- Excerpt ${i + 1} | ${chunk.doc} | page ${chunk.page} ---\n${chunk.text}\n\n`;
+  });
+  return `Game: ${gameName}\nQuestion: ${question}\n\nRulebook excerpts:\n${excerpts}`;
+}
+
+/** Teaching gets far more material than a ruling, bounded so phones cope. */
+export function buildTeachingMessage(question, gameName, pages, budget = 24000) {
+  const total = pages.reduce((sum, page) => sum + page.text.length, 0);
+  let material = "";
+  let full = total <= budget;
+  if (full) {
+    for (const page of pages) material += `=== page ${page.page} ===\n${page.text}\n\n`;
+  } else {
+    for (const chunk of new TextIndex(pages).search(question, 18)) {
+      if (material.length > budget) break;
+      material += `=== page ${chunk.page} ===\n${chunk.text}\n\n`;
+    }
+  }
+  return {
+    full,
+    message: `Game: ${gameName}\n\nRulebook text${full ? "" : " (most relevant sections)"}:\n${material}\nRequest: ${question}\n\nReminder: answer the request directly at the depth asked, use this game's actual terms and numbers, and cite pages inline as [p. N] (the page numbers from the === headers above) after the claims they support.`,
+  };
+}
+
+export function parseJSONObject(raw) {
+  const start = raw.indexOf("{");
+  const end = raw.lastIndexOf("}");
+  if (start < 0 || end <= start) throw new Error("The model did not return JSON.");
+  return JSON.parse(raw.slice(start, end + 1));
+}
+
+/**
+ * Drops citations that cannot be found in the rulebook and downgrades any
+ * "found" verdict left with no evidence. This is what makes a small model
+ * safe to trust: it cannot invent a quote that survives this step.
+ */
+export function verifyRuling(model, pages) {
+  const byPage = new Map();
+  for (const page of pages) {
+    if (!byPage.has(page.page)) byPage.set(page.page, []);
+    byPage.get(page.page).push(page);
+  }
+
+  const sources = [];
+  const seen = new Set();
+  let dropped = 0;
+
+  for (const source of model.sources ?? []) {
+    const quote = (source?.quote ?? "").trim();
+    if (!quote) { dropped++; continue; }
+    const key = quote.toLowerCase().replace(/\s+/g, " ");
+    if (seen.has(key)) continue;
+    seen.add(key);
+
+    const claimed = Number(source.page);
+    const candidates = [claimed, claimed - 1, claimed + 1]
+      .flatMap((p) => byPage.get(p) ?? [])
+      .concat(pages);
+    const match = candidates.find((page) => verifyQuote(quote, page.text));
+    if (match) sources.push({ page: match.page, quote, verified: true });
+    else dropped++;
+  }
+
+  const verdict = ["FOUND_IN_RULEBOOK", "CONFLICTING", "NOT_FOUND"].includes(model.verdict)
+    ? model.verdict : "NOT_FOUND";
+  let notes = model.notes ?? null;
+
+  if (verdict !== "NOT_FOUND") {
+    if (!sources.length) {
+      return {
+        verdict: "NOT_FOUND", answer: null, sources: [],
+        notes: "The model's citations could not be found in the rulebook, so the answer was withheld.",
+      };
+    }
+    if (dropped) {
+      notes = [notes, `${dropped} unverifiable citation(s) were dropped.`].filter(Boolean).join(" ");
+    }
+    return { verdict, answer: model.answer ?? null, sources, notes };
+  }
+  return { verdict: "NOT_FOUND", answer: null, sources: [], notes };
+}
+
+const PAGE_CITATION = /\[p+\.?\s*(\d{1,3})(?:\s*[-–,]\s*(\d{1,3}))?\]/gi;
+
+export function extractCitedPages(text) {
+  const pages = new Set();
+  for (const match of text.matchAll(PAGE_CITATION)) {
+    for (const group of [match[1], match[2]]) if (group) pages.add(Number(group));
+  }
+  return [...pages].sort((a, b) => a - b);
+}
