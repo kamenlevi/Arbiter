@@ -90,20 +90,32 @@ export class Brain {
     this.modelId = null;
   }
 
-  async chat(system, user, { temperature = 0.2, maxTokens = 600, onToken } = {}) {
+  async chat(system, user, { temperature = 0.2, maxTokens = 600, onToken, schema } = {}) {
     if (!this.engine) throw new Error("No model loaded yet.");
     // Qwen3.x reasons before answering unless told not to. With a 4k window
     // and a few hundred output tokens, thinking would eat the answer.
     const prompt = /qwen3/i.test(this.modelId ?? "") ? `${user}\n\n/no_think` : user;
-    const stream = await this.engine.chat.completions.create({
+    const request = {
       messages: [
         { role: "system", content: system },
         { role: "user", content: prompt },
       ],
       temperature,
       max_tokens: maxTokens,
-      stream: true,
-    });
+    };
+
+    // A schema turns "please reply in JSON" into a decoding constraint, which
+    // is the difference between a small model that usually complies and one
+    // that cannot do otherwise.
+    if (schema) {
+      const reply = await this.engine.chat.completions.create({
+        ...request,
+        response_format: { type: "json_object", schema: JSON.stringify(schema) },
+      });
+      return reply.choices?.[0]?.message?.content ?? "";
+    }
+
+    const stream = await this.engine.chat.completions.create({ ...request, stream: true });
     let text = "";
     for await (const chunk of stream) {
       const piece = chunk.choices?.[0]?.delta?.content ?? "";

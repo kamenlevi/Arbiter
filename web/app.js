@@ -5,7 +5,7 @@
 import { TextIndex } from "./lib/retrieval.js";
 import { locateQuote } from "./lib/verify.js";
 import {
-  RULING_SYSTEM_PROMPT, TEACHING_SYSTEM_PROMPT, buildRulingMessage,
+  RULING_SCHEMA, RULING_SYSTEM_PROMPT, TEACHING_SYSTEM_PROMPT, buildRulingMessage,
   buildTeachingMessage, classify, extractCitedPages, materialBudget,
   parseJSONObject, stripThinking, verifyRuling,
 } from "./lib/oracle.js";
@@ -146,10 +146,18 @@ async function ask(question) {
       } else {
         view.say("Checking the rules…");
         const answerTokens = Math.min(600, Math.floor(window * 0.16));
-        const raw = await brain.chat(RULING_SYSTEM_PROMPT,
-          buildRulingMessage(question, state.current.name, hits,
-            materialBudget(window, RULING_SYSTEM_PROMPT, answerTokens)),
-          { maxTokens: answerTokens });
+        const message = buildRulingMessage(question, state.current.name, hits,
+          materialBudget(window, RULING_SYSTEM_PROMPT, answerTokens));
+        let raw = "";
+        try {
+          raw = await brain.chat(RULING_SYSTEM_PROMPT, message,
+            { maxTokens: answerTokens, schema: RULING_SCHEMA });
+        } catch (schemaError) {
+          // Older WebLLM builds (or unsupported models) reject response_format.
+          console.warn("Constrained decoding unavailable, falling back:", schemaError);
+          raw = await brain.chat(RULING_SYSTEM_PROMPT, message, { maxTokens: answerTokens });
+        }
+        console.debug("[arbiter] raw ruling:", raw);
         renderRuling(view.body, verifyRuling(parseJSONObject(raw), pages));
       }
     }

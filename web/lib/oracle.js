@@ -28,6 +28,29 @@ Rules:
 - If the user asks for more detail on something you already explained, go DEEPER (edge cases, exact costs, exceptions), never repeat the same summary.
 - If the rulebook genuinely doesn't cover something asked, say so explicitly in one line.`;
 
+/**
+ * Decoding-time contract. Everything is a plain string or integer because
+ * grammar engines in browsers handle unions poorly; empty strings stand in
+ * for null and are normalised away during verification.
+ */
+export const RULING_SCHEMA = {
+  type: "object",
+  properties: {
+    verdict: { type: "string", enum: ["FOUND_IN_RULEBOOK", "CONFLICTING", "NOT_FOUND"] },
+    answer: { type: "string" },
+    sources: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: { page: { type: "integer" }, quote: { type: "string" } },
+        required: ["page", "quote"],
+      },
+    },
+    notes: { type: "string" },
+  },
+  required: ["verdict", "answer", "sources", "notes"],
+};
+
 const TEACHING_SIGNALS = [
   "explain the rules", "explain all the rules", "explain the whole",
   "how do you play", "how to play", "how do i play", "how is it played",
@@ -107,8 +130,19 @@ export function parseJSONObject(input) {
   const raw = stripThinking(input);
   const start = raw.indexOf("{");
   const end = raw.lastIndexOf("}");
-  if (start < 0 || end <= start) throw new Error("The model did not return JSON.");
-  return JSON.parse(raw.slice(start, end + 1));
+  if (start < 0 || end <= start) {
+    throw new Error(`The model answered in prose instead of JSON: "${raw.slice(0, 120)}…"`);
+  }
+  const body = raw.slice(start, end + 1);
+  try {
+    return JSON.parse(body);
+  } catch {
+    // Small models trail commas and forget closing braces; repair the common cases.
+    const repaired = body
+      .replace(/,\s*([}\]])/g, "$1")
+      .replace(/([{,]\s*)'([^']+)'\s*:/g, '$1"$2":');
+    return JSON.parse(repaired);
+  }
 }
 
 /**
@@ -145,7 +179,8 @@ export function verifyRuling(model, pages) {
 
   const verdict = ["FOUND_IN_RULEBOOK", "CONFLICTING", "NOT_FOUND"].includes(model.verdict)
     ? model.verdict : "NOT_FOUND";
-  let notes = model.notes ?? null;
+  const blank = (value) => (typeof value === "string" && value.trim() ? value.trim() : null);
+  let notes = blank(model.notes);
 
   if (verdict !== "NOT_FOUND") {
     if (!sources.length) {
@@ -157,7 +192,7 @@ export function verifyRuling(model, pages) {
     if (dropped) {
       notes = [notes, `${dropped} unverifiable citation(s) were dropped.`].filter(Boolean).join(" ");
     }
-    return { verdict, answer: model.answer ?? null, sources, notes };
+    return { verdict, answer: blank(model.answer), sources, notes };
   }
   return { verdict: "NOT_FOUND", answer: null, sources: [], notes };
 }
