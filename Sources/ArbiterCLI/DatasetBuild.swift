@@ -156,7 +156,7 @@ struct DatasetBuild: AsyncParsableCommand {
                 guard !hits.isEmpty || !expectAnswerable else { rejected += 1; continue }
                 let userMessage = Oracle.rulingUserMessage(question: question, game: gameModel, hits: hits)
                 do {
-                    let outcome = try await oracle.ask(question: question, game: gameModel, pages: pages)
+                    let outcome = try await oracle.ask(question: question, game: gameModel, pages: pages, audit: false)
                     let ruling = outcome.ruling
                     let acceptable: Bool
                     if expectAnswerable {

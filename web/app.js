@@ -61,9 +61,9 @@ function renderMarkdown(text) {
 }
 
 const VERDICTS = {
-  FOUND_IN_RULEBOOK: ["found", "From the rulebook"],
-  CONFLICTING: ["conflict", "Conflicting rules"],
-  NOT_FOUND: ["none", "Not found"],
+  FOUND_IN_RULEBOOK: ["found", "✓ From the rulebook"],
+  CONFLICTING: ["conflict", "⚠ Conflicting rules found"],
+  NOT_FOUND: ["none", "✕ Not found"],
 };
 
 function card(question) {
@@ -107,7 +107,7 @@ function renderTeaching(target, text, { streaming = false } = {}) {
     `<div class="pagechips">${cited.map((page) =>
       `<button class="pagelink" data-page="${page}">p. ${page}</button>`).join("")}</div>`;
   target.innerHTML =
-    `<div class="verdict found">${streaming ? "Explaining…" : "From the rulebook"}</div>
+    `<div class="verdict found">${streaming ? "Explaining…" : "✓ From the rulebook"}</div>
      <div class="answer">${renderMarkdown(text)}</div>${chips}`;
 }
 
@@ -267,7 +267,7 @@ async function refreshGames() {
   $("gameList").innerHTML = state.games.map((game) => `
     <li data-id="${game.id}">
       <button data-game="${game.id}">${escapeHTML(game.name)}
-        <span class="sub">${game.pages.length} pages</span></button>
+        <span class="sub">rulebook ready</span></button>
       <button class="trash" data-remove="${game.id}" aria-label="Remove">✕</button>
     </li>`).join("");
   for (const button of $("gameList").querySelectorAll("[data-game]")) {

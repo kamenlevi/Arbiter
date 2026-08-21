@@ -23,6 +23,7 @@ public struct Oracle: Sendable {
     - Each source's "page" must be the page number shown in the excerpt's header.
     - If the excerpts do not clearly answer the question, use verdict "NOT_FOUND" with answer null. Never guess. Never answer from general board game knowledge.
     - If the question is about a specific card, bird, tile, or component that the excerpts never mention by name, do NOT generalize from broader rules: use "NOT_FOUND". A community-answer fallback will handle it.
+    - Read every excerpt before answering. Restrictions win: if an excerpt says something may not, cannot, or never happens, your answer must say so. Never answer "yes" while citing a rule that forbids it.
     - If excerpts genuinely contradict each other, use "CONFLICTING" and quote both passages.
     - "notes" is for brief caveats (edition differences, related rules worth checking). Otherwise null.
     """
@@ -36,7 +37,7 @@ public struct Oracle: Sendable {
     }
 
     /// Answers a question against the session's indexed rulebook pages.
-    public func ask(question: String, game: Game, pages: [RulebookPage]) async throws -> AskOutcome {
+    public func ask(question: String, game: Game, pages: [RulebookPage], audit: Bool = true) async throws -> AskOutcome {
         let index = TextIndex(pages: pages)
         let hits = index.search(question, topK: 8)
 
@@ -58,7 +59,8 @@ public struct Oracle: Sendable {
         )
 
         let parsed = try Self.parseModelRuling(raw)
-        let ruling = Self.verify(parsed, against: pages)
+        var ruling = Self.verify(parsed, against: pages)
+        if audit { ruling = await audited(ruling, question: question) }
         return AskOutcome(ruling: ruling, retrieved: hits, rawModelOutput: raw)
     }
 
@@ -198,7 +200,8 @@ public struct Oracle: Sendable {
             images: images
         )
         let parsed = try Self.parseVisionRuling(raw)
-        let ruling = Self.verifyVision(parsed, against: pages, sentPages: sentPages)
+        var ruling = Self.verifyVision(parsed, against: pages, sentPages: sentPages)
+        ruling = await audited(ruling, question: question)
         return AskOutcome(ruling: ruling, retrieved: hits, rawModelOutput: raw)
     }
 
@@ -289,6 +292,79 @@ public struct Oracle: Sendable {
             return Ruling(verdict: verdict, answer: model.answer, sources: verifiedSources, notes: notes)
         case .notFound, .foundInForums:
             return Ruling(verdict: .notFound, answer: nil, sources: [], notes: notes)
+        }
+    }
+
+    // MARK: - Answer audit
+
+    /// Verification proves a quote is really in the book. It cannot prove the
+    /// answer follows from it — a small model will happily quote "you may not
+    /// place more than 1 tile" and then answer "yes, you can place two".
+    /// Judging support is a far easier task than producing the answer, so a
+    /// second short pass catches the contradiction the first one made.
+    static let checkSystemPrompt = """
+    You are checking whether a board game rules answer is actually supported by the rulebook quotes it cites. You are strict and literal.
+
+    Respond with a single JSON object and nothing else:
+    {"supported": "yes" | "no", "reason": string}
+
+    Answer "no" when:
+    - The answer permits something a quote forbids ("may not", "cannot", "never", "only", "no more than"), or forbids something a quote permits.
+    - The answer states a number, cost, or limit that no quote states.
+    - The quotes are about a different subject than the question.
+    Answer "yes" only when the quotes plainly state what the answer claims. Keep "reason" to one short sentence.
+    """
+
+    struct ModelCheck: Codable {
+        var supported: String
+        var reason: String?
+    }
+
+    public static func checkUserMessage(question: String, ruling: Ruling) -> String {
+        var quotes = ""
+        for (offset, source) in ruling.sources.enumerated() {
+            quotes += "Quote \(offset + 1)\(source.page.map { " (page \($0))" } ?? ""): \(source.quote)\n"
+        }
+        return """
+        Question: \(question)
+
+        Answer given: \(ruling.answer ?? "")
+
+        Quotes cited:
+        \(quotes)
+        """
+    }
+
+    /// A failed audit withholds the claim but keeps the verified quotes on
+    /// screen: showing the rule is more useful than a confident contradiction.
+    static func applyCheck(_ ruling: Ruling, _ check: ModelCheck) -> Ruling {
+        guard check.supported.lowercased().hasPrefix("n") else { return ruling }
+        let reason = check.reason?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let suffix = (reason?.isEmpty == false) ? " (\(reason!))" : ""
+        return Ruling(
+            verdict: .conflicting,
+            answer: nil,
+            sources: ruling.sources,
+            notes: "The answer didn't hold up against the rule it cited, so it was withheld — read the quote below.\(suffix)"
+        )
+    }
+
+    /// Never throws: an audit that fails to run leaves the ruling untouched
+    /// rather than costing the user their answer.
+    func audited(_ ruling: Ruling, question: String) async -> Ruling {
+        guard let answer = ruling.answer, !answer.isEmpty, !ruling.sources.isEmpty,
+              ruling.sources.contains(where: { $0.kind == .rulebook }) else { return ruling }
+        do {
+            let raw = try await provider.complete(
+                system: Self.checkSystemPrompt,
+                messages: [ChatMessage(role: "user", content: Self.checkUserMessage(question: question, ruling: ruling))]
+            )
+            guard let start = raw.firstIndex(of: "{"), let end = raw.lastIndex(of: "}"), start < end,
+                  let data = String(raw[start...end]).data(using: .utf8),
+                  let check = try? JSONDecoder().decode(ModelCheck.self, from: data) else { return ruling }
+            return Self.applyCheck(ruling, check)
+        } catch {
+            return ruling
         }
     }
 
