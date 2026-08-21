@@ -311,7 +311,9 @@ public struct RulebookDiscovery: Sendable {
     static func sanitizedFileName(for game: Game, from url: URL) -> String {
         let last = url.lastPathComponent
         if last.lowercased().hasSuffix(".pdf") && last.count > 4 { return last }
-        let slug = significantTokens(of: game.name).joined(separator: "-")
+        // Real words here, not search stems: this ends up on disk.
+        let stopWords: Set<String> = ["the", "of", "and", "a", "an", "game", "edition"]
+        let slug = TextIndex.words(game.name).filter { !stopWords.contains($0) }.joined(separator: "-")
         return "\(slug.isEmpty ? "rulebook" : slug)-rulebook.pdf"
     }
 

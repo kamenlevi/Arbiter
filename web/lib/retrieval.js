@@ -5,8 +5,24 @@
 const K1 = 1.4;
 const B = 0.75;
 
+/**
+ * Conservative suffix stripping so a player's words reach the rulebook's.
+ * "technologies" and "Technology", "placing"/"place"/"places" all collapse to
+ * one form — the single biggest cause of a rule being present but unfound.
+ */
+export function stem(token) {
+  let t = token;
+  if (t.length > 4 && t.endsWith("ies")) t = `${t.slice(0, -3)}y`;
+  else if (t.length > 4 && t.endsWith("es")) t = t.slice(0, -1);
+  else if (t.length > 3 && t.endsWith("s") && !t.endsWith("ss")) t = t.slice(0, -1);
+  if (t.length > 5 && t.endsWith("ing")) t = t.slice(0, -3);
+  else if (t.length > 4 && t.endsWith("ed")) t = t.slice(0, -2);
+  if (t.length > 4 && (t.endsWith("e") || t.endsWith("y"))) t = t.slice(0, -1);
+  return t;
+}
+
 export function tokenize(text) {
-  return text.toLowerCase().split(/[^a-z0-9]+/i).filter((t) => t.length > 1);
+  return text.toLowerCase().split(/[^a-z0-9]+/i).filter((t) => t.length > 1).map(stem);
 }
 
 export function splitIntoChunks(text, chunkSize = 1200, overlap = 200) {
@@ -49,13 +65,11 @@ export class TextIndex {
     }
   }
 
-  search(query, topK = 8) {
-    const terms = tokenize(query);
-    if (!terms.length || !this.chunks.length) return [];
+  /** BM25 over weighted terms; returns scored chunk indices, best first. */
+  rank(weights) {
     const total = this.chunks.length;
     const scores = new Float64Array(total);
-
-    for (const term of new Set(terms)) {
+    for (const [term, weight] of weights) {
       const df = this.documentFrequency.get(term);
       if (!df) continue;
       const idf = Math.log((total - df + 0.5) / (df + 0.5) + 1);
@@ -63,14 +77,53 @@ export class TextIndex {
         const tf = this.frequencies[i].get(term);
         if (!tf) continue;
         const norm = 1 - B + (B * this.lengths[i]) / Math.max(this.averageLength, 1);
-        scores[i] += (idf * (tf * (K1 + 1))) / (tf + K1 * norm);
+        scores[i] += weight * ((idf * (tf * (K1 + 1))) / (tf + K1 * norm));
       }
     }
-
     return [...scores.keys()]
       .filter((i) => scores[i] > 0)
-      .sort((a, b) => scores[b] - scores[a])
-      .slice(0, topK)
-      .map((i) => this.chunks[i]);
+      .sort((a, b) => scores[b] - scores[a]);
+  }
+
+  /**
+   * Terms worth borrowing from the passages the question already found —
+   * the rulebook's own vocabulary for the thing being asked about.
+   */
+  expansionTerms(seedIndices, exclude, limit = 8) {
+    const total = this.chunks.length;
+    const candidates = new Map();
+    for (const index of seedIndices) {
+      for (const [term, tf] of this.frequencies[index]) {
+        if (exclude.has(term) || term.length < 3) continue;
+        const df = this.documentFrequency.get(term) ?? 1;
+        if (df > total * 0.5) continue; // too common to discriminate
+        const idf = Math.log((total - df + 0.5) / (df + 0.5) + 1);
+        candidates.set(term, (candidates.get(term) ?? 0) + tf * idf);
+      }
+    }
+    return [...candidates.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, limit)
+      .map(([term]) => term);
+  }
+
+  search(query, topK = 8) {
+    const terms = tokenize(query);
+    if (!terms.length || !this.chunks.length) return [];
+
+    const asked = new Set(terms);
+    const weights = new Map([...asked].map((term) => [term, 1]));
+    const first = this.rank(weights);
+    if (!first.length) return [];
+
+    // Ask again using the rulebook's wording, learned from the best hits.
+    for (const term of this.expansionTerms(first.slice(0, 3), asked)) {
+      weights.set(term, 0.35);
+    }
+    const second = this.rank(weights);
+
+    // Keep the literal matches on top; expansion only adds what they missed.
+    const ordered = [...new Set([...first.slice(0, 3), ...second])];
+    return ordered.slice(0, topK).map((i) => this.chunks[i]);
   }
 }
