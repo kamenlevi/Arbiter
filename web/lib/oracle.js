@@ -47,24 +47,30 @@ export function classify(question) {
   return "ruling";
 }
 
-export function buildRulingMessage(question, gameName, hits) {
+export function buildRulingMessage(question, gameName, hits, budget = 7000) {
   let excerpts = "";
-  hits.forEach((chunk, i) => {
-    excerpts += `--- Excerpt ${i + 1} | ${chunk.doc} | page ${chunk.page} ---\n${chunk.text}\n\n`;
-  });
+  let used = 0;
+  let shown = 0;
+  for (const chunk of hits) {
+    const room = budget - used;
+    if (room < 400) break;
+    const text = chunk.text.length > room ? `${chunk.text.slice(0, room)}…` : chunk.text;
+    excerpts += `--- Excerpt ${++shown} | ${chunk.doc} | page ${chunk.page} ---\n${text}\n\n`;
+    used += text.length;
+  }
   return `Game: ${gameName}\nQuestion: ${question}\n\nRulebook excerpts:\n${excerpts}`;
 }
 
 /** Teaching gets far more material than a ruling, bounded so phones cope. */
-export function buildTeachingMessage(question, gameName, pages, budget = 24000) {
-  const total = pages.reduce((sum, page) => sum + page.text.length, 0);
+export function buildTeachingMessage(question, gameName, pages, budget = 6000) {
+  const total = pages.reduce((sum, page) => sum + page.text.length + 20, 0);
   let material = "";
   let full = total <= budget;
   if (full) {
     for (const page of pages) material += `=== page ${page.page} ===\n${page.text}\n\n`;
   } else {
-    for (const chunk of new TextIndex(pages).search(question, 18)) {
-      if (material.length > budget) break;
+    for (const chunk of new TextIndex(pages).search(question, 24)) {
+      if (material.length + chunk.text.length > budget) continue;
       material += `=== page ${chunk.page} ===\n${chunk.text}\n\n`;
     }
   }
@@ -74,7 +80,31 @@ export function buildTeachingMessage(question, gameName, pages, budget = 24000) 
   };
 }
 
-export function parseJSONObject(raw) {
+/** Qwen3.x-style models can emit reasoning blocks; they are never the answer. */
+export function stripThinking(text) {
+  return text
+    .replace(/<think>[\s\S]*?<\/think>/gi, "")
+    .replace(/<think>[\s\S]*$/i, "")
+    .replace(/^\s*```(?:json|markdown)?\s*/i, "")
+    .replace(/```\s*$/i, "")
+    .trim();
+}
+
+/** Rough but deliberately pessimistic: rulebook text tokenizes badly. */
+export const CHARS_PER_TOKEN = 3.2;
+
+/**
+ * How many characters of rulebook we can afford to send, given the model's
+ * context window and the room the answer needs. Browser models are small —
+ * overflowing the window is the difference between an answer and an error.
+ */
+export function materialBudget(contextWindow, systemPrompt, answerTokens) {
+  const spent = systemPrompt.length / CHARS_PER_TOKEN + answerTokens + 320;
+  return Math.max(1200, Math.floor((contextWindow - spent) * CHARS_PER_TOKEN));
+}
+
+export function parseJSONObject(input) {
+  const raw = stripThinking(input);
   const start = raw.indexOf("{");
   const end = raw.lastIndexOf("}");
   if (start < 0 || end <= start) throw new Error("The model did not return JSON.");

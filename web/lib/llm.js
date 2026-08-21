@@ -3,27 +3,44 @@
 
 import * as webllm from "https://esm.run/@mlc-ai/web-llm";
 
-// Swap this for any id in `availableModels()`; the picker in the UI writes
-// the choice to localStorage.
-export const DEFAULT_MODEL = "Qwen3.5-2B-Instruct-q4f16_1-MLC";
+// Any id from `availableModels()` works; the picker stores the choice in
+// localStorage. Browser builds are small, so 2B is the sweet spot on phones.
+export const DEFAULT_MODEL = "Qwen3.5-2B-q4f16_1-MLC";
+export const FALLBACK_CONTEXT = 4096;
 
-export function availableModels() {
-  return (webllm.prebuiltAppConfig?.model_list ?? []).map((model) => model.model_id);
+function records() {
+  return webllm.prebuiltAppConfig?.model_list ?? [];
 }
 
-/** The configured model when it exists, otherwise the closest small Qwen. */
+export function availableModels() {
+  return records().map((model) => model.model_id);
+}
+
+/** Prebuilt models declare their own window; overflowing it is a hard error. */
+export function contextWindow(modelId) {
+  const record = records().find((model) => model.model_id === modelId);
+  return record?.overrides?.context_window_size
+    ?? record?.context_window_size
+    ?? FALLBACK_CONTEXT;
+}
+
+export function approximateSizeMB(modelId) {
+  return Math.round(records().find((m) => m.model_id === modelId)?.vram_required_MB ?? 0);
+}
+
+/** The configured model when this WebLLM build has it, else the closest small one. */
 export function resolveModel(preferred = DEFAULT_MODEL) {
   const models = availableModels();
-  if (!models.length) return preferred;
-  if (models.includes(preferred)) return preferred;
-  const fallbacks = [
-    (id) => /^Qwen3\.5-2B/i.test(id),
-    (id) => /^Qwen3.*(1\.7B|2B|3B|4B)/i.test(id),
-    (id) => /Qwen.*Instruct/i.test(id),
-    (id) => /(1\.5B|1\.7B|2B|3B)/i.test(id),
+  if (!models.length || models.includes(preferred)) return preferred;
+  const preferences = [
+    /^Qwen3\.5-2B.*q4f16/i,
+    /^Qwen3\.5-(0\.8B|4B).*q4f16/i,
+    /^Qwen3-(1\.7B|4B).*q4f16/i,
+    /^Qwen.*q4f16/i,
+    /q4f16/i,
   ];
-  for (const match of fallbacks) {
-    const found = models.find((id) => match(id) && /q4f16|q4f32/i.test(id));
+  for (const pattern of preferences) {
+    const found = models.find((id) => pattern.test(id));
     if (found) return found;
   }
   return models[0];
@@ -31,6 +48,11 @@ export function resolveModel(preferred = DEFAULT_MODEL) {
 
 export function isSupported() {
   return typeof navigator !== "undefined" && "gpu" in navigator;
+}
+
+/** WebGPU (and crypto.randomUUID) only exist in secure contexts. */
+export function isSecure() {
+  return typeof window === "undefined" || window.isSecureContext;
 }
 
 export class Brain {
@@ -43,10 +65,18 @@ export class Brain {
     return this.engine !== null;
   }
 
+  get contextWindow() {
+    return this.modelId ? contextWindow(this.modelId) : FALLBACK_CONTEXT;
+  }
+
   async load(modelId, onProgress) {
-    if (!isSupported()) {
-      throw new Error("This browser has no WebGPU. Use Chrome/Edge, or Safari 18+ on iOS 18+.");
+    if (!isSecure()) {
+      throw new Error("Local models need a secure page (https:// or localhost). Over a plain http:// LAN address the browser hides WebGPU.");
     }
+    if (!isSupported()) {
+      throw new Error("This browser has no WebGPU. Use Chrome or Edge, or Safari on iOS 18+.");
+    }
+    await this.unload();
     this.engine = await webllm.CreateMLCEngine(modelId, {
       initProgressCallback: (report) => onProgress?.(report.text, report.progress ?? 0),
     });
@@ -54,16 +84,21 @@ export class Brain {
   }
 
   async unload() {
-    await this.engine?.unload?.();
+    if (!this.engine) return;
+    try { await this.engine.unload?.(); } catch { /* already gone */ }
     this.engine = null;
+    this.modelId = null;
   }
 
-  async chat(system, user, { temperature = 0.2, maxTokens = 1600, onToken } = {}) {
+  async chat(system, user, { temperature = 0.2, maxTokens = 600, onToken } = {}) {
     if (!this.engine) throw new Error("No model loaded yet.");
+    // Qwen3.x reasons before answering unless told not to. With a 4k window
+    // and a few hundred output tokens, thinking would eat the answer.
+    const prompt = /qwen3/i.test(this.modelId ?? "") ? `${user}\n\n/no_think` : user;
     const stream = await this.engine.chat.completions.create({
       messages: [
         { role: "system", content: system },
-        { role: "user", content: user },
+        { role: "user", content: prompt },
       ],
       temperature,
       max_tokens: maxTokens,

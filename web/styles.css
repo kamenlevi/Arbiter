@@ -108,3 +108,13 @@ progress { width: 100%; height: 6px; }
 .pagetext { white-space: pre-wrap; font-size: 14px; line-height: 1.6; }
 .pagetext mark { background: color-mix(in srgb, var(--warn) 45%, transparent); color: inherit; padding: 1px 0; border-radius: 3px; }
 canvas { width: 100%; border-radius: 10px; }
+
+.warning {
+  background: color-mix(in srgb, var(--warn) 16%, var(--surface));
+  border-bottom: 1px solid color-mix(in srgb, var(--warn) 45%, var(--line));
+  color: var(--text); font-size: 13px; line-height: 1.5; padding: 10px 14px;
+}
+.list li.row { display: flex; gap: 6px; align-items: stretch; }
+.list li.row button[data-game] { flex: 1; }
+.trash { width: 42px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); border-radius: 10px; font-size: 13px; }
+.pagelink.inline { display: inline; white-space: nowrap; }
