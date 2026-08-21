@@ -15,7 +15,8 @@ Hard rules:
 - Each source's "page" must be the page number shown in the excerpt's header.
 - If the excerpts do not clearly answer the question, use verdict "NOT_FOUND" with answer null. Never guess. Never answer from general board game knowledge.
 - If the question is about a specific card, tile, or component that the excerpts never mention by name, do NOT generalize from broader rules: use "NOT_FOUND".
-- If excerpts genuinely contradict each other, use "CONFLICTING" and quote both passages.
+- Read every excerpt before answering. Restrictions win: if an excerpt says something may not, cannot, or never happens, your answer must say so. Never answer "yes" while citing a rule that forbids it.
+- Your answer must agree with every quote you cite. If your quotes disagree with each other, use "CONFLICTING" and quote both passages.
 - "notes" is for brief caveats (edition differences, related rules worth checking). Otherwise null.`;
 
 export const TEACHING_SYSTEM_PROMPT = `You are Arbiter, a board game rules teacher. You are given the text of the game's rulebook. Answer the user's request directly, concretely, and at exactly the depth they asked for.
@@ -124,6 +125,49 @@ export const CHARS_PER_TOKEN = 3.2;
 export function materialBudget(contextWindow, systemPrompt, answerTokens) {
   const spent = systemPrompt.length / CHARS_PER_TOKEN + answerTokens + 320;
   return Math.max(1200, Math.floor((contextWindow - spent) * CHARS_PER_TOKEN));
+}
+
+export const CHECK_SYSTEM_PROMPT = `You are checking whether a board game rules answer is actually supported by the rulebook quotes it cites. You are strict and literal.
+
+Respond with a single JSON object and nothing else:
+{"supported": "yes" | "no", "reason": string}
+
+Answer "no" when:
+- The answer permits something a quote forbids ("may not", "cannot", "never", "only", "no more than"), or forbids something a quote permits.
+- The answer states a number, cost, or limit that no quote states.
+- The quotes are about a different subject than the question.
+Answer "yes" only when the quotes plainly state what the answer claims. Keep "reason" to one short sentence.`;
+
+export const CHECK_SCHEMA = {
+  type: "object",
+  properties: {
+    supported: { type: "string", enum: ["yes", "no"] },
+    reason: { type: "string" },
+  },
+  required: ["supported", "reason"],
+};
+
+export function buildCheckMessage(question, ruling) {
+  const quotes = ruling.sources
+    .map((source, i) => `Quote ${i + 1} (page ${source.page}): "${source.quote}"`)
+    .join("\n");
+  return `Question: ${question}\n\nProposed answer: ${ruling.answer}\n\nCited rulebook quotes:\n${quotes}\n\nIs the proposed answer supported by these quotes?`;
+}
+
+/**
+ * Small models reason poorly but check well. When the checker rejects an
+ * answer we keep the verified quotes and drop the claim, because showing a
+ * confident contradiction is worse than showing the rule itself.
+ */
+export function applyCheck(ruling, check) {
+  if ((check?.supported ?? "yes") === "yes") return ruling;
+  return {
+    verdict: "CONFLICTING",
+    answer: null,
+    sources: ruling.sources,
+    notes: `The answer didn't hold up against the rule it cited, so it was withheld — read the quote below.${
+      check.reason ? ` (${check.reason.trim()})` : ""}`,
+  };
 }
 
 export function parseJSONObject(input) {

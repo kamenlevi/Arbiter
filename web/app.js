@@ -4,7 +4,8 @@
 
 import { TextIndex } from "./lib/retrieval.js";
 import {
-  RULING_SCHEMA, RULING_SYSTEM_PROMPT, TEACHING_SYSTEM_PROMPT, buildRulingMessage,
+  CHECK_SCHEMA, CHECK_SYSTEM_PROMPT, RULING_SCHEMA, RULING_SYSTEM_PROMPT,
+  TEACHING_SYSTEM_PROMPT, applyCheck, buildCheckMessage, buildRulingMessage,
   buildTeachingMessage, classify, extractCitedPages, materialBudget,
   parseJSONObject, stripThinking, verifyRuling,
 } from "./lib/oracle.js";
@@ -161,7 +162,22 @@ async function ask(question) {
           raw = await brain.chat(RULING_SYSTEM_PROMPT, message, { maxTokens: answerTokens });
         }
         console.debug("[arbiter] raw ruling:", raw);
-        renderRuling(view.body, verifyRuling(parseJSONObject(raw), pages));
+        let ruling = verifyRuling(parseJSONObject(raw), pages);
+
+        // Second pass: does the answer survive its own evidence?
+        if (ruling.answer && ruling.sources.length) {
+          view.say("Checking the answer against the rule…");
+          try {
+            const audit = await brain.chat(CHECK_SYSTEM_PROMPT,
+              buildCheckMessage(question, ruling),
+              { maxTokens: 160, schema: CHECK_SCHEMA });
+            console.debug("[arbiter] audit:", audit);
+            ruling = applyCheck(ruling, parseJSONObject(audit));
+          } catch (auditError) {
+            console.warn("Answer check skipped:", auditError);
+          }
+        }
+        renderRuling(view.body, ruling);
       }
     }
   } catch (error) {
@@ -232,7 +248,7 @@ function toggleSidebar(force) {
 function selectGame(game) {
   state.current = game;
   localStorage.setItem("arbiter.game", game.id);
-  $("currentGame").textContent = `${game.name} · ${game.pages.length} pages`;
+  $("currentGame").textContent = game.name;
   for (const item of $("gameList").children) {
     item.classList.toggle("on", item.dataset.id === game.id);
   }

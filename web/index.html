@@ -12,7 +12,7 @@
 <header class="topbar">
   <button id="sidebarToggle" class="icon" type="button" aria-label="Games">☰</button>
   <span class="brand">Arbiter</span>
-  <span id="currentGame" class="title">No game selected</span>
+  <span class="spacer"></span>
   <button id="modelButton" class="chip" type="button"><span id="modelState">Load model</span></button>
 </header>
 
@@ -23,17 +23,18 @@
     <div class="sidebar-head">Games</div>
     <ul id="gameList" class="list"></ul>
     <div class="sidebar-foot">
-      <input id="gameSearch" type="search" placeholder="Add a game…" autocomplete="off">
       <ul id="searchResults" class="suggestions"></ul>
-      <label class="filepick">
-        <input id="pdfInput" type="file" accept="application/pdf" hidden>
-        <span>or choose a rulebook PDF…</span>
-      </label>
+      <div class="newgame">
+        <input id="gameSearch" type="search" placeholder="New game…" autocomplete="off">
+        <label class="plus" title="Open a rulebook PDF">
+          <input id="pdfInput" type="file" accept="application/pdf" hidden>+</label>
+      </div>
       <p id="addStatus" class="status"></p>
     </div>
   </aside>
 
   <main class="column">
+    <h1 id="currentGame" class="column-title">No game selected</h1>
     <div id="feed" class="feed">
       <section class="empty" id="emptyState">
         <h2>Ask about the game in front of you.</h2>
