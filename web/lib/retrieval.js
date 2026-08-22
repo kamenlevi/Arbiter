@@ -139,14 +139,14 @@ export class TextIndex {
 
     const asked = new Set(terms);
     const weights = new Map([...asked].map((term) => [term, 1]));
-    const first = this.rank(weights, queryTerms);
+    const first = this.rank(weights, terms);
     if (!first.length) return [];
 
     // Ask again using the rulebook's wording, learned from the best hits.
     for (const term of this.expansionTerms(first.slice(0, 3), asked)) {
       weights.set(term, 0.35);
     }
-    const second = this.rank(weights, queryTerms);
+    const second = this.rank(weights, terms);
 
     // Keep the literal matches on top; expansion only adds what they missed.
     const ordered = [...new Set([...first.slice(0, 3), ...second])];

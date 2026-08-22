@@ -69,6 +69,17 @@ at odds with the on-device promise.
 Photo/OCR import and the BGG forum fallback are macOS-only; the forum path
 needs a proxy for the same reason.
 
+## Tests
+
+```sh
+node web/test.mjs
+```
+
+Runs the browser modules under Node — retrieval, quote verification, the
+audit, prompt assembly. `node --check` only parses; a renamed variable parses
+fine and then throws in front of the user, which is exactly how a broken
+release shipped once.
+
 ## The rulebook relay
 
 Publishers serve their rulebooks without `Access-Control-Allow-Origin`, so a
