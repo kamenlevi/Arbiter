@@ -17,6 +17,7 @@ Hard rules:
 - If the question is about a specific card, tile, or component that the excerpts never mention by name, do NOT generalize from broader rules: use "NOT_FOUND".
 - Read every excerpt before answering. Restrictions win: if an excerpt says something may not, cannot, or never happens, your answer must say so. Never answer "yes" while citing a rule that forbids it.
 - Your answer must agree with every quote you cite. If your quotes disagree with each other, use "CONFLICTING" and quote both passages.
+- Keep "answer" under 60 words: one or two sentences that settle the question.
 - "notes" is for brief caveats (edition differences, related rules worth checking). Otherwise null.`;
 
 export const TEACHING_SYSTEM_PROMPT = `You are Arbiter, a board game rules teacher. You are given the text of the game's rulebook. Answer the user's request directly, concretely, and at exactly the depth they asked for.
@@ -240,23 +241,54 @@ export function applyCheck(ruling, check, limits = [], pages = []) {
   };
 }
 
+/**
+ * Closes a JSON object that stopped mid-flight.
+ *
+ * A long answer runs into the token limit and the reply ends inside a string,
+ * which used to surface as "the model answered in prose" while showing perfectly
+ * good JSON. Everything before the cut is still usable: shut the open string,
+ * drop the dangling key, and balance the braces.
+ */
+function closeTruncated(text) {
+  let inString = false;
+  let escaped = false;
+  const open = [];
+  for (const character of text) {
+    if (escaped) { escaped = false; continue; }
+    if (character === "\\") { escaped = true; continue; }
+    if (inString) { if (character === '"') inString = false; continue; }
+    if (character === '"') { inString = true; continue; }
+    if (character === "{" || character === "[") open.push(character === "{" ? "}" : "]");
+    else if (character === "}" || character === "]") open.pop();
+  }
+  let out = inString ? `${text}"` : text;
+  out = out.replace(/,\s*"[^"]*"\s*:?\s*$/, "").replace(/[,:]\s*$/, "");
+  while (open.length) out += open.pop();
+  return out;
+}
+
 export function parseJSONObject(input) {
   const raw = stripThinking(input);
   const start = raw.indexOf("{");
-  const end = raw.lastIndexOf("}");
-  if (start < 0 || end <= start) {
+  if (start < 0) {
     throw new Error(`The model answered in prose instead of JSON: "${raw.slice(0, 120)}…"`);
   }
-  const body = raw.slice(start, end + 1);
-  try {
-    return JSON.parse(body);
-  } catch {
-    // Small models trail commas and forget closing braces; repair the common cases.
-    const repaired = body
+  const end = raw.lastIndexOf("}");
+  const candidates = [];
+  if (end > start) candidates.push(raw.slice(start, end + 1));
+  candidates.push(closeTruncated(raw.slice(start)));
+
+  for (const body of candidates) {
+    for (const attempt of [body, body
+      // Small models trail commas and quote keys with apostrophes.
       .replace(/,\s*([}\]])/g, "$1")
-      .replace(/([{,]\s*)'([^']+)'\s*:/g, '$1"$2":');
-    return JSON.parse(repaired);
+      .replace(/([{,]\s*)'([^']+)'\s*:/g, '$1"$2":')]) {
+      try {
+        return JSON.parse(attempt);
+      } catch { /* try the next repair */ }
+    }
   }
+  throw new Error(`The model's reply could not be read as JSON: "${raw.slice(0, 120)}…"`);
 }
 
 /**

@@ -83,6 +83,17 @@ console.log("parsing");
 check("classify routes broad questions to teaching", classify("teach me how to play") === "teaching");
 check("classify routes point questions to rulings", classify("can I place two tiles?") === "ruling");
 check("JSON survives a trailing comma", parseJSONObject('{"verdict":"NOT_FOUND",}')?.verdict === "NOT_FOUND");
+check("a reply cut off mid-string is salvaged",
+  parseJSONObject('{"verdict": "NOT_FOUND", "answer": "The excerpts do not say what happens to a pl')?.verdict === "NOT_FOUND");
+const cutMidArray = parseJSONObject(
+  '{"verdict":"FOUND_IN_RULEBOOK","answer":"No.","sources":[{"page":6,"quote":"You may not place more than 1 Technology Tile at one Place."},{"page":6,"quo');
+check("a reply cut off mid-array keeps the complete source",
+  cutMidArray.sources[0]?.quote.includes("may not place more than 1"));
+check("the half-written source is dropped by verification",
+  verifyRuling(cutMidArray, PAGES).sources.length === 1);
+check("genuine prose still errors", (() => {
+  try { parseJSONObject("I think the answer is no."); return false; } catch { return true; }
+})());
 check("thinking is stripped", stripThinking("<think>hmm</think>Answer.").trim() === "Answer.");
 check("cited pages are extracted", extractCitedPages("see [p. 4] and [p. 7]").join() === "4,7");
 

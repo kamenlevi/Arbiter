@@ -206,8 +206,12 @@ async function ask(question) {
         if (!ruling.answer && ruling.notes && !ruling.sources.length) {
           view.say("The rule may be in there — looking again…");
           try {
+            // Search again with the note's own words: it carries the
+            // rulebook's vocabulary for the thing the question missed.
+            const focused = new TextIndex(pages).search(`${question} ${ruling.notes}`, 8);
             const second = await brain.chat(RULING_SYSTEM_PROMPT,
-              buildSecondLookMessage(question, ruling.notes, state.current.name, hits,
+              buildSecondLookMessage(question, ruling.notes, state.current.name,
+                focused.length ? focused : hits,
                 materialBudget(window_, RULING_SYSTEM_PROMPT, answerTokens)),
               { maxTokens: answerTokens, schema: RULING_SCHEMA });
             const retried = verifyRuling(parseJSONObject(second), pages);

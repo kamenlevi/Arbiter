@@ -358,8 +358,11 @@ public struct Oracle: Sendable {
                     hits: [TextChunk], pages: [RulebookPage]) async -> Ruling {
         guard ruling.verdict == .notFound, ruling.sources.isEmpty,
               let notes = ruling.notes, notes.count > 30 else { return ruling }
+        // Search again with the note's own words: it carries the rulebook's
+        // vocabulary for whatever the question's phrasing missed.
+        let focused = Self.retrieve(question: "\(question) \(notes)", pages: pages)
         let message = """
-        \(Self.rulingUserMessage(question: question, game: game, hits: hits))
+        \(Self.rulingUserMessage(question: question, game: game, hits: focused.isEmpty ? hits : focused))
         You already read these excerpts and answered NOT_FOUND, but wrote this note:
         "\(notes)"
 
