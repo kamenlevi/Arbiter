@@ -104,3 +104,60 @@ export function suggestGames(query, entries, limit = 6) {
   }
   return [...prefix, ...word, ...substring].slice(0, limit);
 }
+
+/** Reads a response body into bytes, reporting progress when length is known. */
+async function readAll(response, onProgress) {
+  const total = Number(response.headers.get("content-length") ?? 0);
+  if (!response.body || !total) return new Uint8Array(await response.arrayBuffer());
+  const reader = response.body.getReader();
+  const parts = [];
+  let done = 0;
+  for (;;) {
+    const chunk = await reader.read();
+    if (chunk.done) break;
+    parts.push(chunk.value);
+    done += chunk.value.length;
+    onProgress(done, total);
+  }
+  const bytes = new Uint8Array(done);
+  let offset = 0;
+  for (const part of parts) { bytes.set(part, offset); offset += part.length; }
+  return bytes;
+}
+
+async function sha256(bytes) {
+  if (!crypto?.subtle) return null;
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/**
+ * Gets the official rulebook without the user ever handling a file.
+ *
+ * Tried in order: the publisher directly (a few do send CORS headers, and that
+ * keeps the bytes entirely between the user and the publisher), then the
+ * relay. The index ships a sha256, so a file that changed underneath us — or a
+ * relay returning something else — is detectable rather than silently trusted.
+ */
+export async function fetchRulebook(entry, onProgress = () => {}) {
+  const attempts = [
+    { url: entry.url, init: { mode: "cors" } },
+    { url: `./rulebook?bgg=${entry.bggID}`, init: {} },
+  ];
+  let lastError = new Error("could not reach the rulebook");
+  for (const attempt of attempts) {
+    try {
+      const response = await fetch(attempt.url, attempt.init);
+      if (!response.ok) throw new Error(`server returned ${response.status}`);
+      const bytes = await readAll(response, onProgress);
+      if (bytes.length < 1000 || String.fromCharCode(...bytes.slice(0, 4)) !== "%PDF") {
+        throw new Error("that wasn't a PDF");
+      }
+      const digest = await sha256(bytes);
+      return { bytes, changed: Boolean(entry.sha256 && digest && digest !== entry.sha256) };
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError;
+}

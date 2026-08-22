@@ -2,14 +2,17 @@
 
 Arbiter running entirely in the browser: the model is downloaded once and runs
 on the device through WebGPU, rulebooks are parsed and stored locally, and
-nothing is ever uploaded. Static files only — no server, no API keys, no
-per-user cost, so it scales by being hosted anywhere.
+nothing is ever uploaded. Static files plus one stateless byte relay — no
+API keys, no database, no per-user cost, so it scales by being hosted anywhere.
 
 ## Run it
 
 ```sh
-cd web && python3 -m http.server 8787
+python3 web/serve.py 8787
 ```
+
+`serve.py` is the plain static server plus the `/rulebook` relay, so the
+automatic rulebook download works locally exactly as it does deployed.
 
 Open <http://localhost:8787>. On a phone, use the Mac's LAN address
 (`http://<mac-ip>:8787`) while both are on the same network — or deploy the
@@ -24,10 +27,11 @@ cited rulebook page on the right.
 
 1. **Load model** (top right) → pick one → load. The weights download once and
    stay cached; later visits start instantly.
-2. Type a game in the sidebar's *Add a game…* box and pick it from the curated
-   index of 480+ titles. Arbiter tries to download the official PDF directly;
-   publishers almost always block cross-origin downloads, so it then opens the
-   file for you to save and hand back. Local PDFs can be chosen at any time.
+2. Type a game in the sidebar's *New game…* box and pick it from the curated
+   index of 480+ titles. The official rulebook is fetched, parsed and opened in
+   place — no downloading, no file picking. If a publisher can't be reached at
+   all, the manual path appears as a fallback. Local PDFs work at any time via
+   the **+** button.
 3. Ask. Point questions get a quote-verified ruling; broad ones ("teach me the
    game") get a structured explanation with page citations. Answers jump the
    right-hand pane to the cited page with the passage highlighted on it.
@@ -64,3 +68,25 @@ at odds with the on-device promise.
 
 Photo/OCR import and the BGG forum fallback are macOS-only; the forum path
 needs a proxy for the same reason.
+
+## The rulebook relay
+
+Publishers serve their rulebooks without `Access-Control-Allow-Origin`, so a
+static page cannot read the bytes even though the file is public and free.
+`functions/rulebook.js` (a Cloudflare Pages Function) refetches it and adds the
+header. It is deliberately thin:
+
+- **It takes a BGG id, never a URL.** Accepting a URL would make it an open
+  proxy for the whole internet; taking an id means the only reachable addresses
+  are the ones already in `data/rulebook-index.json`.
+- It stores nothing, logs nothing, and never sees a question — inference stays
+  on the device. It is a byte pipe, not a backend.
+- The client verifies the `sha256` from the index, so a file that changed
+  underneath us is surfaced rather than silently trusted.
+- The client tries the publisher directly first, which succeeds for the few
+  hosts that do send CORS headers and keeps those downloads between the user
+  and the publisher.
+
+Deploying to Cloudflare Pages picks the function up automatically (build
+command: none, output directory: `web`). On any host without functions the app
+still works — every catalog pick falls back to the manual path.

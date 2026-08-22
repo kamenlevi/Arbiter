@@ -9,7 +9,7 @@ import {
   buildTeachingMessage, classify, extractCitedPages, materialBudget,
   parseJSONObject, stripThinking, verifyRuling,
 } from "./lib/oracle.js";
-import { extractPages, loadCuratedIndex, storage, suggestGames } from "./lib/rulebook.js";
+import { extractPages, fetchRulebook, loadCuratedIndex, storage, suggestGames } from "./lib/rulebook.js";
 import { renderPageWithHighlight } from "./lib/pageview.js";
 import {
   Brain, DEFAULT_MODEL, approximateSizeMB, availableModels, isSecure,
@@ -308,21 +308,30 @@ async function addPDF(file, name, status = $("addStatus")) {
   $("searchResults").innerHTML = "";
 }
 
-/** Tries to fetch the official PDF; most publishers block cross-origin reads. */
+/**
+ * Adds a game from the catalog with no file handling: the rulebook is fetched,
+ * parsed and shown in place. The manual path only appears if that fails, since
+ * a few publishers are unreachable even through the relay.
+ */
 async function addFromCatalog(entry) {
   state.pending = entry;
-  $("addStatus").textContent = `Fetching ${entry.name}…`;
+  const status = $("addStatus");
   try {
-    const response = await fetch(entry.url, { mode: "cors" });
-    if (!response.ok) throw new Error(String(response.status));
-    const blob = await response.blob();
-    await addPDF(new File([blob], `${entry.name}.pdf`), entry.name);
-    return;
-  } catch {
-    $("addStatus").textContent = "";
+    status.textContent = `Fetching ${entry.name}…`;
+    const { bytes, changed } = await fetchRulebook(entry, (done, total) => {
+      status.textContent = `Downloading ${entry.name}… ${Math.round((done / total) * 100)}%`;
+    });
+    await addPDF(new File([bytes], `${entry.name}.pdf`, { type: "application/pdf" }), entry.name);
+    state.pending = null;
+    if (changed) {
+      warn(`${entry.name}: the publisher's PDF differs from the indexed version — probably a newer printing.`);
+    }
+  } catch (error) {
+    console.warn("rulebook fetch failed:", error);
+    status.textContent = "";
     $("addTitle").textContent = entry.name;
     $("addExplain").textContent =
-      "This publisher doesn't allow other sites to download their PDF directly, so the file has to come from you: open it, save it, then choose it here. It is parsed on this device and kept offline afterwards.";
+      "This publisher can't be reached automatically, so the file has to come from you: open it, save it, then choose it here. It is parsed on this device and kept offline afterwards.";
     $("addOpen").href = entry.url;
     $("addStatus2").textContent = "";
     openModal("addSheet");
