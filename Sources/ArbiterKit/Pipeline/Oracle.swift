@@ -60,8 +60,52 @@ public struct Oracle: Sendable {
 
         let parsed = try Self.parseModelRuling(raw)
         var ruling = Self.verify(parsed, against: pages)
-        if audit { ruling = await audited(ruling, question: question) }
+        if audit {
+            ruling = await secondLook(ruling, question: question, game: game, hits: hits, pages: pages)
+            ruling = await audited(ruling, question: question,
+                                   restrictions: Self.restrictions(question: question, hits: hits),
+                                   pages: pages)
+        }
         return AskOutcome(ruling: ruling, retrieved: hits, rawModelOutput: raw)
+    }
+
+    /// Sentences in the retrieved passages that forbid or limit something, and
+    /// that talk about what was asked.
+    ///
+    /// The characteristic small-model failure is not missing the rule — it is
+    /// reading the permissive sentence, quoting that, and never noticing the
+    /// restriction three lines below it. Both fixes below feed on this: the
+    /// restrictions are put in front of the model before it answers, and again
+    /// in front of the auditor afterwards.
+    public static func restrictions(question: String, hits: [TextChunk], limit: Int = 5) -> [String] {
+        let asked = Set(TextIndex.tokenize(question))
+        var scored: [(String, Int)] = []
+        var seen = Set<String>()
+        for hit in hits {
+            for sentence in Self.sentences(in: hit.text) {
+                let words = sentence.split(separator: " ").count
+                guard words >= 4, words <= 50 else { continue }
+                let lowered = sentence.lowercased()
+                guard Self.restrictionMarkers.contains(where: { lowered.contains($0) }) else { continue }
+                let overlap = Set(TextIndex.tokenize(sentence)).intersection(asked).count
+                guard overlap >= 2, seen.insert(lowered).inserted else { continue }
+                scored.append((sentence, overlap))
+            }
+        }
+        return scored.sorted { $0.1 > $1.1 }.prefix(limit).map(\.0)
+    }
+
+    static let restrictionMarkers = ["may not", "must not", "cannot", "can not", "can't", "never",
+                                     "no more than", "at most", "only", "not allowed", "is forbidden",
+                                     "you do not", "does not"]
+
+    static func sentences(in text: String) -> [String] {
+        text.replacingOccurrences(of: "\n", with: " ")
+            .components(separatedBy: CharacterSet(charactersIn: ".!?•"))
+            .flatMap { $0.components(separatedBy: " - ") }
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+            .map { $0.hasSuffix(".") ? $0 : $0 + "." }
     }
 
     /// The exact production user message for a ruling ask — public so the
@@ -72,12 +116,18 @@ public struct Oracle: Sendable {
             excerpts += "--- Excerpt \(offset + 1) | \(chunk.documentName) | page \(chunk.pageNumber) ---\n"
             excerpts += chunk.text + "\n\n"
         }
+        let limits = restrictions(question: question, hits: hits)
+        let limitBlock = limits.isEmpty ? "" : """
+
+        Restrictions in these excerpts — your answer must agree with every one of them:
+        \(limits.map { "- " + $0 }.joined(separator: "\n"))
+        """
         return """
         Game: \(game.displayName)
         Question: \(question)
 
         Rulebook excerpts:
-        \(excerpts)
+        \(excerpts)\(limitBlock)
         """
     }
 
@@ -201,7 +251,8 @@ public struct Oracle: Sendable {
         )
         let parsed = try Self.parseVisionRuling(raw)
         var ruling = Self.verifyVision(parsed, against: pages, sentPages: sentPages)
-        ruling = await audited(ruling, question: question)
+        ruling = await audited(ruling, question: question,
+                               restrictions: Self.restrictions(question: question, hits: hits), pages: pages)
         return AskOutcome(ruling: ruling, retrieved: hits, rawModelOutput: raw)
     }
 
@@ -295,6 +346,34 @@ public struct Oracle: Sendable {
         }
     }
 
+    // MARK: - Second look
+
+    /// A NOT_FOUND whose notes state the rule means the model knew the answer
+    /// and could not cite it — the contract wants a verbatim quote, and copying
+    /// exactly is what small models are worst at. Hand the note back and ask
+    /// for the sentence. Verification still runs on whatever returns, so an
+    /// invented quote is dropped exactly as before; the only thing that changes
+    /// is that a real rule stops being thrown away.
+    func secondLook(_ ruling: Ruling, question: String, game: Game,
+                    hits: [TextChunk], pages: [RulebookPage]) async -> Ruling {
+        guard ruling.verdict == .notFound, ruling.sources.isEmpty,
+              let notes = ruling.notes, notes.count > 30 else { return ruling }
+        let message = """
+        \(Self.rulingUserMessage(question: question, game: game, hits: hits))
+        You already read these excerpts and answered NOT_FOUND, but wrote this note:
+        "\(notes)"
+
+        If an excerpt above states that, answer FOUND_IN_RULEBOOK and copy the exact sentence that states it as your quote. If no excerpt states it, answer NOT_FOUND again — do not invent a quote.
+        """
+        guard let raw = try? await provider.complete(
+            system: Self.systemPrompt,
+            messages: [ChatMessage(role: "user", content: message)]),
+            let parsed = try? Self.parseModelRuling(raw) else { return ruling }
+        let retried = Self.verify(parsed, against: pages)
+        guard retried.answer?.isEmpty == false, !retried.sources.isEmpty else { return ruling }
+        return retried
+    }
+
     // MARK: - Answer audit
 
     /// Verification proves a quote is really in the book. It cannot prove the
@@ -309,7 +388,7 @@ public struct Oracle: Sendable {
     {"supported": "yes" | "no", "reason": string}
 
     Answer "no" when:
-    - The answer permits something a quote forbids ("may not", "cannot", "never", "only", "no more than"), or forbids something a quote permits.
+    - The answer permits something a quote or listed rule forbids ("may not", "cannot", "never", "only", "no more than"), or forbids something they permit.
     - The answer states a number, cost, or limit that no quote states.
     - The quotes are about a different subject than the question.
     Answer "yes" only when the quotes plainly state what the answer claims. Keep "reason" to one short sentence.
@@ -320,49 +399,72 @@ public struct Oracle: Sendable {
         var reason: String?
     }
 
-    public static func checkUserMessage(question: String, ruling: Ruling) -> String {
+    public static func checkUserMessage(question: String, ruling: Ruling, restrictions limits: [String] = []) -> String {
         var quotes = ""
         for (offset, source) in ruling.sources.enumerated() {
             quotes += "Quote \(offset + 1)\(source.page.map { " (page \($0))" } ?? ""): \(source.quote)\n"
         }
+        let limitBlock = limits.isEmpty ? "" : """
+
+        Other rules from the same pages — the answer must not contradict any of these:
+        \(limits.map { "- " + $0 }.joined(separator: "\n"))
+        """
         return """
         Question: \(question)
 
         Answer given: \(ruling.answer ?? "")
 
         Quotes cited:
-        \(quotes)
+        \(quotes)\(limitBlock)
         """
     }
 
     /// A failed audit withholds the claim but keeps the verified quotes on
     /// screen: showing the rule is more useful than a confident contradiction.
-    static func applyCheck(_ ruling: Ruling, _ check: ModelCheck) -> Ruling {
+    static func applyCheck(_ ruling: Ruling, _ check: ModelCheck,
+                           restrictions limits: [String] = [], pages: [RulebookPage] = []) -> Ruling {
         guard check.supported.lowercased().hasPrefix("n") else { return ruling }
         let reason = check.reason?.trimmingCharacters(in: .whitespacesAndNewlines)
         let suffix = (reason?.isEmpty == false) ? " (\(reason!))" : ""
+
+        // The restriction that sank the answer is itself a real sentence from a
+        // real page. Showing it beats showing nothing: the reader gets the rule
+        // even though the model could not phrase the answer.
+        var sources: [RulingSource] = []
+        var seen = Set<String>()
+        for limit in limits.prefix(2) {
+            guard let page = pages.first(where: { QuoteVerifier.verify(quote: limit, in: $0.text) }),
+                  seen.insert(QuoteVerifier.normalize(limit)).inserted else { continue }
+            sources.append(RulingSource(kind: .rulebook, reference: page.documentName,
+                                        page: page.pageNumber, quote: limit, verified: true))
+        }
+        for source in ruling.sources where seen.insert(QuoteVerifier.normalize(source.quote)).inserted {
+            sources.append(source)
+        }
+
         return Ruling(
             verdict: .conflicting,
             answer: nil,
-            sources: ruling.sources,
-            notes: "The answer didn't hold up against the rule it cited, so it was withheld — read the quote below.\(suffix)"
+            sources: sources,
+            notes: "The answer didn't hold up against the rulebook, so it was withheld — read the rules below.\(suffix)"
         )
     }
 
     /// Never throws: an audit that fails to run leaves the ruling untouched
     /// rather than costing the user their answer.
-    func audited(_ ruling: Ruling, question: String) async -> Ruling {
+    func audited(_ ruling: Ruling, question: String, restrictions limits: [String] = [],
+                 pages: [RulebookPage] = []) async -> Ruling {
         guard let answer = ruling.answer, !answer.isEmpty, !ruling.sources.isEmpty,
               ruling.sources.contains(where: { $0.kind == .rulebook }) else { return ruling }
         do {
             let raw = try await provider.complete(
                 system: Self.checkSystemPrompt,
-                messages: [ChatMessage(role: "user", content: Self.checkUserMessage(question: question, ruling: ruling))]
+                messages: [ChatMessage(role: "user", content: Self.checkUserMessage(question: question, ruling: ruling, restrictions: limits))]
             )
             guard let start = raw.firstIndex(of: "{"), let end = raw.lastIndex(of: "}"), start < end,
                   let data = String(raw[start...end]).data(using: .utf8),
                   let check = try? JSONDecoder().decode(ModelCheck.self, from: data) else { return ruling }
-            return Self.applyCheck(ruling, check)
+            return Self.applyCheck(ruling, check, restrictions: limits, pages: pages)
         } catch {
             return ruling
         }

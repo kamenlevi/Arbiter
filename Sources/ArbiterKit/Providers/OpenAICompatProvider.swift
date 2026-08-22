@@ -46,10 +46,13 @@ public struct OpenAICompatProvider: LLMProvider {
     }
 
     func send(model resolvedModel: String, payloadMessages: [[String: Any]]) async throws -> String {
+        // Temperature 0: a rules judge asked the same question twice should not
+        // answer differently. Sampling is where "inconsistent" comes from.
         let payload: [String: Any] = [
             "model": resolvedModel,
             "messages": payloadMessages,
             "stream": false,
+            "temperature": 0,
         ]
 
         var request = URLRequest(url: baseURL.appendingPathComponent("chat/completions"))

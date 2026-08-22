@@ -52,6 +52,7 @@
     <div class="pane-bar">
       <span id="pageLabel" class="pane-title">Rulebook</span>
       <span class="spacer"></span>
+      <button id="viewMode" class="icon" type="button" aria-label="Switch between scrolling and single page" title="Scrolling / single page">▤</button>
       <button id="pagePrev" class="icon" type="button" aria-label="Previous page">‹</button>
       <button id="pageNext" class="icon" type="button" aria-label="Next page">›</button>
       <button id="zoomOut" class="icon" type="button" aria-label="Zoom out">−</button>
@@ -60,10 +61,7 @@
       <button id="closePane" class="icon only-narrow" type="button" aria-label="Close">✕</button>
     </div>
     <div id="pageScroll" class="pane-scroll">
-      <div id="pageStage" class="stage">
-        <canvas id="pageCanvas"></canvas>
-        <div id="pageOverlay" class="overlay"></div>
-      </div>
+      <div id="pageStage" class="stage"></div>
       <p id="paneHint" class="pane-hint">The cited rulebook page appears here.</p>
     </div>
   </section>

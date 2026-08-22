@@ -49,9 +49,10 @@ export class TextIndex {
         this.chunks.push({ page: page.page, doc: page.doc ?? "rulebook", text: piece });
       }
     }
-    this.frequencies = this.chunks.map((chunk) => {
+    this.tokens = this.chunks.map((chunk) => tokenize(chunk.text));
+    this.frequencies = this.tokens.map((tokens) => {
       const counts = new Map();
-      for (const token of tokenize(chunk.text)) counts.set(token, (counts.get(token) ?? 0) + 1);
+      for (const token of tokens) counts.set(token, (counts.get(token) ?? 0) + 1);
       return counts;
     });
     this.lengths = this.frequencies.map((f) => [...f.values()].reduce((a, b) => a + b, 0));
@@ -65,8 +66,28 @@ export class TextIndex {
     }
   }
 
+  /**
+   * How often the query's adjacent word pairs appear adjacent in a chunk.
+   *
+   * Bag-of-words scoring cannot tell "what are Technology Tiles" from a list
+   * that merely mentions technology and tiles separately — a short bankruptcy
+   * list outranked the section defining them. Rewarding the intact phrase puts
+   * the passage that actually discusses the thing first.
+   */
+  phraseHits(queryTerms, index) {
+    if (queryTerms.length < 2) return 0;
+    const tokens = this.tokens[index];
+    let hits = 0;
+    for (let q = 0; q < queryTerms.length - 1; q++) {
+      for (let i = 0; i < tokens.length - 1; i++) {
+        if (tokens[i] === queryTerms[q] && tokens[i + 1] === queryTerms[q + 1]) hits++;
+      }
+    }
+    return hits;
+  }
+
   /** BM25 over weighted terms; returns scored chunk indices, best first. */
-  rank(weights) {
+  rank(weights, phrase = []) {
     const total = this.chunks.length;
     const scores = new Float64Array(total);
     for (const [term, weight] of weights) {
@@ -78,6 +99,11 @@ export class TextIndex {
         if (!tf) continue;
         const norm = 1 - B + (B * this.lengths[i]) / Math.max(this.averageLength, 1);
         scores[i] += weight * ((idf * (tf * (K1 + 1))) / (tf + K1 * norm));
+      }
+    }
+    if (phrase.length > 1) {
+      for (let i = 0; i < total; i++) {
+        if (scores[i] > 0) scores[i] += 1.5 * this.phraseHits(phrase, i);
       }
     }
     return [...scores.keys()]
@@ -113,14 +139,14 @@ export class TextIndex {
 
     const asked = new Set(terms);
     const weights = new Map([...asked].map((term) => [term, 1]));
-    const first = this.rank(weights);
+    const first = this.rank(weights, queryTerms);
     if (!first.length) return [];
 
     // Ask again using the rulebook's wording, learned from the best hits.
     for (const term of this.expansionTerms(first.slice(0, 3), asked)) {
       weights.set(term, 0.35);
     }
-    const second = this.rank(weights);
+    const second = this.rank(weights, queryTerms);
 
     // Keep the literal matches on top; expansion only adds what they missed.
     const ordered = [...new Set([...first.slice(0, 3), ...second])];

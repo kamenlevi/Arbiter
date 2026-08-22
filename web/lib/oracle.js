@@ -2,7 +2,7 @@
 // clients behave the same way, and every model claim is checked here before
 // a user ever sees it.
 
-import { TextIndex } from "./retrieval.js";
+import { TextIndex, tokenize } from "./retrieval.js";
 import { verifyQuote } from "./verify.js";
 
 export const RULING_SYSTEM_PROMPT = `You are Arbiter, a board game rules judge. You answer rules questions using ONLY the rulebook excerpts provided in the user message. You have no other knowledge of the game.
@@ -71,6 +71,48 @@ export function classify(question) {
   return "ruling";
 }
 
+const RESTRICTION_MARKERS = [
+  "may not", "must not", "cannot", "can not", "can't", "never", "no more than",
+  "at most", "only", "not allowed", "is forbidden", "you do not", "does not",
+];
+
+function sentencesOf(text) {
+  return text
+    .replace(/\n/g, " ")
+    .split(/[.!?•]|\s+-\s+/)
+    .map((piece) => piece.replace(/\s+/g, " ").trim())
+    .filter(Boolean)
+    .map((piece) => (piece.endsWith(".") ? piece : `${piece}.`));
+}
+
+/**
+ * Sentences in the retrieved passages that forbid or limit something and talk
+ * about what was asked.
+ *
+ * The characteristic small-model failure is not missing the rule — it is
+ * reading the permissive sentence, quoting that, and never noticing the
+ * restriction three lines below. So the restrictions are put in front of the
+ * model before it answers, and in front of the auditor afterwards.
+ */
+export function restrictions(question, hits, limit = 5) {
+  const asked = new Set(tokenize(question));
+  const found = [];
+  const seen = new Set();
+  for (const hit of hits) {
+    for (const sentence of sentencesOf(hit.text)) {
+      const words = sentence.split(" ").length;
+      if (words < 4 || words > 50) continue;
+      const lowered = sentence.toLowerCase();
+      if (!RESTRICTION_MARKERS.some((marker) => lowered.includes(marker))) continue;
+      const overlap = tokenize(sentence).filter((term) => asked.has(term)).length;
+      if (overlap < 2 || seen.has(lowered)) continue;
+      seen.add(lowered);
+      found.push({ sentence, overlap, page: hit.page });
+    }
+  }
+  return found.sort((a, b) => b.overlap - a.overlap).slice(0, limit);
+}
+
 export function buildRulingMessage(question, gameName, hits, budget = 7000) {
   let excerpts = "";
   let used = 0;
@@ -82,7 +124,12 @@ export function buildRulingMessage(question, gameName, hits, budget = 7000) {
     excerpts += `--- Excerpt ${++shown} | ${chunk.doc} | page ${chunk.page} ---\n${text}\n\n`;
     used += text.length;
   }
-  return `Game: ${gameName}\nQuestion: ${question}\n\nRulebook excerpts:\n${excerpts}`;
+  const limits = restrictions(question, hits);
+  const limitBlock = limits.length
+    ? `\nRestrictions in these excerpts — your answer must agree with every one of them:\n${
+        limits.map((l) => `- ${l.sentence}`).join("\n")}\n`
+    : "";
+  return `Game: ${gameName}\nQuestion: ${question}\n\nRulebook excerpts:\n${excerpts}${limitBlock}`;
 }
 
 /** Teaching gets far more material than a ruling, bounded so phones cope. */
@@ -147,11 +194,15 @@ export const CHECK_SCHEMA = {
   required: ["supported", "reason"],
 };
 
-export function buildCheckMessage(question, ruling) {
+export function buildCheckMessage(question, ruling, limits = []) {
   const quotes = ruling.sources
     .map((source, i) => `Quote ${i + 1} (page ${source.page}): "${source.quote}"`)
     .join("\n");
-  return `Question: ${question}\n\nProposed answer: ${ruling.answer}\n\nCited rulebook quotes:\n${quotes}\n\nIs the proposed answer supported by these quotes?`;
+  const limitBlock = limits.length
+    ? `\n\nOther rules from the same pages — the answer must not contradict any of these:\n${
+        limits.map((l) => `- ${l.sentence}`).join("\n")}`
+    : "";
+  return `Question: ${question}\n\nProposed answer: ${ruling.answer}\n\nCited rulebook quotes:\n${quotes}${limitBlock}\n\nIs the proposed answer supported, and does it contradict nothing above?`;
 }
 
 /**
@@ -159,13 +210,32 @@ export function buildCheckMessage(question, ruling) {
  * answer we keep the verified quotes and drop the claim, because showing a
  * confident contradiction is worse than showing the rule itself.
  */
-export function applyCheck(ruling, check) {
+export function applyCheck(ruling, check, limits = [], pages = []) {
   if ((check?.supported ?? "yes") === "yes") return ruling;
+
+  // The restriction that sank the answer is a real sentence on a real page.
+  // Showing it beats showing nothing: the reader gets the rule even though the
+  // model could not phrase the answer.
+  const sources = [];
+  const seen = new Set();
+  for (const limit of limits.slice(0, 2)) {
+    const page = pages.find((p) => p.page === limit.page && verifyQuote(limit.sentence, p.text))
+      ?? pages.find((p) => verifyQuote(limit.sentence, p.text));
+    if (!page || seen.has(limit.sentence)) continue;
+    seen.add(limit.sentence);
+    sources.push({ page: page.page, quote: limit.sentence, verified: true });
+  }
+  for (const source of ruling.sources) {
+    if (seen.has(source.quote)) continue;
+    seen.add(source.quote);
+    sources.push(source);
+  }
+
   return {
     verdict: "CONFLICTING",
     answer: null,
-    sources: ruling.sources,
-    notes: `The answer didn't hold up against the rule it cited, so it was withheld — read the quote below.${
+    sources,
+    notes: `The answer didn't hold up against the rulebook, so it was withheld — read the rules below.${
       check.reason ? ` (${check.reason.trim()})` : ""}`,
   };
 }
@@ -249,4 +319,26 @@ export function extractCitedPages(text) {
     for (const group of [match[1], match[2]]) if (group) pages.add(Number(group));
   }
   return [...pages].sort((a, b) => a - b);
+}
+
+// ----------------------------------------------------------- second look
+
+/**
+ * Small models often know the rule and still return NOT_FOUND, because the
+ * contract demands a verbatim quote and copying exactly is the part they are
+ * worst at. The knowledge leaks into "notes" instead: an Orléans ask returned
+ * NOT_FOUND while noting "the general rule is that only 1 technology tile may
+ * be placed per place" — the answer, discarded for want of a citation.
+ *
+ * Rather than promote the note (which would show an answer no quote backs),
+ * hand it back and ask for the sentence. Verification still runs on whatever
+ * comes back, so an invented quote is dropped exactly as before; the only
+ * change is that a real rule stops being thrown away.
+ */
+export function buildSecondLookMessage(question, notes, gameName, hits, budget) {
+  return `${buildRulingMessage(question, gameName, hits, budget)}
+You already read these excerpts and answered NOT_FOUND, but wrote this note:
+"${notes}"
+
+If an excerpt above states that, answer FOUND_IN_RULEBOOK and copy the exact sentence that states it as your quote. If no excerpt states it, answer NOT_FOUND again — do not invent a quote.`;
 }

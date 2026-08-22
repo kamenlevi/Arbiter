@@ -8,7 +8,7 @@ struct Arbiter: AsyncParsableCommand {
         commandName: "arbiter",
         abstract: "A board game rules judge. Ask a rules question, get a cited, verified answer.",
         version: "0.1.0",
-        subcommands: [New.self, Ask.self, Fetch.self, AddPDF.self, AddPhotos.self, Sessions.self, Use.self, Config.self, IndexBuild.self, DatasetBuild.self, DatasetPrepare.self, DatasetAssemble.self],
+        subcommands: [New.self, Ask.self, Retrieve.self, Fetch.self, AddPDF.self, AddPhotos.self, Sessions.self, Use.self, Config.self, IndexBuild.self, DatasetBuild.self, DatasetPrepare.self, DatasetAssemble.self],
         defaultSubcommand: Ask.self
     )
 }
@@ -133,6 +133,51 @@ enum Fetcher {
         Terminal.success("Downloaded and indexed \(discovered.localFile.lastPathComponent) (\(pages.count) pages).")
         print("Source: \(discovered.sourceURL.absoluteString)")
         print("Ready: arbiter ask \"<your question>\"")
+    }
+}
+
+
+// MARK: - arbiter retrieve
+
+/// Retrieval without the model. When an answer is wrong, this says whether the
+/// rule ever reached the model at all — a retrieval miss and a reasoning miss
+/// look identical from the outside and need opposite fixes.
+struct Retrieve: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(
+        abstract: "Show which rulebook passages a question retrieves, without asking the model."
+    )
+
+    @Argument(parsing: .remaining, help: "The rules question.")
+    var question: [String]
+
+    @Option(name: .long, help: "Session id (defaults to the current session).")
+    var session: String?
+
+    @Option(name: .long, help: "How many passages to show.")
+    var topK: Int = 8
+
+    @Flag(name: .long, help: "Print the full text of each passage.")
+    var full = false
+
+    func run() async throws {
+        let text = question.joined(separator: " ")
+        let store = SessionStore()
+        guard let gameSession = session.flatMap(store.findSession) ?? store.currentSession() else {
+            throw ValidationError("No active session. Start one with 'arbiter new <game>'.")
+        }
+        let rulebooks = RulebookStore()
+        var pages: [RulebookPage] = []
+        for pdfPath in gameSession.pdfPaths {
+            pages += try rulebooks.extractPages(from: URL(fileURLWithPath: pdfPath))
+        }
+        let hits = Oracle.retrieve(question: text, pages: pages, topK: topK)
+        print("Question: \(text)")
+        print("Pages indexed: \(pages.count) — \(hits.count) passage(s) retrieved\n")
+        for (offset, hit) in hits.enumerated() {
+            let body = full ? hit.text : String(hit.text.prefix(260)).replacingOccurrences(of: "\n", with: " ")
+            print("\(offset + 1). page \(hit.pageNumber) | \(hit.documentName)")
+            print("   \(body)\(full ? "" : "…")\n")
+        }
     }
 }
 

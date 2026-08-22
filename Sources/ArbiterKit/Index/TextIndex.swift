@@ -12,6 +12,7 @@ public struct TextChunk: Sendable {
 public struct TextIndex: Sendable {
     public private(set) var chunks: [TextChunk] = []
     private var termFrequencies: [[String: Int]] = []
+    private var tokenSequences: [[String]] = []
     private var documentFrequency: [String: Int] = [:]
     private var chunkLengths: [Int] = []
     private var averageLength: Double = 0
@@ -75,9 +76,10 @@ public struct TextIndex: Sendable {
     }
 
     private mutating func buildStatistics() {
-        termFrequencies = chunks.map { chunk in
+        tokenSequences = chunks.map { Self.tokenize($0.text) }
+        termFrequencies = tokenSequences.map { tokens in
             var frequencies: [String: Int] = [:]
-            for token in Self.tokenize(chunk.text) {
+            for token in tokens {
                 frequencies[token, default: 0] += 1
             }
             return frequencies
@@ -92,8 +94,27 @@ public struct TextIndex: Sendable {
         }
     }
 
+    /// How often the query's adjacent word pairs appear adjacent in a chunk.
+    ///
+    /// Bag-of-words scoring cannot tell "what are Technology Tiles" from a list
+    /// that happens to mention technology and tiles separately — a short
+    /// bankruptcy list outranked the section that defines them. Rewarding the
+    /// intact phrase puts the passage that actually discusses the thing first.
+    private func phraseHits(_ queryTerms: [String], _ index: Int) -> Int {
+        guard queryTerms.count > 1 else { return 0 }
+        let tokens = tokenSequences[index]
+        guard tokens.count > 1 else { return 0 }
+        var hits = 0
+        for pair in zip(queryTerms, queryTerms.dropFirst()) {
+            for position in 0..<(tokens.count - 1) where tokens[position] == pair.0 && tokens[position + 1] == pair.1 {
+                hits += 1
+            }
+        }
+        return hits
+    }
+
     /// BM25 over weighted terms; chunk indices, best first.
-    func rank(_ weights: [String: Double]) -> [Int] {
+    func rank(_ weights: [String: Double], phrase: [String] = []) -> [Int] {
         let totalChunks = Double(chunks.count)
         var scores = [Double](repeating: 0, count: chunks.count)
 
@@ -104,6 +125,12 @@ public struct TextIndex: Sendable {
                 guard let tf = termFrequencies[index][term] else { continue }
                 let lengthNorm = 1 - Self.b + Self.b * Double(chunkLengths[index]) / max(averageLength, 1)
                 scores[index] += weight * (idf * (Double(tf) * (Self.k1 + 1)) / (Double(tf) + Self.k1 * lengthNorm))
+            }
+        }
+
+        if !phrase.isEmpty {
+            for index in 0..<chunks.count where scores[index] > 0 {
+                scores[index] += 1.5 * Double(phraseHits(phrase, index))
             }
         }
 
@@ -138,13 +165,13 @@ public struct TextIndex: Sendable {
 
         let asked = Set(queryTerms)
         var weights = Dictionary(uniqueKeysWithValues: asked.map { ($0, 1.0) })
-        let first = rank(weights)
+        let first = rank(weights, phrase: queryTerms)
         guard !first.isEmpty else { return [] }
 
         for term in expansionTerms(seeds: Array(first.prefix(3)), excluding: asked) {
             weights[term] = 0.35
         }
-        let second = rank(weights)
+        let second = rank(weights, phrase: queryTerms)
 
         // Literal matches stay on top; expansion only adds what they missed.
         var ordered: [Int] = []

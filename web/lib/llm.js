@@ -46,6 +46,15 @@ export function resolveModel(preferred = DEFAULT_MODEL) {
   return models[0];
 }
 
+/** True when the weights are already in the browser's cache — no download. */
+export async function isCached(modelId) {
+  try {
+    return await webllm.hasModelInCache(modelId);
+  } catch {
+    return false;
+  }
+}
+
 export function isSupported() {
   return typeof navigator !== "undefined" && "gpu" in navigator;
 }
@@ -90,7 +99,12 @@ export class Brain {
     this.modelId = null;
   }
 
-  async chat(system, user, { temperature = 0.2, maxTokens = 600, onToken, schema } = {}) {
+  /**
+   * Temperature defaults to 0: a rules judge asked the same question twice
+   * should not answer differently, and sampling is where "inconsistent" comes
+   * from. Prose passes (teaching) can raise it.
+   */
+  async chat(system, user, { temperature = 0, maxTokens = 600, onToken, schema } = {}) {
     if (!this.engine) throw new Error("No model loaded yet.");
     // Qwen3.x reasons before answering unless told not to. With a 4k window
     // and a few hundred output tokens, thinking would eat the answer.

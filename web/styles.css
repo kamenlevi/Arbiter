@@ -122,7 +122,7 @@ button { cursor: pointer; }
 .question { font-size: 13.5px; font-weight: 600; margin: 0 0 8px; }
 .verdict { display: flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; margin-bottom: 8px; }
 .verdict.found { color: var(--good); }
-.verdict.conflict { color: var(--warn); }
+.verdict.conflict { color: var(--orange); }
 .verdict.none { color: var(--bad); }
 .answer { margin: 0 0 6px; }
 .answer h3 { font-size: 13.5px; margin: 12px 0 4px; }
@@ -139,6 +139,14 @@ button { cursor: pointer; }
 }
 .badge.visual { color: var(--orange); background: color-mix(in srgb, var(--orange) 18%, transparent); }
 .quote { color: var(--muted); font-style: italic; font-size: 13px; margin: 3px 0 0; }
+.quote.replaced { display: none; }
+.lens {
+  display: block; margin: 6px 0 0; padding: 0; line-height: 0; cursor: zoom-in;
+  border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff;
+  max-width: 100%; box-shadow: 0 1px 4px rgba(0,0,0,.2);
+}
+.lens:hover { border-color: var(--accent); }
+.lens canvas { display: block; max-width: 100%; height: auto; }
 .notes { color: var(--muted); font-size: 11.5px; margin-top: 8px; }
 .thinking { color: var(--muted); display: flex; align-items: center; gap: 8px; margin: 0; }
 .spinner { width: 11px; height: 11px; border: 2px solid var(--line); border-top-color: var(--muted); border-radius: 50%; animation: spin .8s linear infinite; }
@@ -159,8 +167,9 @@ button { cursor: pointer; }
 .pane-title { font-size: 11.5px; color: var(--muted); padding-left: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .spacer { flex: 1; }
 .pane-scroll { flex: 1 1 auto; overflow: auto; padding: 12px; display: flex; justify-content: center; }
-.stage { position: relative; line-height: 0; }
-.stage canvas { border-radius: 4px; box-shadow: 0 1px 6px rgba(0,0,0,.28); }
+.stage { display: flex; flex-direction: column; align-items: center; gap: 12px; line-height: 0; }
+.pagewrap { position: relative; background: var(--fill); border-radius: 4px; }
+.pagewrap canvas { border-radius: 4px; box-shadow: 0 1px 6px rgba(0,0,0,.28); display: block; }
 .overlay { position: absolute; inset: 0; pointer-events: none; }
 .hl { position: absolute; background: color-mix(in srgb, #ffd60a 55%, transparent); border-radius: 2px; mix-blend-mode: multiply; }
 @media (prefers-color-scheme: dark) { .hl { mix-blend-mode: screen; opacity: .5; } }

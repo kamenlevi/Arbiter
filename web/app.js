@@ -6,13 +6,13 @@ import { TextIndex } from "./lib/retrieval.js";
 import {
   CHECK_SCHEMA, CHECK_SYSTEM_PROMPT, RULING_SCHEMA, RULING_SYSTEM_PROMPT,
   TEACHING_SYSTEM_PROMPT, applyCheck, buildCheckMessage, buildRulingMessage,
-  buildTeachingMessage, classify, extractCitedPages, materialBudget,
+  buildTeachingMessage, buildSecondLookMessage, classify, extractCitedPages, materialBudget, restrictions,
   parseJSONObject, stripThinking, verifyRuling,
 } from "./lib/oracle.js";
 import { extractPages, fetchRulebook, loadCuratedIndex, storage, suggestGames } from "./lib/rulebook.js";
-import { renderPageWithHighlight } from "./lib/pageview.js";
+import { RulebookView, quoteLens } from "./lib/pageview.js";
 import {
-  Brain, DEFAULT_MODEL, approximateSizeMB, availableModels, isSecure,
+  Brain, DEFAULT_MODEL, approximateSizeMB, availableModels, isCached, isSecure,
   isSupported, resolveModel,
 } from "./lib/llm.js";
 
@@ -20,7 +20,8 @@ const $ = (id) => document.getElementById(id);
 const brain = new Brain();
 const state = {
   games: [], current: null, catalog: [], busy: false,
-  page: { number: null, quote: null, zoom: 1 }, pending: null,
+  pending: null, mode: localStorage.getItem("arbiter.viewMode") ?? "scroll",
+  pdf: null, pdfFor: null,
 };
 
 const escapeHTML = (text) =>
@@ -62,7 +63,7 @@ function renderMarkdown(text) {
 
 const VERDICTS = {
   FOUND_IN_RULEBOOK: ["found", "✓ From the rulebook"],
-  CONFLICTING: ["conflict", "⚠ Conflicting rules found"],
+  CONFLICTING: ["conflict", "⚠ Answer withheld — read the rule"],
   NOT_FOUND: ["none", "✕ Not found"],
 };
 
@@ -96,8 +97,44 @@ function renderRuling(target, ruling) {
   }
   if (ruling.notes) html += `<p class="notes">${escapeHTML(ruling.notes)}</p>`;
   target.innerHTML = html;
+  attachLenses(target, ruling);
   const first = ruling.sources[0];
   if (first) showPage(first.page, first.quote, { quiet: true });
+}
+
+/**
+ * Shows the passage as it appears in the book: a zoomed crop of the real page
+ * with the words highlighted, like an editor's hover preview. Seeing the rule
+ * printed in the rulebook is worth more than being told it was verified — and
+ * clicking it opens that page in the pane.
+ */
+async function attachLenses(target, ruling) {
+  if (!state.current || !ruling.sources.length) return;
+  const bytes = await rulebookBytes(state.current);
+  if (!bytes) return;
+  const holders = target.querySelectorAll(".source");
+  for (const [index, source] of ruling.sources.entries()) {
+    const holder = holders[index];
+    if (!holder) continue;
+    try {
+      const lens = await quoteLens({
+        data: bytes, pageNumber: source.page, quote: source.quote,
+        width: Math.max(240, holder.clientWidth || 420),
+      });
+      if (!lens) continue;
+      const frame = document.createElement("button");
+      frame.className = "lens";
+      frame.type = "button";
+      frame.title = "Open this page in the rulebook";
+      frame.append(lens);
+      frame.onclick = () => showPage(source.page, source.quote);
+      holder.append(frame);
+      // The crop shows the same words, in context and highlighted.
+      holder.querySelector(".quote")?.classList.add("replaced");
+    } catch (error) {
+      console.debug("lens unavailable", error);
+    }
+  }
 }
 
 function renderTeaching(target, text, { streaming = false } = {}) {
@@ -132,7 +169,7 @@ async function ask(question) {
         materialBudget(window_, TEACHING_SYSTEM_PROMPT, answerTokens));
       let painted = 0;
       const answer = await brain.chat(TEACHING_SYSTEM_PROMPT, message, {
-        maxTokens: answerTokens,
+        maxTokens: answerTokens, temperature: 0.3,
         onToken: (partial) => {
           const now = performance.now();
           if (now - painted < 120) return;
@@ -164,15 +201,35 @@ async function ask(question) {
         console.debug("[arbiter] raw ruling:", raw);
         let ruling = verifyRuling(parseJSONObject(raw), pages);
 
+        // A NOT_FOUND whose notes state the rule means the model knew the
+        // answer and could not cite it. Ask again, pointing at its own note.
+        if (!ruling.answer && ruling.notes && !ruling.sources.length) {
+          view.say("The rule may be in there — looking again…");
+          try {
+            const second = await brain.chat(RULING_SYSTEM_PROMPT,
+              buildSecondLookMessage(question, ruling.notes, state.current.name, hits,
+                materialBudget(window_, RULING_SYSTEM_PROMPT, answerTokens)),
+              { maxTokens: answerTokens, schema: RULING_SCHEMA });
+            const retried = verifyRuling(parseJSONObject(second), pages);
+            if (retried.answer && retried.sources.length) {
+              console.debug("[arbiter] second look recovered the citation");
+              ruling = retried;
+            }
+          } catch (retryError) {
+            console.warn("Second look skipped:", retryError);
+          }
+        }
+
         // Second pass: does the answer survive its own evidence?
         if (ruling.answer && ruling.sources.length) {
-          view.say("Checking the answer against the rule…");
+          view.say("Checking the answer against the rules…");
+          const limits = restrictions(question, hits);
           try {
             const audit = await brain.chat(CHECK_SYSTEM_PROMPT,
-              buildCheckMessage(question, ruling),
+              buildCheckMessage(question, ruling, limits),
               { maxTokens: 160, schema: CHECK_SCHEMA });
             console.debug("[arbiter] audit:", audit);
-            ruling = applyCheck(ruling, parseJSONObject(audit));
+            ruling = applyCheck(ruling, parseJSONObject(audit), limits, pages);
           } catch (auditError) {
             console.warn("Answer check skipped:", auditError);
           }
@@ -191,53 +248,75 @@ async function ask(question) {
 
 // ------------------------------------------------------------- page pane
 
-async function showPage(pageNumber, quote, { quiet = false } = {}) {
-  if (!state.current) return;
-  state.page = { number: pageNumber, quote, zoom: state.page.zoom };
-  if (!quiet || !narrow()) await paintPage();
-  if (!quiet && narrow()) $("pagePane").classList.add("open");
+const viewer = new RulebookView({ scroll: $("pageScroll"), stage: $("pageStage") });
+
+/**
+ * The rulebook bytes for a game, held across calls: IndexedDB hands back a new
+ * ArrayBuffer every read, and re-parsing a 12 MB PDF on every citation click is
+ * a visible stall.
+ */
+async function rulebookBytes(game) {
+  if (state.pdfFor !== game.id) {
+    const record = await storage.get(game.id);
+    state.pdf = record?.pdf ?? null;
+    state.pdfFor = record?.pdf ? game.id : null;
+  }
+  return state.pdf;
 }
 
-async function paintPage() {
-  const { number, quote, zoom } = state.page;
-  if (!number) return;
-  const record = await storage.get(state.current.id);
-  if (!record?.pdf) {
+/** Opens the game's rulebook in the pane, at a page, optionally on a quote. */
+async function openRulebook(game, { page = 1, quote = null, reveal = false } = {}) {
+  const bytes = await rulebookBytes(game);
+  if (!bytes) {
     $("paneHint").hidden = false;
-    $("paneHint").textContent = "This game was added before rulebooks were stored — remove and re-add it to see its pages.";
+    $("paneHint").textContent =
+      "This game was added before rulebooks were stored — remove and re-add it to see its pages.";
     return;
   }
-
   $("paneHint").hidden = true;
-  $("pageLabel").textContent = `${state.current.name} — page ${number} of ${pageCount()}`;
-  $("pagePrev").disabled = number <= 1;
-  $("pageNext").disabled = number >= pageCount();
-  const available = ($("pageScroll").clientWidth || 520) - 28;
   try {
-    const boxes = await renderPageWithHighlight({
-      data: record.pdf, pageNumber: number, quote,
-      canvas: $("pageCanvas"), overlay: $("pageOverlay"), width: available, zoom,
-    });
-    if (boxes.length) {
-      const top = Math.min(...boxes.map((b) => b.top));
-      $("pageScroll").scrollTop = Math.max(0, top - 120);
+    if (viewer.data !== bytes) {
+      await viewer.open(bytes, { mode: state.mode, page, quote });
     }
+    await viewer.show(page, quote);
+    paintPaneBar();
   } catch (error) {
     console.warn("page render failed", error);
-    $("paneHint").textContent = "This page could not be rendered.";
     $("paneHint").hidden = false;
+    $("paneHint").textContent = "This rulebook could not be rendered.";
   }
+  if (reveal && narrow()) $("pagePane").classList.add("open");
 }
 
-const zoomBy = (factor) => {
-  state.page.zoom = Math.min(4, Math.max(0.5, state.page.zoom * factor));
-  paintPage();
+function paintPaneBar() {
+  $("pageLabel").textContent = `${state.current?.name ?? "Rulebook"} — page ${viewer.current} of ${viewer.pageCount}`;
+  $("pagePrev").disabled = viewer.current <= 1;
+  $("pageNext").disabled = viewer.current >= viewer.pageCount;
+  $("viewMode").textContent = state.mode === "scroll" ? "▤" : "❐";
+  $("viewMode").title = state.mode === "scroll" ? "Scrolling — click for single page" : "Single page — click for scrolling";
+}
+
+/** Jumps to a citation: the page, zoomed to the passage, highlighted. */
+async function showPage(pageNumber, quote, { quiet = false } = {}) {
+  if (!state.current) return;
+  await openRulebook(state.current, { page: pageNumber, quote, reveal: !quiet });
+}
+
+const zoomBy = async (factor) => {
+  await viewer.setZoom(viewer.zoom * factor);
+  paintPaneBar();
 };
 $("pagePrev").onclick = () => stepPage(-1);
 $("pageNext").onclick = () => stepPage(1);
 $("zoomIn").onclick = () => zoomBy(1.25);
 $("zoomOut").onclick = () => zoomBy(0.8);
-$("zoomFit").onclick = () => { state.page.zoom = 1; paintPage(); };
+$("zoomFit").onclick = async () => { await viewer.setZoom(1); paintPaneBar(); };
+$("viewMode").onclick = async () => {
+  state.mode = state.mode === "scroll" ? "page" : "scroll";
+  localStorage.setItem("arbiter.viewMode", state.mode);
+  await viewer.setMode(state.mode);
+  paintPaneBar();
+};
 $("closePane").onclick = () => $("pagePane").classList.remove("open");
 
 document.addEventListener("click", (event) => {
@@ -261,17 +340,12 @@ function selectGame(game) {
     item.classList.toggle("on", item.dataset.id === game.id);
   }
   if (narrow()) toggleSidebar(false);
-  state.page = { number: null, quote: null, zoom: 1 };
-  $("pageOverlay").innerHTML = "";
-  showPage(1, null, { quiet: true });
+  openRulebook(game, { page: 1 });
 }
 
-/** Page 1 is 1; the last page is whatever the parse produced. */
-const pageCount = () => state.current?.pages?.length ?? 1;
-
 function stepPage(delta) {
-  const next = Math.min(pageCount(), Math.max(1, (state.page.number ?? 1) + delta));
-  if (next !== state.page.number) showPage(next, null);
+  const next = Math.min(viewer.pageCount, Math.max(1, viewer.current + delta));
+  if (next !== viewer.current) showPage(next, null, { quiet: true });
 }
 
 async function refreshGames() {
@@ -430,7 +504,7 @@ $("askForm").onsubmit = (event) => {
   $("askInput").value = "";
   ask(question);
 };
-window.addEventListener("resize", () => { if (state.page.number) paintPage(); });
+window.addEventListener("resize", () => { if (state.current) viewer.setZoom(viewer.zoom); });
 
 (async function boot() {
   fillModelPicker();
@@ -442,4 +516,28 @@ window.addEventListener("resize", () => { if (state.page.number) paintPage(); })
   }
   state.catalog = await loadCuratedIndex();
   await refreshGames();
+  await autoLoadModel();
 })();
+
+/**
+ * A model already in the browser's cache costs nothing to start, so waiting
+ * for the user to press a button just makes the first question fail.
+ */
+async function autoLoadModel() {
+  if (brain.ready || !isSupported() || !isSecure()) return;
+  const modelId = resolveModel(localStorage.getItem("arbiter.model") ?? DEFAULT_MODEL);
+  if (!(await isCached(modelId))) return;
+  $("modelState").textContent = "Starting model…";
+  try {
+    await brain.load(modelId, (text, progress) => {
+      $("modelState").textContent = progress > 0 && progress < 1
+        ? `Starting model… ${Math.round(progress * 100)}%` : "Starting model…";
+      $("modelStatus").textContent = text;
+    });
+    localStorage.setItem("arbiter.model", modelId);
+  } catch (error) {
+    console.warn("Auto-load failed:", error);
+  } finally {
+    paintModelChip();
+  }
+}
