@@ -6,7 +6,8 @@ import { TextIndex } from "./lib/retrieval.js";
 import {
   CHECK_SCHEMA, CHECK_SYSTEM_PROMPT, RULING_SCHEMA, RULING_SYSTEM_PROMPT,
   TEACHING_SYSTEM_PROMPT, applyCheck, buildCheckMessage, buildRulingMessage,
-  buildTeachingMessage, buildSecondLookMessage, classify, extractCitedPages, materialBudget, restrictions,
+  buildTeachingMessage, buildSecondLookMessage, classify, closestPassages, extractCitedPages, materialBudget,
+  restrictions,
   parseJSONObject, stripThinking, verifyRuling,
 } from "./lib/oracle.js";
 import { extractPages, fetchRulebook, loadCuratedIndex, storage, suggestGames } from "./lib/rulebook.js";
@@ -89,13 +90,18 @@ function renderRuling(target, ruling) {
   else if (ruling.verdict === "NOT_FOUND") {
     html += `<p class="answer">I couldn't find a verified answer in this rulebook. Don't take my word for it — check the book or ask the table.</p>`;
   }
-  for (const source of ruling.sources) {
+  if (ruling.nearby?.length) {
+    html += `<p class="nearlabel">Closest passages in the book — judge for yourself:</p>`;
+  }
+  for (const source of [...ruling.sources, ...(ruling.nearby ?? [])]) {
     html += `<div class="source"><div class="meta">
         <button class="pagelink" data-page="${source.page}" data-quote="${escapeHTML(source.quote)}">Page ${source.page}</button>
-        <span class="badge">verified</span></div>
+        ${source.verified === false ? "" : `<span class="badge">verified</span>`}</div>
       <p class="quote">“${escapeHTML(source.quote)}”</p></div>`;
   }
-  if (ruling.notes) html += `<p class="notes">${escapeHTML(ruling.notes)}</p>`;
+  if (ruling.notes && ruling.sources.length) {
+    html += `<p class="notes">${escapeHTML(ruling.notes)}</p>`;
+  }
   target.innerHTML = html;
   attachLenses(target, ruling);
   const first = ruling.sources[0];
@@ -237,6 +243,13 @@ async function ask(question) {
           } catch (auditError) {
             console.warn("Answer check skipped:", auditError);
           }
+        }
+        // Nothing verified: show the closest real sentences instead of the
+        // model's unchecked prose about what the book does or doesn't say.
+        if (!ruling.sources.length && ruling.verdict === "NOT_FOUND") {
+          ruling.nearby = closestPassages(question, hits).map((passage) => ({
+            page: passage.page, quote: passage.quote, verified: false,
+          }));
         }
         renderRuling(view.body, ruling);
       }

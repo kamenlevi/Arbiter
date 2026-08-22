@@ -52,3 +52,27 @@ extension OracleTests {
         XCTAssertTrue(audited.sources.first?.verified == true)
     }
 }
+
+
+extension OracleTests {
+    /// A NOT_FOUND must not editorialise about what the book contains; two of
+    /// them in a row once claimed opposite things. Real sentences instead.
+    func testNotFoundShowsRealSentencesNotModelProse() {
+        let hits = [TextChunk(documentName: "orleans.pdf", pageNumber: 2, text:
+            "Remove the Followers of the unused player color from the game. Remove 2 each of the neutral Farmer and Boatman Character Tiles from the game.")]
+        let ruling = Oracle.withClosestPassages(
+            Ruling(verdict: .notFound, answer: nil, sources: [],
+                   notes: "The rulebook excerpts do not mention unused players."),
+            question: "unused players - explain that to me", hits: hits)
+        XCTAssertTrue(ruling.sources.first?.quote.contains("unused player color") == true)
+        XCTAssertFalse(ruling.notes?.contains("do not mention") == true,
+                       "unverified prose about the book must not survive")
+    }
+
+    func testAnAnsweredRulingKeepsItsOwnSources() {
+        let ruling = Ruling(verdict: .foundInRulebook, answer: "No.",
+                            sources: [RulingSource(kind: .rulebook, reference: "a.pdf", page: 1,
+                                                   quote: "You may not.", verified: true)], notes: nil)
+        XCTAssertEqual(Oracle.withClosestPassages(ruling, question: "q", hits: []).sources.count, 1)
+    }
+}

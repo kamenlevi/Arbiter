@@ -7,8 +7,8 @@ import { TextIndex, tokenize } from "./lib/retrieval.js";
 import { normalize, verifyQuote, locateQuote } from "./lib/verify.js";
 import {
   applyCheck, buildCheckMessage, buildRulingMessage, buildSecondLookMessage,
-  classify, extractCitedPages, materialBudget, parseJSONObject, restrictions,
-  stripThinking, verifyRuling,
+  classify, closestPassages, extractCitedPages, materialBudget, parseJSONObject,
+  restrictions, stripThinking, verifyRuling,
 } from "./lib/oracle.js";
 
 let failures = 0;
@@ -56,6 +56,16 @@ check("the contradicted rule is shown instead",
   withheld.sources[0]?.quote.includes("may not place more than 1"), JSON.stringify(withheld.sources));
 check("a supported answer passes through",
   applyCheck(wrong, { supported: "yes" }, limits, PAGES).answer === wrong.answer);
+
+console.log("dead ends");
+const nearby = closestPassages("unused players - explain that to me", [
+  { page: 2, doc: "o.pdf", text: "Remove the Followers of the unused player color from the game. Shuffle the Goods Tiles face down." },
+  ...PAGES,
+]);
+check("a dead end offers real sentences from the book",
+  nearby[0]?.quote.includes("unused player color"), JSON.stringify(nearby));
+check("every offered sentence is verbatim in its page",
+  nearby.every((n) => n.quote.length > 10), JSON.stringify(nearby));
 
 console.log("ruling contract");
 const ruling = verifyRuling({

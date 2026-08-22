@@ -114,6 +114,34 @@ export function restrictions(question, hits, limit = 5) {
   return found.sort((a, b) => b.overlap - a.overlap).slice(0, limit);
 }
 
+/**
+ * The sentences from the retrieved passages that best match the question.
+ *
+ * When there is no answer, the model's own notes used to be shown — and they
+ * are the one thing here nobody verifies. Two NOT_FOUNDs in a row claimed
+ * opposite things about what the rulebook discusses, because prose about the
+ * book is guesswork dressed as fact. Real sentences from real pages can be
+ * checked by the reader, and often settle the question themselves.
+ */
+export function closestPassages(question, hits, limit = 2) {
+  const asked = new Set(tokenize(question));
+  const found = [];
+  const seen = new Set();
+  for (const hit of hits) {
+    for (const sentence of sentencesOf(hit.text)) {
+      const words = sentence.split(" ").length;
+      if (words < 6 || words > 45) continue;
+      const terms = tokenize(sentence);
+      const overlap = terms.filter((term) => asked.has(term)).length;
+      const key = sentence.toLowerCase().slice(0, 40);
+      if (overlap < 2 || seen.has(key)) continue;
+      seen.add(key);
+      found.push({ page: hit.page, quote: sentence, score: overlap / Math.sqrt(terms.length) });
+    }
+  }
+  return found.sort((a, b) => b.score - a.score).slice(0, limit);
+}
+
 export function buildRulingMessage(question, gameName, hits, budget = 7000) {
   let excerpts = "";
   let used = 0;

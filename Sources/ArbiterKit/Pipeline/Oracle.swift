@@ -65,6 +65,7 @@ public struct Oracle: Sendable {
             ruling = await audited(ruling, question: question,
                                    restrictions: Self.restrictions(question: question, hits: hits),
                                    pages: pages)
+            ruling = Self.withClosestPassages(ruling, question: question, hits: hits)
         }
         return AskOutcome(ruling: ruling, retrieved: hits, rawModelOutput: raw)
     }
@@ -93,6 +94,42 @@ public struct Oracle: Sendable {
             }
         }
         return scored.sorted { $0.1 > $1.1 }.prefix(limit).map(\.0)
+    }
+
+    /// The sentences from the retrieved passages that best match the question.
+    ///
+    /// When there is no answer, the model's notes used to be shown — and they
+    /// are the one thing here nobody verifies. Two NOT_FOUNDs in a row can
+    /// claim opposite things about what the rulebook discusses, because prose
+    /// about the book is guesswork dressed as fact. Real sentences from real
+    /// pages can be checked by the reader, and often settle it themselves.
+    public static func closestPassages(question: String, hits: [TextChunk], limit: Int = 2) -> [RulingSource] {
+        let asked = Set(TextIndex.tokenize(question))
+        var scored: [(RulingSource, Double)] = []
+        var seen = Set<String>()
+        for hit in hits {
+            for sentence in Self.sentences(in: hit.text) {
+                let words = sentence.split(separator: " ").count
+                guard words >= 6, words <= 45 else { continue }
+                let terms = TextIndex.tokenize(sentence)
+                let overlap = terms.filter(asked.contains).count
+                let key = String(sentence.lowercased().prefix(40))
+                guard overlap >= 2, seen.insert(key).inserted else { continue }
+                let source = RulingSource(kind: .rulebook, reference: hit.documentName,
+                                          page: hit.pageNumber, quote: sentence, verified: false)
+                scored.append((source, Double(overlap) / Double(terms.count).squareRoot()))
+            }
+        }
+        return scored.sorted { $0.1 > $1.1 }.prefix(limit).map(\.0)
+    }
+
+    /// Replaces unverifiable prose with sentences the reader can check.
+    static func withClosestPassages(_ ruling: Ruling, question: String, hits: [TextChunk]) -> Ruling {
+        guard ruling.verdict == .notFound, ruling.sources.isEmpty else { return ruling }
+        let nearby = closestPassages(question: question, hits: hits)
+        guard !nearby.isEmpty else { return Ruling(verdict: .notFound, answer: nil, sources: [], notes: nil) }
+        return Ruling(verdict: .notFound, answer: nil, sources: nearby,
+                      notes: "Nothing here answers this outright — these are the closest passages in the book, so judge for yourself.")
     }
 
     static let restrictionMarkers = ["may not", "must not", "cannot", "can not", "can't", "never",
@@ -253,6 +290,7 @@ public struct Oracle: Sendable {
         var ruling = Self.verifyVision(parsed, against: pages, sentPages: sentPages)
         ruling = await audited(ruling, question: question,
                                restrictions: Self.restrictions(question: question, hits: hits), pages: pages)
+        ruling = Self.withClosestPassages(ruling, question: question, hits: hits)
         return AskOutcome(ruling: ruling, retrieved: hits, rawModelOutput: raw)
     }
 

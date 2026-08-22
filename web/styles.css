@@ -138,6 +138,7 @@ button { cursor: pointer; }
   color: var(--good); background: color-mix(in srgb, var(--good) 18%, transparent);
 }
 .badge.visual { color: var(--orange); background: color-mix(in srgb, var(--orange) 18%, transparent); }
+.nearlabel { color: var(--muted); font-size: 12px; margin: 10px 0 0; }
 .quote { color: var(--muted); font-style: italic; font-size: 13px; margin: 3px 0 0; }
 .quote.replaced { display: none; }
 .lens {
