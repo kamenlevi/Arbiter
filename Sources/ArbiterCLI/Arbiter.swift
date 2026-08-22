@@ -429,12 +429,18 @@ struct Use: ParsableCommand {
 
 struct Config: ParsableCommand {
     static let configuration = CommandConfiguration(
-        abstract: "Show configuration, or switch providers.",
+        abstract: "Show configuration, switch providers, or pin a model.",
         discussion: "Config lives at ~/.arbiter/config.json. Providers: lmstudio (default, local), anthropic (needs ANTHROPIC_API_KEY)."
     )
 
     @Option(name: .long, help: "Set the provider: lmstudio | anthropic.")
     var provider: String?
+
+    @Option(name: .long, help: "Pin the local model, e.g. qwen/qwen3.5-2b. Use 'auto' to follow whatever LM Studio has loaded.")
+    var model: String?
+
+    @Option(name: .long, help: "Pin the local vision model for image questions.")
+    var visionModel: String?
 
     func run() throws {
         var config = ArbiterConfig.load()
@@ -446,9 +452,21 @@ struct Config: ParsableCommand {
             try config.save()
             Terminal.success("Provider set to \(choice.rawValue).")
         }
+        if let model {
+            // "auto" means an empty string: follow whatever LM Studio loaded.
+            config.lmstudio.model = model == "auto" ? "" : model
+            try config.save()
+            Terminal.success("Local model set to \(model).")
+        }
+        if let visionModel {
+            config.lmstudio.visionModel = visionModel == "auto" ? "" : visionModel
+            try config.save()
+            Terminal.success("Vision model set to \(visionModel).")
+        }
         print("Config file: \(ArbiterConfig.configPath.path)")
         print("Provider:    \(config.provider.rawValue)")
         print("LM Studio:   \(config.lmstudio.baseURL) (model: \(config.lmstudio.model.isEmpty ? "auto" : config.lmstudio.model))")
+        print("Vision:      \(config.lmstudio.visionModel.isEmpty ? "auto" : config.lmstudio.visionModel)")
         print("Anthropic:   \(config.anthropic.model) (key from ANTHROPIC_API_KEY)")
     }
 }

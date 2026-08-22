@@ -202,10 +202,16 @@ async function paintPage() {
   const { number, quote, zoom } = state.page;
   if (!number) return;
   const record = await storage.get(state.current.id);
-  if (!record?.pdf) return;
+  if (!record?.pdf) {
+    $("paneHint").hidden = false;
+    $("paneHint").textContent = "This game was added before rulebooks were stored — remove and re-add it to see its pages.";
+    return;
+  }
 
   $("paneHint").hidden = true;
-  $("pageLabel").textContent = `${state.current.name} — page ${number}`;
+  $("pageLabel").textContent = `${state.current.name} — page ${number} of ${pageCount()}`;
+  $("pagePrev").disabled = number <= 1;
+  $("pageNext").disabled = number >= pageCount();
   const available = ($("pageScroll").clientWidth || 520) - 28;
   try {
     const boxes = await renderPageWithHighlight({
@@ -227,6 +233,8 @@ const zoomBy = (factor) => {
   state.page.zoom = Math.min(4, Math.max(0.5, state.page.zoom * factor));
   paintPage();
 };
+$("pagePrev").onclick = () => stepPage(-1);
+$("pageNext").onclick = () => stepPage(1);
 $("zoomIn").onclick = () => zoomBy(1.25);
 $("zoomOut").onclick = () => zoomBy(0.8);
 $("zoomFit").onclick = () => { state.page.zoom = 1; paintPage(); };
@@ -254,12 +262,16 @@ function selectGame(game) {
   }
   if (narrow()) toggleSidebar(false);
   state.page = { number: null, quote: null, zoom: 1 };
-  $("paneHint").hidden = false;
-  $("paneHint").textContent = "The cited rulebook page appears here.";
   $("pageOverlay").innerHTML = "";
-  const canvas = $("pageCanvas");
-  canvas.getContext("2d")?.clearRect(0, 0, canvas.width, canvas.height);
-  canvas.width = canvas.height = 0;
+  showPage(1, null, { quiet: true });
+}
+
+/** Page 1 is 1; the last page is whatever the parse produced. */
+const pageCount = () => state.current?.pages?.length ?? 1;
+
+function stepPage(delta) {
+  const next = Math.min(pageCount(), Math.max(1, (state.page.number ?? 1) + delta));
+  if (next !== state.page.number) showPage(next, null);
 }
 
 async function refreshGames() {
