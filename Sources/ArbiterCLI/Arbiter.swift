@@ -159,6 +159,9 @@ struct Retrieve: AsyncParsableCommand {
     @Flag(name: .long, help: "Print the full text of each passage.")
     var full = false
 
+    @Flag(name: .long, help: "Show the closest sentences (what a dead end would offer).")
+    var closest = false
+
     func run() async throws {
         let text = question.joined(separator: " ")
         let store = SessionStore()
@@ -171,6 +174,13 @@ struct Retrieve: AsyncParsableCommand {
             pages += try rulebooks.extractPages(from: URL(fileURLWithPath: pdfPath))
         }
         let hits = Oracle.retrieve(question: text, pages: pages, topK: topK)
+        if closest {
+            print("Question: \(text)\n")
+            for source in Oracle.closestPassages(question: text, hits: hits, limit: 5) {
+                print("page \(source.page ?? 0): \(source.quote)")
+            }
+            return
+        }
         print("Question: \(text)")
         print("Pages indexed: \(pages.count) — \(hits.count) passage(s) retrieved\n")
         for (offset, hit) in hits.enumerated() {

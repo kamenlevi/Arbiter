@@ -69,6 +69,19 @@ at odds with the on-device promise.
 Photo/OCR import and the BGG forum fallback are macOS-only; the forum path
 needs a proxy for the same reason.
 
+## How a question finds its rule
+
+Two searches, fused. **Word matching** (BM25 with stemming, phrase bonuses and
+pseudo-relevance feedback) is precise about terms like "Technology Tile".
+**Meaning matching** (a ~25 MB MiniLM embedding model, cached like the language
+model, vectors stored per rulebook in IndexedDB) handles the way people
+actually ask — "left unused on place field" against "Do not remove Character
+Tiles from actions you have not used yet", which share almost no words.
+
+The two rankings are merged by reciprocal rank fusion, so a passage both
+methods like beats one that only a single method loves. If the embedding model
+cannot load, word matching carries on alone and nothing breaks.
+
 ## Tests
 
 ```sh

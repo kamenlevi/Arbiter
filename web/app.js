@@ -3,6 +3,7 @@
 // model runs on this device and nothing is ever uploaded.
 
 import { TextIndex } from "./lib/retrieval.js";
+import { embed, fuseRankings, rankBySimilarity, warmUp } from "./lib/embeddings.js";
 import {
   CHECK_SCHEMA, CHECK_SYSTEM_PROMPT, RULING_SCHEMA, RULING_SYSTEM_PROMPT,
   TEACHING_SYSTEM_PROMPT, applyCheck, buildCheckMessage, buildRulingMessage,
@@ -22,7 +23,7 @@ const brain = new Brain();
 const state = {
   games: [], current: null, catalog: [], busy: false,
   pending: null, mode: localStorage.getItem("arbiter.viewMode") ?? "scroll",
-  pdf: null, pdfFor: null,
+  pdf: null, pdfFor: null, vectors: null, vectorsFor: null,
 };
 
 const escapeHTML = (text) =>
@@ -154,6 +155,63 @@ function renderTeaching(target, text, { streaming = false } = {}) {
      <div class="answer">${renderMarkdown(text)}</div>${chips}`;
 }
 
+// --------------------------------------------------------------- retrieval
+
+/**
+ * Word matching and meaning matching, fused.
+ *
+ * Either alone leaves a class of question unanswerable: exact terms like
+ * "Technology Tile" need the lexical side, a player's own phrasing needs the
+ * semantic one. If the embedding model can't load, the lexical half still
+ * works and nobody sees an error.
+ */
+async function hybridSearch(index, question, say = () => {}) {
+  const lexical = index.searchIndices(question, 16);
+  try {
+    const vectors = await chunkVectors(index.chunks, say);
+    const [asked] = await embed([question]);
+    const meaning = rankBySimilarity(asked, vectors).slice(0, 16);
+    const fused = fuseRankings([lexical, meaning], { limit: 8 });
+    return fused.map((i) => index.chunks[i]);
+  } catch (error) {
+    console.warn("Semantic search unavailable, using word matching only:", error);
+    return lexical.slice(0, 8).map((i) => index.chunks[i]);
+  }
+}
+
+/**
+ * Vectors for a rulebook, computed once and kept. Chunking is deterministic,
+ * so a stored set with the right count is the right set.
+ */
+async function chunkVectors(chunks, say) {
+  if (state.vectorsFor === state.current.id && state.vectors?.length === chunks.length) {
+    return state.vectors;
+  }
+  const record = await storage.get(state.current.id);
+  if (record?.vectorData && record.vectorCount === chunks.length) {
+    const width = record.vectorWidth;
+    const stored = new Float32Array(record.vectorData);
+    const vectors = chunks.map((_, i) => stored.subarray(i * width, (i + 1) * width));
+    state.vectors = vectors;
+    state.vectorsFor = state.current.id;
+    return vectors;
+  }
+
+  say("Reading the rulebook for meaning (first time only)…");
+  const vectors = await embed(chunks.map((chunk) => chunk.text), (done, total) => {
+    say(`Reading the rulebook for meaning… ${Math.round((done / total) * 100)}%`);
+  });
+  const width = vectors[0]?.length ?? 0;
+  const flat = new Float32Array(vectors.length * width);
+  vectors.forEach((vector, i) => flat.set(vector, i * width));
+  if (record) {
+    await storage.put({ ...record, vectorData: flat.buffer, vectorWidth: width, vectorCount: vectors.length });
+  }
+  state.vectors = vectors;
+  state.vectorsFor = state.current.id;
+  return vectors;
+}
+
 // ------------------------------------------------------------------ asking
 
 async function ask(question) {
@@ -185,7 +243,8 @@ async function ask(question) {
       });
       renderTeaching(view.body, stripThinking(answer));
     } else {
-      const hits = new TextIndex(pages).search(question, 8);
+      const index = new TextIndex(pages);
+      const hits = await hybridSearch(index, question, view.say);
       if (!hits.length) {
         renderRuling(view.body, {
           verdict: "NOT_FOUND", answer: null, sources: [],
@@ -214,7 +273,7 @@ async function ask(question) {
           try {
             // Search again with the note's own words: it carries the
             // rulebook's vocabulary for the thing the question missed.
-            const focused = new TextIndex(pages).search(`${question} ${ruling.notes}`, 8);
+            const focused = await hybridSearch(index, `${question} ${ruling.notes}`, view.say);
             const second = await brain.chat(RULING_SYSTEM_PROMPT,
               buildSecondLookMessage(question, ruling.notes, state.current.name,
                 focused.length ? focused : hits,
@@ -534,6 +593,7 @@ window.addEventListener("resize", () => { if (state.current) viewer.setZoom(view
   state.catalog = await loadCuratedIndex();
   await refreshGames();
   await autoLoadModel();
+  warmUp();
 })();
 
 /**

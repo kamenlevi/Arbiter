@@ -38,8 +38,7 @@ public struct Oracle: Sendable {
 
     /// Answers a question against the session's indexed rulebook pages.
     public func ask(question: String, game: Game, pages: [RulebookPage], audit: Bool = true) async throws -> AskOutcome {
-        let index = TextIndex(pages: pages)
-        let hits = index.search(question, topK: 8)
+        let hits = Self.retrieve(question: question, pages: pages)
 
         guard !hits.isEmpty else {
             let ruling = Ruling(
@@ -79,7 +78,7 @@ public struct Oracle: Sendable {
     /// restrictions are put in front of the model before it answers, and again
     /// in front of the auditor afterwards.
     public static func restrictions(question: String, hits: [TextChunk], limit: Int = 5) -> [String] {
-        let asked = Set(TextIndex.tokenize(question))
+        let asked = Set(TextIndex.contentTokens(question))
         var scored: [(String, Int)] = []
         var seen = Set<String>()
         for hit in hits {
@@ -88,7 +87,7 @@ public struct Oracle: Sendable {
                 guard words >= 4, words <= 50 else { continue }
                 let lowered = sentence.lowercased()
                 guard Self.restrictionMarkers.contains(where: { lowered.contains($0) }) else { continue }
-                let overlap = Set(TextIndex.tokenize(sentence)).intersection(asked).count
+                let overlap = Set(TextIndex.contentTokens(sentence)).intersection(asked).count
                 guard overlap >= 2, seen.insert(lowered).inserted else { continue }
                 scored.append((sentence, overlap))
             }
@@ -104,29 +103,53 @@ public struct Oracle: Sendable {
     /// about the book is guesswork dressed as fact. Real sentences from real
     /// pages can be checked by the reader, and often settle it themselves.
     public static func closestPassages(question: String, hits: [TextChunk], limit: Int = 2) -> [RulingSource] {
-        let asked = Set(TextIndex.tokenize(question))
-        var scored: [(RulingSource, Double)] = []
+        let asked = Set(TextIndex.contentTokens(question))
+        var candidates: [(source: RulingSource, overlap: Double)] = []
         var seen = Set<String>()
-        for hit in hits {
+        // Only the passages retrieval already ranked highest, and only whole
+        // sentences: chunks start mid-word, so their first fragment reads as
+        // "n a tile if it is not available anymore" and helps nobody.
+        for hit in hits.prefix(3) {
             for sentence in Self.sentences(in: hit.text) {
                 let words = sentence.split(separator: " ").count
-                guard words >= 6, words <= 45 else { continue }
-                let terms = TextIndex.tokenize(sentence)
-                let overlap = terms.filter(asked.contains).count
+                guard words >= 6, words <= 45,
+                      let opener = sentence.first, opener.isUppercase || opener.isNumber else { continue }
+                let terms = TextIndex.contentTokens(sentence)
                 let key = String(sentence.lowercased().prefix(40))
-                guard overlap >= 2, seen.insert(key).inserted else { continue }
-                let source = RulingSource(kind: .rulebook, reference: hit.documentName,
-                                          page: hit.pageNumber, quote: sentence, verified: false)
-                scored.append((source, Double(overlap) / Double(terms.count).squareRoot()))
+                guard seen.insert(key).inserted else { continue }
+                // A sentence sharing nothing with the question is filler
+                // ("See below for details on the events.") — it reads as an
+                // answer while saying nothing about what was asked.
+                let shared = terms.filter(asked.contains).count
+                guard shared >= 1 else { continue }
+                let overlap = Double(shared) / Double(terms.count).squareRoot()
+                candidates.append((RulingSource(kind: .rulebook, reference: hit.documentName,
+                                                page: hit.pageNumber, quote: sentence, verified: false),
+                                   overlap))
             }
         }
-        return scored.sorted { $0.1 > $1.1 }.prefix(limit).map(\.0)
+        guard !candidates.isEmpty else { return [] }
+
+        // Word overlap alone picks the sentence that repeats the question's
+        // nouns, which is rarely the sentence that answers it. Meaning is
+        // fused in for the same reason it is fused into retrieval.
+        let byOverlap = candidates.enumerated()
+            .filter { $0.element.overlap > 0 }
+            .sorted { $0.element.overlap > $1.element.overlap }
+            .map(\.offset)
+        let sentenceChunks = candidates.map {
+            TextChunk(documentName: $0.source.reference, pageNumber: $0.source.page ?? 0, text: $0.source.quote)
+        }
+        let byMeaning = SemanticIndex(chunks: sentenceChunks, cacheDirectory: nil)?.rank(question) ?? []
+        let order = byMeaning.isEmpty ? Array(byOverlap.prefix(limit))
+            : fuseRankings([byOverlap, byMeaning, byMeaning], limit: limit)
+        return order.map { candidates[$0].source }
     }
 
     /// Replaces unverifiable prose with sentences the reader can check.
     static func withClosestPassages(_ ruling: Ruling, question: String, hits: [TextChunk]) -> Ruling {
         guard ruling.verdict == .notFound, ruling.sources.isEmpty else { return ruling }
-        let nearby = closestPassages(question: question, hits: hits)
+        let nearby = closestPassages(question: question, hits: hits, limit: 3)
         guard !nearby.isEmpty else { return Ruling(verdict: .notFound, answer: nil, sources: [], notes: nil) }
         return Ruling(verdict: .notFound, answer: nil, sources: nearby,
                       notes: "Nothing here answers this outright — these are the closest passages in the book, so judge for yourself.")
@@ -168,9 +191,18 @@ public struct Oracle: Sendable {
         """
     }
 
-    /// Retrieval exactly as ask() performs it.
+    /// Retrieval exactly as ask() performs it: word matching and meaning
+    /// matching, fused. Either alone leaves a whole class of question
+    /// unanswerable — exact terms need the first, a player's phrasing needs
+    /// the second.
     public static func retrieve(question: String, pages: [RulebookPage], topK: Int = 8) -> [TextChunk] {
-        TextIndex(pages: pages).search(question, topK: topK)
+        let index = TextIndex(pages: pages)
+        let lexical = index.searchIndices(question, topK: topK * 2)
+        guard let semantic = SemanticIndex(chunks: index.chunks) else {
+            return lexical.prefix(topK).map { index.chunks[$0] }
+        }
+        let meaning = Array(semantic.rank(question).prefix(topK * 2))
+        return fuseRankings([lexical, meaning], limit: topK).map { index.chunks[$0] }
     }
 
     /// Canonical assistant target for training: the verified ruling re-serialized
@@ -226,8 +258,7 @@ public struct Oracle: Sendable {
     /// itself, one click away, is the evidence).
     public func askVision(question: String, game: Game, pages: [RulebookPage],
                           documentURLs: [URL], maxImages: Int = 4) async throws -> AskOutcome {
-        let index = TextIndex(pages: pages)
-        let hits = index.search(question, topK: 8)
+        let hits = Self.retrieve(question: question, pages: pages)
 
         // Pages to show: top hits first; for photo/short documents fall back to
         // the first pages of the last-attached document.

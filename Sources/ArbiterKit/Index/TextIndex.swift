@@ -68,6 +68,25 @@ public struct TextIndex: Sendable {
             .filter { $0.count > 1 }
     }
 
+    /// Words that carry no subject matter. BM25 handles them through idf, but
+    /// anything that counts raw overlap must drop them: "See below for details
+    /// on the events" scored a match against "unused on place field" purely on
+    /// the word "on".
+    public static let stopwords: Set<String> = [
+        "the", "and", "or", "of", "to", "in", "on", "at", "for", "with", "from", "by", "as",
+        "is", "are", "was", "were", "be", "been", "it", "its", "this", "that", "these", "those",
+        "you", "your", "we", "they", "he", "she", "if", "then", "than", "but", "not", "no",
+        "do", "does", "did", "can", "may", "will", "would", "should", "could", "have", "has",
+        "had", "what", "which", "who", "when", "where", "how", "all", "any", "each", "one",
+        "some", "such", "only", "own", "same", "so", "up", "out", "about", "into", "over",
+        "after", "before", "there", "here", "also", "them", "their", "his", "her", "our",
+    ].map(stem).reduce(into: Set<String>()) { $0.insert($1) }
+
+    /// Stemmed tokens with the empty words removed.
+    public static func contentTokens(_ text: String) -> [String] {
+        tokenize(text).filter { !stopwords.contains($0) }
+    }
+
     public static func tokenize(_ text: String) -> [String] {
         text.lowercased()
             .components(separatedBy: CharacterSet.alphanumerics.inverted)
@@ -160,6 +179,11 @@ public struct TextIndex: Sendable {
     /// Top-k chunks for the query, asked twice: once in the player's words,
     /// then again enriched with the rulebook's own terms for the same subject.
     public func search(_ query: String, topK: Int = 8) -> [TextChunk] {
+        searchIndices(query, topK: topK).map { chunks[$0] }
+    }
+
+    /// The same search, as chunk indices, so rankings can be fused with others.
+    public func searchIndices(_ query: String, topK: Int = 8) -> [Int] {
         let queryTerms = Self.tokenize(query)
         guard !queryTerms.isEmpty, !chunks.isEmpty else { return [] }
 
@@ -179,6 +203,6 @@ public struct TextIndex: Sendable {
         for index in first.prefix(3) + second where seen.insert(index).inserted {
             ordered.append(index)
         }
-        return ordered.prefix(topK).map { chunks[$0] }
+        return Array(ordered.prefix(topK))
     }
 }

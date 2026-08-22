@@ -32,3 +32,20 @@ final class TextIndexTests: XCTestCase {
         XCTAssertTrue(pieces.allSatisfy { $0.count <= 1200 })
     }
 }
+
+extension TextIndexTests {
+    /// Fusion must reward agreement, not just the loudest single ranking.
+    func testFusionPrefersWhatBothRankingsLike() {
+        let lexical = [9, 1, 2, 3]
+        let semantic = [8, 1, 4, 5]
+        let fused = fuseRankings([lexical, semantic], limit: 3)
+        XCTAssertEqual(fused.first, 1, "second on both lists beats first on only one")
+        XCTAssertTrue(fused.contains(9) && fused.contains(8))
+    }
+
+    func testStopwordsCannotCreateAMatch() {
+        let terms = Set(TextIndex.contentTokens("See below for details on the events."))
+        XCTAssertFalse(terms.contains(TextIndex.stem("on")))
+        XCTAssertTrue(terms.contains(TextIndex.stem("events")))
+    }
+}

@@ -2,7 +2,7 @@
 // clients behave the same way, and every model claim is checked here before
 // a user ever sees it.
 
-import { TextIndex, tokenize } from "./retrieval.js";
+import { TextIndex, contentTokens, tokenize } from "./retrieval.js";
 import { verifyQuote } from "./verify.js";
 
 export const RULING_SYSTEM_PROMPT = `You are Arbiter, a board game rules judge. You answer rules questions using ONLY the rulebook excerpts provided in the user message. You have no other knowledge of the game.
@@ -96,7 +96,7 @@ function sentencesOf(text) {
  * model before it answers, and in front of the auditor afterwards.
  */
 export function restrictions(question, hits, limit = 5) {
-  const asked = new Set(tokenize(question));
+  const asked = new Set(contentTokens(question));
   const found = [];
   const seen = new Set();
   for (const hit of hits) {
@@ -105,7 +105,7 @@ export function restrictions(question, hits, limit = 5) {
       if (words < 4 || words > 50) continue;
       const lowered = sentence.toLowerCase();
       if (!RESTRICTION_MARKERS.some((marker) => lowered.includes(marker))) continue;
-      const overlap = tokenize(sentence).filter((term) => asked.has(term)).length;
+      const overlap = contentTokens(sentence).filter((term) => asked.has(term)).length;
       if (overlap < 2 || seen.has(lowered)) continue;
       seen.add(lowered);
       found.push({ sentence, overlap, page: hit.page });
@@ -123,15 +123,19 @@ export function restrictions(question, hits, limit = 5) {
  * book is guesswork dressed as fact. Real sentences from real pages can be
  * checked by the reader, and often settle the question themselves.
  */
-export function closestPassages(question, hits, limit = 2) {
-  const asked = new Set(tokenize(question));
+export function closestPassages(question, hits, limit = 3) {
+  const asked = new Set(contentTokens(question));
   const found = [];
   const seen = new Set();
-  for (const hit of hits) {
+  // Only the passages retrieval ranked highest, and only whole sentences:
+  // chunks start mid-word, so their first fragment reads as "n a tile if it is
+  // not available anymore" and helps nobody.
+  for (const hit of hits.slice(0, 3)) {
     for (const sentence of sentencesOf(hit.text)) {
       const words = sentence.split(" ").length;
       if (words < 6 || words > 45) continue;
-      const terms = tokenize(sentence);
+      if (!/^[A-Z0-9"“]/.test(sentence)) continue;
+      const terms = contentTokens(sentence);
       const overlap = terms.filter((term) => asked.has(term)).length;
       const key = sentence.toLowerCase().slice(0, 40);
       if (overlap < 2 || seen.has(key)) continue;

@@ -21,6 +21,26 @@ export function stem(token) {
   return t;
 }
 
+/**
+ * Words that carry no subject matter. BM25 handles them through idf, but
+ * anything counting raw overlap must drop them: "See below for details on the
+ * events" matched "unused on place field" purely on the word "on".
+ */
+export const STOPWORDS = new Set([
+  "the", "and", "or", "of", "to", "in", "on", "at", "for", "with", "from", "by", "as",
+  "is", "are", "was", "were", "be", "been", "it", "its", "this", "that", "these", "those",
+  "you", "your", "we", "they", "he", "she", "if", "then", "than", "but", "not", "no",
+  "do", "does", "did", "can", "may", "will", "would", "should", "could", "have", "has",
+  "had", "what", "which", "who", "when", "where", "how", "all", "any", "each", "one",
+  "some", "such", "only", "own", "same", "so", "up", "out", "about", "into", "over",
+  "after", "before", "there", "here", "also", "them", "their", "his", "her", "our",
+].map(stem));
+
+/** Stemmed tokens with the empty words removed. */
+export function contentTokens(text) {
+  return tokenize(text).filter((token) => !STOPWORDS.has(token));
+}
+
 export function tokenize(text) {
   return text.toLowerCase().split(/[^a-z0-9]+/i).filter((t) => t.length > 1).map(stem);
 }
@@ -134,6 +154,11 @@ export class TextIndex {
   }
 
   search(query, topK = 8) {
+    return this.searchIndices(query, topK).map((i) => this.chunks[i]);
+  }
+
+  /** The same search as chunk indices, so it can be fused with other rankings. */
+  searchIndices(query, topK = 8) {
     const terms = tokenize(query);
     if (!terms.length || !this.chunks.length) return [];
 
@@ -150,6 +175,6 @@ export class TextIndex {
 
     // Keep the literal matches on top; expansion only adds what they missed.
     const ordered = [...new Set([...first.slice(0, 3), ...second])];
-    return ordered.slice(0, topK).map((i) => this.chunks[i]);
+    return ordered.slice(0, topK);
   }
 }
