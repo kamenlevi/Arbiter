@@ -497,6 +497,9 @@ struct Config: ParsableCommand {
     @Option(name: .long, help: "Pin the local vision model for image questions.")
     var visionModel: String?
 
+    @Option(name: .long, help: "BGG API token (from boardgamegeek.com/applications). Use \"none\" to clear it.")
+    var bggToken: String?
+
     func run() throws {
         var config = ArbiterConfig.load()
         if let providerName = provider {
@@ -518,10 +521,16 @@ struct Config: ParsableCommand {
             try config.save()
             Terminal.success("Vision model set to \(visionModel).")
         }
+        if let bggToken {
+            config.bggToken = bggToken == "none" ? nil : bggToken
+            try config.save()
+            Terminal.success(bggToken == "none" ? "BGG token cleared." : "BGG token saved.")
+        }
         print("Config file: \(ArbiterConfig.configPath.path)")
         print("Provider:    \(config.provider.rawValue)")
         print("LM Studio:   \(config.lmstudio.baseURL) (model: \(config.lmstudio.model.isEmpty ? "auto" : config.lmstudio.model))")
         print("Vision:      \(config.lmstudio.visionModel.isEmpty ? "auto" : config.lmstudio.visionModel)")
+        print("BGG token:   \(config.resolvedBGGToken == nil ? "not set (catalog only)" : "set")")
         print("Anthropic:   \(config.anthropic.model) (key from ANTHROPIC_API_KEY)")
     }
 }
