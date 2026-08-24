@@ -15,7 +15,7 @@ import { extractPages, fetchRulebook, loadCuratedIndex, storage, suggestGames } 
 import { RulebookView, quoteLens } from "./lib/pageview.js";
 import {
   Brain, DEFAULT_MODEL, approximateSizeMB, availableModels, isCached, isSecure,
-  isSupported, resolveModel,
+  isSupported, looksLikePhone, resolveModel, suggestedModel,
 } from "./lib/llm.js";
 
 const $ = (id) => document.getElementById(id);
@@ -534,9 +534,13 @@ function paintModelChip() {
 
 function fillModelPicker() {
   const models = availableModels();
-  const preferred = localStorage.getItem("arbiter.model") ?? DEFAULT_MODEL;
+  const preferred = localStorage.getItem("arbiter.model") ?? suggestedModel();
   const chosen = resolveModel(preferred);
-  $("modelSelect").innerHTML = (models.length ? models : [chosen])
+  // Smallest first: on a phone the size is the deciding fact, and a model that
+  // does not fit fails to load rather than running slowly.
+  const ordered = (models.length ? [...models] : [chosen])
+    .sort((a, b) => (approximateSizeMB(a) || 1e6) - (approximateSizeMB(b) || 1e6));
+  $("modelSelect").innerHTML = ordered
     .map((id) => {
       const size = approximateSizeMB(id);
       const label = size ? `${id} · ${(size / 1024).toFixed(1)} GB` : id;
@@ -545,6 +549,9 @@ function fillModelPicker() {
   if (models.length && !models.includes(preferred)) {
     $("modelInfo").textContent =
       `${preferred} isn't in this build of WebLLM, so ${chosen} is selected instead. Any model here works.`;
+  } else if (looksLikePhone()) {
+    $("modelInfo").textContent =
+      "Runs entirely in this browser, downloaded once. On a phone, stay under about 2 GB — a model that doesn't fit in GPU memory fails to load rather than running slowly.";
   }
 }
 
@@ -602,7 +609,7 @@ window.addEventListener("resize", () => { if (state.current) viewer.setZoom(view
  */
 async function autoLoadModel() {
   if (brain.ready || !isSupported() || !isSecure()) return;
-  const modelId = resolveModel(localStorage.getItem("arbiter.model") ?? DEFAULT_MODEL);
+  const modelId = resolveModel(localStorage.getItem("arbiter.model") ?? suggestedModel());
   if (!(await isCached(modelId))) return;
   $("modelState").textContent = "Starting model…";
   try {

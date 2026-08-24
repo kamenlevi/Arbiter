@@ -6,6 +6,25 @@ import * as webllm from "https://esm.run/@mlc-ai/web-llm";
 // Any id from `availableModels()` works; the picker stores the choice in
 // localStorage. Browser builds are small, so 2B is the sweet spot on phones.
 export const DEFAULT_MODEL = "Qwen3.5-2B-q4f16_1-MLC";
+
+/**
+ * Phones have far less GPU memory to give a web page than a laptop does, and
+ * a model that does not fit does not degrade — it fails to load at all. The
+ * same family one size down fits comfortably: 1.6 GB instead of 2.2.
+ */
+export const SMALL_MODEL = "Qwen3.5-0.8B-q4f16_1-MLC";
+
+export function looksLikePhone() {
+  if (typeof navigator === "undefined") return false;
+  const memory = navigator.deviceMemory ?? 8;
+  const touch = matchMedia?.("(pointer: coarse)")?.matches ?? false;
+  return memory <= 4 || (touch && Math.min(screen.width, screen.height) < 500);
+}
+
+/** What to load when the visitor has expressed no preference. */
+export function suggestedModel() {
+  return looksLikePhone() ? SMALL_MODEL : DEFAULT_MODEL;
+}
 export const FALLBACK_CONTEXT = 4096;
 
 function records() {
